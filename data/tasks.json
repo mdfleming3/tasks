@@ -63,5 +63,21 @@
     "created": "2026-12-13T22:01:11.933Z",
     "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "completedAt": "2026-12-13T22:01:20.884Z"
+  },
+  {
+    "id": "6f931958-b05f-446b-94a2-ea9532bbec96",
+    "title": "Biomarkers + Mobility + Cold",
+    "date": "2026-12-14",
+    "time": "06:15",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-14T12:15:00.000Z",
+    "done": false,
+    "created": "2026-12-13T22:03:21.474Z"
   }
 ]
