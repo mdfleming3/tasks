@@ -7,7 +7,7 @@
     "tag": "S",
     "description": "",
     "notify": true,
-    "done": false,
+    "done": true,
     "dueAt": "2026-12-13T21:05:00.000Z",
     "created": "2026-12-13T21:02:50.923Z"
   }
