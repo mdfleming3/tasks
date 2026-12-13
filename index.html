@@ -10,20 +10,63 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
-  <main id="list"></main>
+  <main id="view-list"></main>
+  <main id="view-calendar" hidden>
+    <div class="cal-head">
+      <div class="seg" id="cal-modes">
+        <button type="button" data-mode="day">Day</button>
+        <button type="button" data-mode="3day">3-Day</button>
+        <button type="button" data-mode="week">Week</button>
+        <button type="button" data-mode="month">Month</button>
+      </div>
+      <div class="cal-nav">
+        <button type="button" class="btn icon" id="cal-prev" aria-label="Previous">‹</button>
+        <span id="cal-title"></span>
+        <button type="button" class="btn icon" id="cal-next" aria-label="Next">›</button>
+        <button type="button" class="btn chip" id="cal-today">Today</button>
+      </div>
+    </div>
+    <div id="cal-body"></div>
+  </main>
+  <main id="view-archive" hidden></main>
+
+  <nav class="tabs">
+    <a href="#/list" data-view="list">List</a>
+    <a href="#/calendar" data-view="calendar">Calendar</a>
+    <a href="#/archive" data-view="archive">Archive</a>
+    <a href="#" id="settings-btn">Settings</a>
+    <button class="add" id="add-btn" aria-label="Add task">+</button>
+  </nav>
 
   <dialog id="task-dialog">
     <form method="dialog" id="task-form">
       <h2 id="task-dialog-title">New task</h2>
-      <label>Title<input name="title" required autocomplete="off"></label>
-      <div class="row">
-        <label>Date<input name="date" type="date"></label>
-        <label>Time<input name="time" type="time"></label>
+      <label>Title<input name="title" required autocomplete="off" enterkeyhint="done"></label>
+
+      <div class="field-label">Date</div>
+      <div class="chips" id="date-chips">
+        <button type="button" class="btn chip" data-date="0">Today</button>
+        <button type="button" class="btn chip" data-date="1">Tomorrow</button>
+        <button type="button" class="btn chip" data-date="7">Next week</button>
+        <button type="button" class="btn chip" data-date="">None</button>
       </div>
+      <input name="date" type="date" class="picker" aria-label="Date">
+
+      <div id="time-field">
+        <div class="field-label">Time</div>
+        <div class="chips" id="time-chips">
+          <button type="button" class="btn chip" data-time="09:00">9 AM</button>
+          <button type="button" class="btn chip" data-time="12:00">Noon</button>
+          <button type="button" class="btn chip" data-time="17:00">5 PM</button>
+          <button type="button" class="btn chip" data-time="">None</button>
+        </div>
+        <input name="time" type="time" class="picker" aria-label="Time">
+      </div>
+
       <div class="field-label">Tag</div>
       <div class="tags" id="tag-picker">
         <label><input type="radio" name="tag" value="❤️"><span>❤️</span></label>
@@ -32,8 +75,8 @@
         <label><input type="radio" name="tag" value="💰"><span>💰</span></label>
         <label><input type="radio" name="tag" value="🧠"><span>🧠</span></label>
       </div>
-      <label>Description<textarea name="description" rows="4"></textarea></label>
-      <label class="check" id="done-field"><input name="done" type="checkbox"> Completed</label>
+      <label>Description<textarea name="description" rows="3"></textarea></label>
+      <label class="check" id="done-field"><input name="done" type="checkbox"> Completed (moves to Archive)</label>
       <div class="actions">
         <button type="button" class="btn btn-danger" id="delete-btn">Delete</button>
         <span class="spacer"></span>
@@ -58,12 +101,7 @@
     </form>
   </dialog>
 
-  <nav class="tabs">
-    <button class="btn" id="settings-btn">Settings</button>
-    <button class="btn btn-primary" id="add-btn">+ Add task</button>
-  </nav>
-
-  <script src="lib.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="lib.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
