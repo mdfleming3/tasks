@@ -96,5 +96,21 @@
     "dueAt": "2026-12-14T13:00:00.000Z",
     "done": false,
     "created": "2026-12-13T22:04:05.168Z"
+  },
+  {
+    "id": "9a6e9c56-0666-48f0-929b-32655140ffc8",
+    "title": "Home Reset",
+    "date": "2026-12-13",
+    "time": "19:30",
+    "tag": "❤️",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-13"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-14T01:30:00.000Z",
+    "done": false,
+    "created": "2026-12-13T22:05:22.186Z"
   }
 ]
