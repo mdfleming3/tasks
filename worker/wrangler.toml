@@ -1,0 +1,13 @@
+name = "task-notify"
+main = "src/index.js"
+account_id = "29be95d0543dc9f9eb5655a28f99a7a3"
+compatibility_date = "2025-09-01"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "eacffcd2bce44da498e59c9fd6278c76" # npx wrangler kv namespace create KV
+
+# Secrets (not in repo): npx wrangler secret put TG_TOKEN ; npx wrangler secret put TG_CHAT

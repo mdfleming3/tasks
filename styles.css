@@ -1,0 +1,81 @@
+/* Tasks: tokens and patterns from Daybook / Workout (client/css/app.css). Light and dark follow the system. */
+:root {
+  --bg: #ffffff; --surface: #f4f4f4; --line: #e5e5e5; --text: #0d0d0d; --muted: #6b6b6b;
+  --primary: #0d0d0d; --primary-ink: #ffffff; --warn: #b45309; --danger: #dc2626; --ok: #10a37f;
+  --radius: 16px;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #212121; --surface: #2f2f2f; --line: #3a3a3a; --text: #ececec;
+    --muted: #9b9b9b; --primary: #ececec; --primary-ink: #0d0d0d; --warn: #f59e0b;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(24px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font: 600 1.5rem/1.3 var(--sans); letter-spacing: -0.01em; margin: 0; }
+
+.bar {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 1rem; background: var(--bg); max-width: 720px; margin: 0 auto;
+}
+.bar-actions { display: flex; gap: 0.5rem; }
+main { max-width: 720px; margin: 0 auto; padding: 0.25rem 1rem 2rem; }
+.status { max-width: 720px; margin: 0.4rem auto; padding: 0 1rem; color: var(--muted); font-size: 0.85rem; }
+.status.error { color: var(--danger); }
+
+/* Buttons: Daybook pills */
+.btn {
+  display: inline-block; font: 500 0.95rem var(--sans); color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.65rem 1.1rem; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.btn-ghost { background: var(--bg); }
+.btn-danger { color: var(--danger); border-color: transparent; background: transparent; }
+#settings-btn { width: 2.4rem; height: 2.4rem; padding: 0; border: none; color: var(--muted); font-size: 1.1rem; }
+
+/* Groups and task rows */
+.group h2 { margin: 1.6rem 0 0.4rem; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
+.group.overdue h2 { color: var(--warn); }
+.group .card { background: var(--surface); border-radius: var(--radius); padding: 0 1rem; }
+.task { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+.task:last-child { border-bottom: none; }
+.task input[type=checkbox] { width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; accent-color: var(--ok); flex: none; }
+.task-body { flex: 1; min-width: 0; cursor: pointer; }
+.task-title { font-weight: 600; overflow-wrap: anywhere; }
+.task-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.group.overdue .when { color: var(--warn); }
+.tag { font-size: 0.72rem; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--bg); color: var(--muted); }
+.task-desc { margin-top: 0.25rem; font-size: 0.92rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.task-desc a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.task.done .task-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
+.empty { color: var(--muted); text-align: center; margin-top: 3rem; font-size: 0.9rem; }
+
+/* Sheet (dialog) */
+dialog {
+  background: var(--bg); color: var(--text); border: none; border-radius: var(--radius);
+  width: min(560px, calc(100vw - 24px)); padding: 1.1rem 1.1rem 0.8rem; box-shadow: 0 0 0 1px var(--line);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog h2 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 0.25rem; }
+dialog label { display: block; margin: 1rem 0; font-size: 0.85rem; color: var(--muted); }
+dialog input:not([type=checkbox]), dialog textarea {
+  display: block; width: 100%; margin-top: 0.35rem; font: 16px/1.6 var(--sans); color: var(--text); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.85rem;
+}
+dialog textarea { resize: none; min-height: 110px; }
+dialog input:focus, dialog textarea:focus { outline: none; border-color: var(--muted); }
+dialog label.check { display: flex; gap: 0.5rem; align-items: center; margin: 0.9rem 0; font-size: 0.95rem; color: var(--text); }
+dialog label.check input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ok); flex: none; }
+.row { display: flex; gap: 0.6rem; }
+.row label { flex: 1; }
+.actions { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.6rem; }
+.spacer { flex: 1; }
+.hint { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0; }

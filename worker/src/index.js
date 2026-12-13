@@ -1,0 +1,104 @@
+// Phase 1 notification spike: cron every minute -> Telegram bot (secrets TG_TOKEN, TG_CHAT).
+// Reminders live in KV key "reminders" (set by scripts/schedule.mjs), not in the repo.
+// Sent-state: KV "sent:<id>". Log: KV "log" (JSON array, newest last).
+
+const WINDOW_MS = 60_000;
+const CATCHUP_MS = 24 * 3600_000; // look back this far for missed reminders
+const SETTLE_MS = 120_000; // only catch up reminders older than this (avoids KV lag duplicates)
+const LOG_MAX = 500;
+const MAX_ATTEMPTS = 3; // then give up and log it as failed for good
+
+export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(run(env, event.scheduledTime));
+  },
+
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (url.pathname === "/log") {
+      const log = (await env.KV.get("log", "json")) || [];
+      return json(log);
+    }
+    if (url.pathname === "/reminders") {
+      return json((await env.KV.get("reminders", "json")) || []);
+    }
+    return new Response("GET /log or /reminders\n", { status: 404 });
+  },
+};
+
+export async function run(env, scheduledTime, fetchImpl = fetch) {
+  const runAt = Date.now();
+  const testReminders = (await env.KV.get("reminders", "json")) || []; // Phase 1 spike list; delete the key after the spike
+  let ghError = null; // a GitHub outage must not block other reminders
+  const reminders = testReminders.concat(await taskReminders(env, fetchImpl).catch((e) => ((ghError = String(e)), [])));
+  const sent = [];
+  const failed = [];
+
+  for (const r of reminders) {
+    const due = Date.parse(r.due);
+    if (Number.isNaN(due) || due > scheduledTime) continue;
+    const inWindow = due > scheduledTime - WINDOW_MS;
+    const catchUp = !inWindow && due > scheduledTime - CATCHUP_MS && due <= scheduledTime - SETTLE_MS;
+    if (!inWindow && !catchUp) continue;
+    if (await env.KV.get(`sent:${r.id}`)) continue;
+    const attempts = Number((await env.KV.get(`fail:${r.id}`)) || 0);
+
+    const sendAt = Date.now();
+    const late = sendAt - due > WINDOW_MS;
+    const { ok, error } = await sendTelegram(env, r, due, sendAt, late, fetchImpl);
+    const rec = { id: r.id, title: r.title, due: r.due, sentAt: new Date(sendAt).toISOString(), delayMs: sendAt - due, late };
+    if (error) rec.error = error;
+    if (ok) {
+      await env.KV.put(`sent:${r.id}`, rec.sentAt, { expirationTtl: 7 * 86400 });
+      sent.push(rec);
+    } else {
+      rec.attempt = attempts + 1;
+      if (rec.attempt >= MAX_ATTEMPTS) {
+        rec.gaveUp = true;
+        await env.KV.put(`sent:${r.id}`, "gave-up", { expirationTtl: 7 * 86400 });
+      } else {
+        await env.KV.put(`fail:${r.id}`, String(rec.attempt), { expirationTtl: 86400 });
+      }
+      failed.push(rec);
+    }
+  }
+
+  // Log only runs that did something: KV free tier allows 1,000 writes/day (a write per minute is 1,440).
+  if (sent.length || failed.length) {
+    const log = (await env.KV.get("log", "json")) || [];
+    log.push({ runAt: new Date(runAt).toISOString(), scheduledTime: new Date(scheduledTime).toISOString(), sent, failed, ...(ghError ? { ghError } : {}) });
+    await env.KV.put("log", JSON.stringify(log.slice(-LOG_MAX)));
+  }
+  return { sent, failed };
+}
+
+// Tasks with notify on, not done, and a due time. Editing the time re-arms (new id).
+export async function taskReminders(env, fetchImpl = fetch) {
+  if (!env.GH_REPO) return [];
+  const url = `https://api.github.com/repos/${env.GH_REPO}/contents/data/tasks.json?ref=${env.GH_BRANCH || "main"}`;
+  const headers = { Accept: "application/vnd.github.raw+json", "User-Agent": "task-notify-worker", "X-GitHub-Api-Version": "2022-11-28" };
+  if (env.GH_TOKEN) headers.Authorization = `Bearer ${env.GH_TOKEN}`;
+  const res = await fetchImpl(url, { headers });
+  if (!res.ok) throw new Error(`tasks.json fetch failed: ${res.status}`);
+  const tasks = await res.json();
+  return tasks
+    .filter((t) => t.notify && !t.done && t.dueAt)
+    .map((t) => ({ id: `task:${t.id}:${t.dueAt}`, title: t.title, description: t.description || "", due: t.dueAt }));
+}
+
+async function sendTelegram(env, r, due, sendAt, late, fetchImpl) {
+  const t = (ms) => new Date(ms).toISOString().slice(11, 19) + "Z";
+  const text = `${late ? "[late] " : ""}${r.title}\n\n${r.description || ""}\n\ndue ${t(due)} · sent ${t(sendAt)}${late ? " · LATE (missed run)" : ""}`;
+  try {
+    const res = await fetchImpl(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ chat_id: env.TG_CHAT, text }),
+    });
+    return res.ok ? { ok: true } : { ok: false, error: `${res.status} ${(await res.text()).slice(0, 200)}` };
+  } catch (e) {
+    return { ok: false, error: String(e).slice(0, 200) };
+  }
+}
+
+const json = (d) => new Response(JSON.stringify(d, null, 2), { headers: { "content-type": "application/json" } });
