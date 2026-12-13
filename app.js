@@ -135,9 +135,10 @@ function openTask(t) {
 }
 
 async function save(fn, message) {
+  if (!settings().token || !settings().repo) { render(); openSettings(); return; }
   setStatus("Saving…");
   try { await mutate(fn, message); setStatus(""); }
-  catch (e) { setStatus(e.message, true); }
+  catch (e) { setStatus(e instanceof TypeError ? "Couldn't reach GitHub. Your change wasn't saved." : e.message, true); }
   render();
 }
 
@@ -186,7 +187,7 @@ async function refresh() {
   if (!settings().token || !settings().repo) { setStatus("Open Settings (⚙︎) to connect your GitHub repo."); render(); return; }
   setStatus("Loading…");
   try { await load(); setStatus(""); }
-  catch (e) { setStatus(`${e.message}. Showing the last saved copy.`, true); }
+  catch (e) { setStatus(`${e instanceof TypeError ? "Couldn't reach GitHub" : e.message}. Showing the last saved copy.`, true); }
   render();
 }
 
