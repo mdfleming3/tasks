@@ -34,7 +34,7 @@ const failFetch = async () => ({ ok: false, status: 429, text: async () => "nope
 let tries = 0;
 for (let i = 0; i < 6; i++) tries += (await run(env, T + 300_000 + i * 60_000, failFetch)).failed.length;
 assert.equal(tries, 3);
-// tasks.json -> reminders: only notify && !done && dueAt
+// tasks.json -> reminders: every open task with dueAt
 const ghFetch = async () => ({ ok: true, json: async () => [
   { id: "t1", title: "Gym", notify: true, done: false, dueAt: "2026-01-02T13:00:00.000Z", description: "https://x.com" },
   { id: "t2", title: "Off", notify: false, done: false, dueAt: "2026-01-02T13:00:00.000Z" },
@@ -42,6 +42,6 @@ const ghFetch = async () => ({ ok: true, json: async () => [
   { id: "t4", title: "No time", notify: true, done: false, dueAt: null },
 ] });
 const tr = await taskReminders({ GH_REPO: "o/r" }, ghFetch);
-assert.deepEqual(tr.map((r) => r.id), ["task:t1:2026-01-02T13:00:00.000Z"]);
+assert.deepEqual(tr.map((r) => r.id), ["task:t1:2026-01-02T13:00:00.000Z", "task:t2:2026-01-02T13:00:00.000Z"]); // notify flag ignored
 assert.deepEqual(await taskReminders({}, ghFetch), []);
 console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length);

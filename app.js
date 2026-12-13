@@ -99,7 +99,6 @@ function render() {
     list.append(sec);
   }
   if (!tasks.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No tasks yet."; list.append(p); }
-  $("#tag-list").replaceChildren(...[...new Set(tasks.map((t) => t.tag).filter(Boolean))].map((v) => Object.assign(document.createElement("option"), { value: v })));
 }
 
 function taskRow(t) {
@@ -111,11 +110,12 @@ function taskRow(t) {
   const body = document.createElement("div");
   body.className = "task-body";
   body.addEventListener("click", () => openTask(t));
-  const title = document.createElement("div"); title.className = "task-title"; title.textContent = t.title;
+  const title = document.createElement("div"); title.className = "task-title";
+  if (t.tag) title.append(Object.assign(document.createElement("span"), { className: "task-tag", textContent: t.tag }));
+  title.append(document.createTextNode(t.title));
   const meta = document.createElement("div"); meta.className = "task-meta";
   const when = fmtWhen(t);
-  if (when) meta.append(Object.assign(document.createElement("span"), { className: "when", textContent: when + (t.notify && t.time ? " 🔔" : "") }));
-  if (t.tag) meta.append(Object.assign(document.createElement("span"), { className: "tag", textContent: t.tag }));
+  if (when) meta.append(Object.assign(document.createElement("span"), { className: "when", textContent: when }));
   body.append(title);
   if (meta.childNodes.length) body.append(meta);
   if (t.description) { const d = document.createElement("div"); d.className = "task-desc"; renderDesc(d, t.description); body.append(d); }
@@ -128,8 +128,9 @@ function openTask(t) {
   taskForm.reset();
   $("#task-dialog-title").textContent = t ? "Edit task" : "New task";
   $("#delete-btn").hidden = !t;
-  if (t) for (const k of ["title", "date", "time", "tag", "description"]) taskForm.elements[k].value = t[k] || "";
-  taskForm.elements.notify.checked = !!t?.notify;
+  if (t) for (const k of ["title", "date", "time", "description"]) taskForm.elements[k].value = t[k] || "";
+  for (const r of taskForm.elements.tag) r.checked = !!t && r.value === t.tag;
+  $("#done-field").hidden = !t; // Completed only when editing
   taskForm.elements.done.checked = !!t?.done;
   taskDialog.showModal();
 }
@@ -147,7 +148,7 @@ taskForm.addEventListener("submit", (e) => {
   const f = taskForm.elements;
   const data = {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
-    tag: f.tag.value.trim(), description: f.description.value, notify: f.notify.checked, done: f.done.checked,
+    tag: f.tag.value, description: f.description.value, done: f.done.checked,
   };
   data.dueAt = dueAt(data);
   if (!data.title) return;
@@ -161,6 +162,9 @@ $("#delete-btn").addEventListener("click", () => {
   taskDialog.close();
   save((all) => { const i = all.findIndex((y) => y.id === id); if (i >= 0) all.splice(i, 1); }, `Delete: ${t?.title || id}`);
 });
+let tagWasChecked = false;
+$("#tag-picker").addEventListener("pointerdown", (e) => { const r = e.target.closest("label")?.querySelector("input"); tagWasChecked = !!r?.checked; });
+$("#tag-picker").addEventListener("click", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r && tagWasChecked && e.target === r) { r.checked = false; tagWasChecked = false; } });
 $("#cancel-btn").addEventListener("click", () => taskDialog.close());
 $("#add-btn").addEventListener("click", () => (settings().token ? openTask(null) : openSettings()));
 

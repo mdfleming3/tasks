@@ -72,7 +72,7 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
   return { sent, failed };
 }
 
-// Tasks with notify on, not done, and a due time. Editing the time re-arms (new id).
+// Open tasks with a due time (date + time). Editing the time re-arms (new id).
 export async function taskReminders(env, fetchImpl = fetch) {
   if (!env.GH_REPO) return [];
   const url = `https://api.github.com/repos/${env.GH_REPO}/contents/data/tasks.json?ref=${env.GH_BRANCH || "main"}`;
@@ -82,7 +82,7 @@ export async function taskReminders(env, fetchImpl = fetch) {
   if (!res.ok) throw new Error(`tasks.json fetch failed: ${res.status}`);
   const tasks = await res.json();
   return tasks
-    .filter((t) => t.notify && !t.done && t.dueAt)
+    .filter((t) => !t.done && t.dueAt) // every task with a date and time notifies
     .map((t) => ({ id: `task:${t.id}:${t.dueAt}`, title: t.title, description: t.description || "", due: t.dueAt }));
 }
 

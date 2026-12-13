@@ -13,13 +13,6 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="bar">
-    <h1>Tasks</h1>
-    <div class="bar-actions">
-      <button class="btn btn-ghost" id="settings-btn" aria-label="Settings">⚙︎</button>
-      <button class="btn btn-primary" id="add-btn">+ Add</button>
-    </div>
-  </header>
   <p id="status" class="status" hidden></p>
   <main id="list"></main>
 
@@ -31,11 +24,16 @@
         <label>Date<input name="date" type="date"></label>
         <label>Time<input name="time" type="time"></label>
       </div>
-      <label>Tag<input name="tag" list="tag-list" autocomplete="off"></label>
-      <datalist id="tag-list"></datalist>
+      <div class="field-label">Tag</div>
+      <div class="tags" id="tag-picker">
+        <label><input type="radio" name="tag" value="❤️"><span>❤️</span></label>
+        <label><input type="radio" name="tag" value="🎨"><span>🎨</span></label>
+        <label><input type="radio" name="tag" value="🏋️‍♂️"><span>🏋️‍♂️</span></label>
+        <label><input type="radio" name="tag" value="💰"><span>💰</span></label>
+        <label><input type="radio" name="tag" value="🧠"><span>🧠</span></label>
+      </div>
       <label>Description<textarea name="description" rows="4"></textarea></label>
-      <label class="check"><input name="notify" type="checkbox"> Notify me (needs a date and time)</label>
-      <label class="check"><input name="done" type="checkbox"> Completed</label>
+      <label class="check" id="done-field"><input name="done" type="checkbox"> Completed</label>
       <div class="actions">
         <button type="button" class="btn btn-danger" id="delete-btn">Delete</button>
         <span class="spacer"></span>
@@ -59,6 +57,11 @@
       </div>
     </form>
   </dialog>
+
+  <nav class="tabs">
+    <button class="btn" id="settings-btn">Settings</button>
+    <button class="btn btn-primary" id="add-btn">+ Add task</button>
+  </nav>
 
   <script src="lib.js"></script>
   <script src="app.js"></script>
