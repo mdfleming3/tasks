@@ -188,7 +188,7 @@ settingsForm.addEventListener("submit", (e) => {
 });
 
 async function refresh() {
-  if (!settings().token || !settings().repo) { setStatus("Open Settings (⚙︎) to connect your GitHub repo."); render(); return; }
+  if (!settings().token || !settings().repo) { setStatus("Tap Settings to connect your GitHub repo."); render(); return; }
   setStatus("Loading…");
   try { await load(); setStatus(""); }
   catch (e) { setStatus(`${e instanceof TypeError ? "Couldn't reach GitHub" : e.message}. Showing the last saved copy.`, true); }
