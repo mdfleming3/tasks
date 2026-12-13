@@ -79,5 +79,21 @@
     "dueAt": "2026-12-14T12:15:00.000Z",
     "done": false,
     "created": "2026-12-13T22:03:21.474Z"
+  },
+  {
+    "id": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
+    "title": "Walk Ernie",
+    "date": "2026-12-14",
+    "time": "07:00",
+    "tag": "❤️",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-14T13:00:00.000Z",
+    "done": false,
+    "created": "2026-12-13T22:04:05.168Z"
   }
 ]
