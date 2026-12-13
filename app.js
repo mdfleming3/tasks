@@ -94,15 +94,18 @@ function titleEl(t) {
 }
 
 // One task row. meta: "when" (date and time), "time" (time only), or a custom string.
-function taskRow(t, meta = "when") {
+function taskRow(t, meta = "when", { canCheck = true } = {}) {
   const row = el("article", { className: "task" + (t.done ? " done" : "") });
-  const cb = el("input", { type: "checkbox", checked: !!t.done });
+  const cb = el("input", { type: "checkbox", checked: !!t.done, disabled: !canCheck });
   cb.setAttribute("aria-label", t.done ? "Restore" : "Complete");
   cb.addEventListener("change", () => setDone(t, cb.checked));
   const body = el("div", { className: "task-body" }, titleEl(t));
   body.addEventListener("click", () => openTask(t));
   const text = meta === "when" ? fmtWhen(t) : meta === "time" ? (t.time ? fmtTime(t.time) : "") : meta;
-  if (text) body.append(el("div", { className: "task-meta" }, el("span", { className: "when", textContent: text })));
+  const metaRow = el("div", { className: "task-meta" });
+  if (text) metaRow.append(el("span", { className: "when", textContent: text }));
+  if (t.repeat && !t.done) metaRow.append(el("span", { className: "repeat", textContent: "↻ " + repeatLabel(t.repeat) }));
+  if (metaRow.childNodes.length) body.append(metaRow);
   if (t.description) { const d = el("div", { className: "task-desc" }); renderDesc(d, t.description); body.append(d); }
   row.append(cb, body);
   return row;
@@ -112,6 +115,13 @@ function setDone(t, done) {
   save((all) => {
     const x = all.find((y) => y.id === t.id);
     if (!x) return;
+    if (done && x.repeat) {
+      const { repeat, ...occurrence } = x;
+      all.push({ ...occurrence, id: crypto.randomUUID(), seriesId: x.id, done: true, completedAt: new Date().toISOString() });
+      x.date = nextOccurrence(x.repeat, addDays(x.date, 1));
+      x.dueAt = dueAt(x);
+      return;
+    }
     x.done = done;
     if (done) x.completedAt = new Date().toISOString(); else delete x.completedAt;
   }, `${done ? "Complete" : "Restore"}: ${t.title}`);
@@ -190,7 +200,7 @@ function renderCalendar() {
   for (const d of days) {
     const items = tasksOn(tasks, d);
     const head = el("h2", { className: "cal-day-head" + (d === today ? " today" : ""), textContent: fmtDay(d) });
-    const card = el("div", { className: "card" }, ...(items.length ? items.map((t) => taskRow(t, "time")) : [el("div", { className: "cal-empty", textContent: "No tasks" })]));
+    const card = el("div", { className: "card" }, ...(items.length ? items.map((t) => taskRow(t, "time", { canCheck: !t.repeat || t.date === d })) : [el("div", { className: "cal-empty", textContent: "No tasks" })]));
     wrap.append(el("section", { className: "cal-day" }, head, card));
   }
   body.append(wrap);
@@ -208,10 +218,49 @@ function syncChips() {
   const today = ymd(new Date());
   document.querySelectorAll("#date-chips [data-date]").forEach((b) => b.classList.toggle("on", b.dataset.date === "" ? !f.date.value : f.date.value === addDays(today, Number(b.dataset.date))));
   document.querySelectorAll("#time-chips [data-time]").forEach((b) => b.classList.toggle("on", b.dataset.time === f.time.value));
-  $("#time-field").hidden = !f.date.value; // a time needs a date
+  $("#time-field").hidden = $("#repeat-field").hidden = !f.date.value; // time and repeat need a date
   f.date.classList.toggle("empty", !f.date.value);
   f.time.classList.toggle("empty", !f.time.value);
+  syncRepeat();
 }
+
+let editingRepeat = null; // the rule being edited, to keep its anchor
+let repeatDays = [];
+function ruleFromForm() {
+  const kind = f.repeat.value;
+  if (!kind || !f.date.value) return null;
+  const keep = editingRepeat && editingRepeat.kind === kind && f.date.value >= editingRepeat.anchor;
+  const r = { kind, anchor: keep ? editingRepeat.anchor : f.date.value };
+  if (kind === "everyN") r.every = Math.min(365, Math.max(2, Number(f.every.value) || 2));
+  if (kind === "multi") r.days = repeatDays.slice().sort();
+  return r;
+}
+function syncRepeat() {
+  const kind = f.repeat.value;
+  $("#repeat-every").hidden = kind !== "everyN";
+  $("#repeat-days").hidden = kind !== "multi";
+  document.querySelectorAll("#repeat-days [data-dow]").forEach((b) => b.classList.toggle("on", repeatDays.includes(Number(b.dataset.dow))));
+  const r = ruleFromForm();
+  const sum = $("#repeat-summary");
+  sum.hidden = !r;
+  if (!r) return;
+  if (kind === "multi" && !r.days.length) { sum.textContent = "Pick at least one day."; return; }
+  const next = nextOccurrence(r, f.date.value);
+  sum.textContent = repeatLabel(r) + (f.time.value ? ` at ${fmtTime(f.time.value)}` : " · add a time to get reminders")
+    + (next && next !== f.date.value ? ` · starts ${fmtDay(next)}` : "");
+}
+f.repeat.addEventListener("change", () => {
+  if (f.repeat.value === "multi" && !repeatDays.length && f.date.value) repeatDays = [dow(f.date.value)];
+  syncRepeat();
+});
+f.every.addEventListener("input", syncRepeat);
+$("#repeat-days").addEventListener("click", (e) => {
+  const v = e.target.dataset.dow;
+  if (v === undefined) return;
+  const n = Number(v);
+  repeatDays = repeatDays.includes(n) ? repeatDays.filter((x) => x !== n) : [...repeatDays, n];
+  syncRepeat();
+});
 $("#date-chips").addEventListener("click", (e) => {
   const v = e.target.dataset.date;
   if (v === undefined) return;
@@ -238,6 +287,10 @@ function openTask(t, defaults = {}) {
   for (const k of ["title", "date", "time", "description"]) f[k].value = src[k] || "";
   for (const r of f.tag) r.checked = !!t && r.value === t.tag;
   f.done.checked = !!t?.done;
+  editingRepeat = t?.repeat || null;
+  f.repeat.value = editingRepeat?.kind || "";
+  f.every.value = editingRepeat?.every || 3;
+  repeatDays = editingRepeat?.days?.slice() || [];
   syncChips();
   taskDialog.showModal();
   if (!t) f.title.focus();
@@ -257,6 +310,10 @@ taskForm.addEventListener("submit", (e) => {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
     tag: f.tag.value, description: f.description.value,
   };
+  data.repeat = ruleFromForm();
+  if (data.repeat?.kind === "multi" && !data.repeat.days.length) { syncRepeat(); return; }
+  if (data.repeat) data.date = nextOccurrence(data.repeat, data.date);
+  data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   data.dueAt = dueAt(data);
   if (!data.title) return;
   taskDialog.close();

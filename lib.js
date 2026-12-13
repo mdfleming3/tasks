@@ -67,7 +67,7 @@ function shiftAnchor(mode, anchor, dir) {
 
 // Open tasks on a date: untimed first, then by time.
 function tasksOn(tasks, date) {
-  return tasks.filter((t) => !t.done && t.date === date)
+  return tasks.filter((t) => !t.done && t.date && (t.date === date || (t.repeat && date > t.date && occursOn(t.repeat, date))))
     .sort((a, b) => `${a.time || ""}|${a.title}`.localeCompare(`${b.time || ""}|${b.title}`));
 }
 
@@ -76,4 +76,83 @@ function archived(tasks) {
   return tasks.filter((t) => t.done).sort((a, b) => (b.completedAt || b.updated || "").localeCompare(a.completedAt || a.updated || ""));
 }
 
-if (typeof module !== "undefined") module.exports = { linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };
+// ---------- recurrence ----------
+// repeat = { kind, anchor: "YYYY-MM-DD" (first date; keeps parity and day-of-month), every?: n, days?: [0-6] }
+const REPEAT_KINDS = {
+  daily: "Daily", everyN: "Every X days", weekly: "Weekly", multi: "Multiple days per week",
+  weekdays: "Weekdays (Mon–Fri)", weekends: "Weekends (Sat–Sun)", biweekly: "Every other week",
+  monthlyDate: "Monthly on this date", monthlyWeekday: "Monthly on this weekday",
+  quarterly: "Every 3 months", semiannual: "Every 6 months", annual: "Every year",
+};
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const dow = (s) => parseYmd(s).getDay();
+const daysBetween = (a, b) => Math.round((Date.UTC(...b.split("-").map((n, i) => n - (i === 1))) - Date.UTC(...a.split("-").map((n, i) => n - (i === 1)))) / 864e5);
+const daysInMonth = (s) => new Date(+s.slice(0, 4), +s.slice(5, 7), 0).getDate();
+const monthsBetween = (a, b) => (+b.slice(0, 4) - +a.slice(0, 4)) * 12 + (+b.slice(5, 7) - +a.slice(5, 7));
+const nthOf = (s) => Math.ceil(+s.slice(8) / 7); // 1..5
+const isLastOf = (s) => +s.slice(8) + 7 > daysInMonth(s);
+
+function occursOn(r, d) {
+  if (!r || d < r.anchor) return false;
+  const a = r.anchor, day = +d.slice(8), sameDay = day === Math.min(+a.slice(8), daysInMonth(d));
+  switch (r.kind) {
+    case "daily": return true;
+    case "everyN": return daysBetween(a, d) % Math.max(1, r.every || 1) === 0;
+    case "weekly": return dow(d) === dow(a);
+    case "biweekly": return daysBetween(a, d) % 14 === 0;
+    case "multi": return (r.days || []).includes(dow(d));
+    case "weekdays": return dow(d) >= 1 && dow(d) <= 5;
+    case "weekends": return dow(d) === 0 || dow(d) === 6;
+    case "monthlyDate": return sameDay;
+    case "quarterly": return sameDay && monthsBetween(a, d) % 3 === 0;
+    case "semiannual": return sameDay && monthsBetween(a, d) % 6 === 0;
+    case "annual": return a.slice(5, 7) === d.slice(5, 7) && sameDay;
+    case "monthlyWeekday": // a 5th weekday means "last" so it happens every month
+      return dow(d) === dow(a) && (nthOf(a) === 5 ? isLastOf(d) : nthOf(d) === nthOf(a));
+  }
+  return false;
+}
+
+// First occurrence on or after `from`.
+function nextOccurrence(r, from) {
+  let d = from < r.anchor ? r.anchor : from;
+  for (let i = 0; i < 800; i++, d = addDays(d, 1)) if (occursOn(r, d)) return d;
+  return null;
+}
+
+const ORD = ["", "1st", "2nd", "3rd", "4th", "last"];
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : { 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
+function repeatLabel(r) {
+  if (!r) return "";
+  const a = r.anchor, long = (s) => parseYmd(s).toLocaleDateString("en-US", { weekday: "long" });
+  switch (r.kind) {
+    case "everyN": return `Every ${r.every} days`;
+    case "weekly": return `Every ${long(a)}`;
+    case "biweekly": return `Every other ${long(a)}`;
+    case "multi": return (r.days || []).slice().sort().map((i) => DOW[i]).join(", ") || "Pick days";
+    case "monthlyDate": return `Monthly on the ${ordinal(+a.slice(8))}`;
+    case "monthlyWeekday": return `Monthly on the ${ORD[nthOf(a)]} ${long(a)}`;
+    case "annual": return `Every year on ${parseYmd(a).toLocaleDateString("en-US", { month: "long", day: "numeric" })}`;
+  }
+  return REPEAT_KINDS[r.kind] || "";
+}
+
+// ---------- time zones (the Worker runs in UTC) ----------
+function ymdInTz(ms, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(ms).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+function tzOffsetMs(ms, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(ms).map((x) => [x.type, +x.value]));
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+}
+// Wall-clock date + time in tz -> UTC ISO string.
+function zonedToUtc(date, time, tz) {
+  const [y, m, d] = date.split("-").map(Number), [hh, mm] = time.split(":").map(Number);
+  const guess = Date.UTC(y, m - 1, d, hh, mm);
+  let ms = guess - tzOffsetMs(guess, tz);
+  ms = guess - tzOffsetMs(ms, tz); // second pass settles DST edges
+  return new Date(ms).toISOString();
+}
+
+if (typeof module !== "undefined") module.exports = { REPEAT_KINDS, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };

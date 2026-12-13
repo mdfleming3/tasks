@@ -1,6 +1,6 @@
 // Unit test for run(): window sends, no duplicates, catch-up of missed reminders, burst.
 import assert from "node:assert/strict";
-import { run, taskReminders } from "../src/index.js";
+import { run, taskReminders, tasksToReminders } from "../src/index.js";
 const store = new Map();
 const KV = {
   get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
@@ -36,12 +36,29 @@ for (let i = 0; i < 6; i++) tries += (await run(env, T + 300_000 + i * 60_000, f
 assert.equal(tries, 3);
 // tasks.json -> reminders: every open task with dueAt
 const ghFetch = async () => ({ ok: true, json: async () => [
-  { id: "t1", title: "Gym", notify: true, done: false, dueAt: "2026-01-02T13:00:00.000Z", description: "https://x.com" },
-  { id: "t2", title: "Off", notify: false, done: false, dueAt: "2026-01-02T13:00:00.000Z" },
-  { id: "t3", title: "Done", notify: true, done: true, dueAt: "2026-01-02T13:00:00.000Z" },
+  { id: "t1", title: "Gym", notify: true, done: false, date: "2026-01-02", time: "07:00", dueAt: "2026-01-02T13:00:00.000Z", description: "https://x.com" },
+  { id: "t2", title: "Off", notify: false, done: false, date: "2026-01-02", time: "07:00", dueAt: "2026-01-02T13:00:00.000Z" },
+  { id: "t3", title: "Done", notify: true, done: true, date: "2026-01-02", time: "07:00", dueAt: "2026-01-02T13:00:00.000Z" },
   { id: "t4", title: "No time", notify: true, done: false, dueAt: null },
 ] });
 const tr = await taskReminders({ GH_REPO: "o/r" }, ghFetch);
 assert.deepEqual(tr.map((r) => r.id), ["task:t1:2026-01-02T13:00:00.000Z", "task:t2:2026-01-02T13:00:00.000Z"]); // notify flag ignored
 assert.deepEqual(await taskReminders({}, ghFetch), []);
-console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length);
+// repeating: weekday 8:00 in Chicago; on Mon 2026-12-14 at 14:00:30Z it is due 14:00Z
+const rep = [{ id: "w", title: "Standup", date: "2026-12-14", time: "08:00", tz: "America/Chicago", repeat: { kind: "weekdays", anchor: "2026-12-14" } }];
+let rr = tasksToReminders(rep, Date.parse("2026-12-14T14:00:30Z"));
+assert.deepEqual(rr.map((r) => r.due), ["2026-12-14T14:00:00.000Z"]);
+rr = tasksToReminders(rep, Date.parse("2026-12-16T14:00:30Z")); // Wed: Tue (missed) + Wed, even though Mon wasn't checked off
+assert.deepEqual(rr.map((r) => r.due), ["2026-12-15T14:00:00.000Z", "2026-12-16T14:00:00.000Z"]);
+rr = tasksToReminders(rep, Date.parse("2026-12-19T14:00:30Z")); // Sat: only Fri from yesterday
+assert.deepEqual(rr.map((r) => r.due), ["2026-12-18T14:00:00.000Z"]);
+assert.equal(tasksToReminders([{ ...rep[0], date: "2026-12-17" }], Date.parse("2026-12-16T14:00:30Z")).length, 0); // already advanced past
+// end to end: the cron run sends the repeating occurrence once
+store.clear(); store.set("reminders", "[]"); calls.length = 0;
+const ghRep = async () => ({ ok: true, json: async () => rep });
+const sched = Date.parse("2026-12-14T14:00:28Z");
+const envR = { KV, TG_TOKEN: "x", TG_CHAT: "1", GH_REPO: "o/r" };
+const both = async (url, init) => (String(url).includes("api.github.com") ? ghRep() : fakeFetch(url, init));
+assert.equal((await run(envR, sched, both)).sent.length, 1);
+assert.equal((await run(envR, sched + 60_000, both)).sent.length, 0);
+console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length, "; repeat ok");

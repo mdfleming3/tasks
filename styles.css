@@ -74,7 +74,7 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / 0.45); }
 dialog h2 { font: 600 1.15rem/1.3 var(--sans); margin: 0 0 0.25rem; }
 dialog label { display: block; margin: 1rem 0; font-size: 0.85rem; color: var(--muted); }
-dialog input:not([type=checkbox]), dialog textarea {
+dialog input:not([type=checkbox]):not([type=radio]), dialog textarea, dialog select {
   display: block; width: 100%; margin-top: 0.35rem; font: 16px/1.6 var(--sans); color: var(--text); background: var(--bg);
   border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.85rem;
 }
@@ -157,3 +157,12 @@ dialog input.picker.empty { color: var(--muted); }
   dialog textarea { min-height: 76px; }
   .field-label { margin-top: 0.75rem; }
 }
+
+/* Repeat */
+dialog select.picker { height: 2.9rem; padding-top: 0; padding-bottom: 0; color-scheme: light dark; }
+dialog label.inline { display: flex; align-items: center; gap: 0.5rem; margin: 0.6rem 0 0; color: var(--text); font-size: 0.95rem; }
+dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
+#repeat-days { margin: 0.6rem 0 0; }
+#repeat-summary { margin-top: 0.5rem; }
+#repeat-field .field-label { margin-top: 0.9rem; }
+.task-meta .repeat { color: var(--muted); }

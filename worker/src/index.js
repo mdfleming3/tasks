@@ -2,6 +2,8 @@
 // Reminders live in KV key "reminders" (set by scripts/schedule.mjs), not in the repo.
 // Sent-state: KV "sent:<id>". Log: KV "log" (JSON array, newest last).
 
+import lib from "../../lib.js";
+
 const WINDOW_MS = 60_000;
 const CATCHUP_MS = 24 * 3600_000; // look back this far for missed reminders
 const SETTLE_MS = 120_000; // only catch up reminders older than this (avoids KV lag duplicates)
@@ -30,7 +32,7 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
   const runAt = Date.now();
   const testReminders = (await env.KV.get("reminders", "json")) || []; // Phase 1 spike list; delete the key after the spike
   let ghError = null; // a GitHub outage must not block other reminders
-  const reminders = testReminders.concat(await taskReminders(env, fetchImpl).catch((e) => ((ghError = String(e)), [])));
+  const reminders = testReminders.concat(await taskReminders(env, fetchImpl, scheduledTime).catch((e) => ((ghError = String(e)), [])));
   const sent = [];
   const failed = [];
 
@@ -73,7 +75,7 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
 }
 
 // Open tasks with a due time (date + time). Editing the time re-arms (new id).
-export async function taskReminders(env, fetchImpl = fetch) {
+export async function taskReminders(env, fetchImpl = fetch, nowMs = Date.now()) {
   if (!env.GH_REPO) return [];
   const url = `https://api.github.com/repos/${env.GH_REPO}/contents/data/tasks.json?ref=${env.GH_BRANCH || "main"}`;
   const headers = { Accept: "application/vnd.github.raw+json", "User-Agent": "task-notify-worker", "X-GitHub-Api-Version": "2022-11-28" };
@@ -81,9 +83,29 @@ export async function taskReminders(env, fetchImpl = fetch) {
   const res = await fetchImpl(url, { headers });
   if (!res.ok) throw new Error(`tasks.json fetch failed: ${res.status}`);
   const tasks = await res.json();
-  return tasks
-    .filter((t) => !t.done && t.dueAt) // every task with a date and time notifies
-    .map((t) => ({ id: `task:${t.id}:${t.dueAt}`, title: t.title, description: t.description || "", due: t.dueAt }));
+  return tasksToReminders(tasks, nowMs);
+}
+
+// Every open task with a date and time notifies. A repeating task notifies on each occurrence
+// in the last day (so missed runs catch up), from its pending date on, even if earlier ones weren't checked off.
+export function tasksToReminders(tasks, nowMs) {
+  const out = [];
+  for (const t of tasks) {
+    if (t.done || !t.date || !t.time) continue;
+    const base = { title: t.title, description: t.description || "" };
+    if (!t.repeat) {
+      if (t.dueAt) out.push({ ...base, id: `task:${t.id}:${t.dueAt}`, due: t.dueAt });
+      continue;
+    }
+    const tz = t.tz || "America/Chicago";
+    const today = lib.ymdInTz(nowMs, tz);
+    for (const d of [lib.addDays(today, -1), today]) {
+      if (d < t.date || !lib.occursOn(t.repeat, d)) continue;
+      const due = lib.zonedToUtc(d, t.time, tz);
+      out.push({ ...base, id: `task:${t.id}:${due}`, due });
+    }
+  }
+  return out;
 }
 
 async function sendTelegram(env, r, due, sendAt, late, fetchImpl) {

@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -67,6 +67,36 @@
         <input name="time" type="time" class="picker" aria-label="Time">
       </div>
 
+      <div id="repeat-field">
+        <div class="field-label">Repeat</div>
+        <select name="repeat" class="picker" aria-label="Repeat">
+          <option value="">Never</option>
+          <option value="daily">Daily</option>
+          <option value="everyN">Every X days</option>
+          <option value="weekly">Weekly</option>
+          <option value="multi">Multiple days per week</option>
+          <option value="weekdays">Weekdays (Mon–Fri)</option>
+          <option value="weekends">Weekends (Sat–Sun)</option>
+          <option value="biweekly">Every other week</option>
+          <option value="monthlyDate">Monthly by date</option>
+          <option value="monthlyWeekday">Monthly by weekday</option>
+          <option value="quarterly">Every 3 months</option>
+          <option value="semiannual">Every 6 months</option>
+          <option value="annual">Every year</option>
+        </select>
+        <label class="inline" id="repeat-every">Every <input name="every" type="number" min="2" max="365" value="3" inputmode="numeric"> days</label>
+        <div class="chips" id="repeat-days">
+          <button type="button" class="btn chip" data-dow="0">Sun</button>
+          <button type="button" class="btn chip" data-dow="1">Mon</button>
+          <button type="button" class="btn chip" data-dow="2">Tue</button>
+          <button type="button" class="btn chip" data-dow="3">Wed</button>
+          <button type="button" class="btn chip" data-dow="4">Thu</button>
+          <button type="button" class="btn chip" data-dow="5">Fri</button>
+          <button type="button" class="btn chip" data-dow="6">Sat</button>
+        </div>
+        <p class="hint" id="repeat-summary"></p>
+      </div>
+
       <div class="field-label">Tag</div>
       <div class="tags" id="tag-picker">
         <label><input type="radio" name="tag" value="❤️"><span>❤️</span></label>
@@ -101,7 +131,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="lib.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
