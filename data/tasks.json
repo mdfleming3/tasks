@@ -262,7 +262,7 @@
     "id": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
     "title": "Add To-do items for day",
     "date": "2026-12-15",
-    "time": "08:30",
+    "time": "08:15",
     "tag": "🧠",
     "description": "",
     "repeat": {
@@ -272,8 +272,9 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.052Z",
-    "dueAt": "2026-12-15T14:30:00.000Z",
-    "updated": "2026-12-14T16:23:28.275Z"
+    "dueAt": "2026-12-15T14:15:00.000Z",
+    "updated": "2026-12-14T22:16:45.937Z",
+    "dur": 15
   },
   {
     "id": "97b954e6-739b-4569-9f04-370c05b2f097",
