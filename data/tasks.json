@@ -472,15 +472,15 @@
     "id": "56b2a281-bbe1-46e2-82ea-445eac0a667e",
     "title": "Create final order for name badges",
     "date": "2026-12-15",
-    "time": "09:00",
+    "time": "09:30",
     "tag": "",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.055Z",
-    "dueAt": "2026-12-15T15:00:00.000Z",
-    "updated": "2026-12-14T17:01:51.727Z"
+    "dueAt": "2026-12-15T15:30:00.000Z",
+    "updated": "2026-12-14T17:19:12.593Z"
   },
   {
     "id": "b4e3ad7c-5329-4680-9370-93c546224093",
