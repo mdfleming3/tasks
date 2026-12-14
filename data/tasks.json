@@ -186,10 +186,9 @@
     "description": "",
     "tz": "America/Chicago",
     "dueAt": "2026-12-14T17:00:00.000Z",
-    "done": true,
+    "done": false,
     "created": "2026-12-13T22:01:11.933Z",
-    "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
-    "completedAt": "2026-12-14T15:37:57.502Z"
+    "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24"
   },
   {
     "id": "9415f066-97ca-45a7-bc3b-d72cda2e1177",
