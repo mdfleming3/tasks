@@ -355,7 +355,7 @@
   {
     "id": "425261b0-bc73-40c7-8e81-ffed037f9b34",
     "title": "Walk & Feed Ernie",
-    "date": "2026-12-14",
+    "date": "2026-12-17",
     "time": "17:15",
     "tag": "❤️",
     "description": "",
@@ -373,7 +373,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-14T23:15:00.000Z",
+    "dueAt": "2026-12-17T23:15:00.000Z",
     "updated": "2026-12-14T22:15:10.513Z",
     "high": false,
     "dur": 30
@@ -1593,5 +1593,22 @@
     "done": false,
     "created": "2026-12-14T22:26:09.038Z",
     "updated": "2026-12-14T22:30:54.981Z"
+  },
+  {
+    "id": "ef6f2718-97e7-42c6-9df5-439b5c0b322c",
+    "title": "Walk & Feed Ernie",
+    "date": "2026-12-14",
+    "time": "17:15",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-14T23:15:00.000Z",
+    "updated": "2026-12-14T22:15:10.513Z",
+    "high": false,
+    "dur": 30,
+    "seriesId": "425261b0-bc73-40c7-8e81-ffed037f9b34",
+    "completedAt": "2026-12-14T23:56:31.526Z"
   }
 ]
