@@ -393,7 +393,7 @@
     "title": "Walk & Feed Ernie",
     "date": "2026-12-14",
     "time": "17:15",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "multi",
@@ -409,7 +409,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-14T23:15:00.000Z"
+    "dueAt": "2026-12-14T23:15:00.000Z",
+    "updated": "2026-12-14T16:46:03.638Z"
   },
   {
     "id": "087261fc-b526-4744-aab6-011859033bee",
