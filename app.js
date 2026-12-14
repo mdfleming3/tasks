@@ -62,6 +62,8 @@ const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form")
 const VIEWS = ["list", "calendar", "archive"];
 let editingId = null;
 let cal = JSON.parse(localStorage.getItem("tasks.cal") || "null") || { mode: "week", anchor: ymd(new Date()) };
+if (cal.mode === "day") cal.mode = "3day"; // Day view was removed
+const phone = matchMedia("(max-width: 599px)"); // no calendar on phones
 
 function setStatus(msg, isError = false) {
   statusEl.hidden = !msg;
@@ -130,13 +132,14 @@ function setDone(t, done) {
 // ---------- views ----------
 function currentView() {
   const v = location.hash.replace(/^#\//, "");
+  if (v === "calendar" && phone.matches) return "list";
   return VIEWS.includes(v) ? v : "list";
 }
 
 function render() {
   const view = currentView();
   for (const v of VIEWS) $(`#view-${v}`).hidden = v !== view;
-  document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === (view === "archive" ? "list" : view)));
   ({ list: renderList, calendar: renderCalendar, archive: renderArchive })[view]();
 }
 
@@ -151,12 +154,14 @@ function renderList() {
     root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card));
   }
   if (!root.childNodes.length) root.append(el("p", { className: "empty", textContent: "Nothing to do. Tap + to add a task." }));
+  const n = archived(tasks).length;
+  root.append(el("a", { className: "archive-link", href: "#/archive", textContent: n ? `Archive (${n}) →` : "Archive →" }));
 }
 
 function renderArchive() {
   const root = $("#view-archive");
   const done = archived(tasks);
-  root.replaceChildren(el("h2", { className: "view-title", textContent: "Archive" }));
+  root.replaceChildren(el("a", { className: "back-link", href: "#/list", textContent: "← List" }), el("h2", { className: "view-title", textContent: "Archive" }));
   if (!done.length) { root.append(el("p", { className: "empty", textContent: "Completed tasks will appear here." })); return; }
   const when = (t) => (t.completedAt ? `Completed ${fmtDay(ymd(new Date(t.completedAt)))}` : "Completed");
   root.append(el("div", { className: "card" }, ...done.map((t) => taskRow(t, when(t)))));
@@ -169,7 +174,6 @@ function renderCalendar() {
   const days = calendarDays(cal.mode, cal.anchor);
   const today = ymd(new Date());
   const title = cal.mode === "month" ? fmtDay(cal.anchor, { month: "long", year: "numeric" })
-    : cal.mode === "day" ? fmtDay(days[0], { weekday: "long", month: "short", day: "numeric" })
     : `${fmtDay(days[0], { month: "short", day: "numeric" })} – ${fmtDay(days.at(-1), { month: "short", day: "numeric" })}`;
   $("#cal-title").textContent = title;
   const body = $("#cal-body");
@@ -189,7 +193,7 @@ function renderCalendar() {
         cell.append(chip);
       }
       if (items.length > 3) cell.append(el("div", { className: "mmore", textContent: `+${items.length - 3}` }));
-      cell.addEventListener("click", () => { cal = { mode: "day", anchor: d }; render(); });
+      cell.addEventListener("click", () => { cal = { mode: "3day", anchor: d }; render(); });
       grid.append(cell);
     }
     body.append(grid);
@@ -207,6 +211,7 @@ function renderCalendar() {
 }
 
 window.addEventListener("hashchange", render);
+phone.addEventListener("change", render);
 $("#cal-modes").addEventListener("click", (e) => { const m = e.target.dataset.mode; if (m) { cal.mode = m; render(); } });
 $("#cal-prev").addEventListener("click", () => { cal.anchor = shiftAnchor(cal.mode, cal.anchor, -1); render(); });
 $("#cal-next").addEventListener("click", () => { cal.anchor = shiftAnchor(cal.mode, cal.anchor, 1); render(); });
@@ -338,10 +343,18 @@ let tagWasChecked = false;
 $("#tag-picker").addEventListener("pointerdown", (e) => { const r = e.target.closest("label")?.querySelector("input"); tagWasChecked = !!r?.checked; });
 $("#tag-picker").addEventListener("click", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r && tagWasChecked && e.target === r) { r.checked = false; tagWasChecked = false; } });
 $("#cancel-btn").addEventListener("click", () => taskDialog.close());
+
+// Tap outside a popup (on the dimmed backdrop) closes it without saving.
+for (const d of [taskDialog, settingsDialog]) {
+  let downOutside = false; // only when the press both starts and ends outside, so text-selection drags don't close it
+  const outside = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+  d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });
+  d.addEventListener("click", (e) => { if (downOutside && e.target === d && outside(e)) d.close(); downOutside = false; });
+}
 $("#add-btn").addEventListener("click", () => {
   if (!settings().token) return openSettings();
   // In a Day calendar, new tasks default to that day.
-  openTask(null, currentView() === "calendar" && cal.mode === "day" ? { date: cal.anchor } : {});
+  openTask(null);
 });
 
 // ---------- settings ----------

@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -18,7 +18,6 @@
   <main id="view-calendar" hidden>
     <div class="cal-head">
       <div class="seg" id="cal-modes">
-        <button type="button" data-mode="day">Day</button>
         <button type="button" data-mode="3day">3-Day</button>
         <button type="button" data-mode="week">Week</button>
         <button type="button" data-mode="month">Month</button>
@@ -36,8 +35,7 @@
 
   <nav class="tabs">
     <a href="#/list" data-view="list">List</a>
-    <a href="#/calendar" data-view="calendar">Calendar</a>
-    <a href="#/archive" data-view="archive">Archive</a>
+    <a href="#/calendar" data-view="calendar" class="cal-tab">Calendar</a>
     <a href="#" id="settings-btn">Settings</a>
     <button class="add" id="add-btn" aria-label="Add task">+</button>
   </nav>
@@ -104,6 +102,7 @@
         <label><input type="radio" name="tag" value="🏋️‍♂️"><span>🏋️‍♂️</span></label>
         <label><input type="radio" name="tag" value="💰"><span>💰</span></label>
         <label><input type="radio" name="tag" value="🧠"><span>🧠</span></label>
+        <label><input type="radio" name="tag" value="🥦"><span>🥦</span></label>
       </div>
       <label>Description<textarea name="description" rows="3"></textarea></label>
       <label class="check" id="done-field"><input name="done" type="checkbox"> Completed (moves to Archive)</label>
@@ -131,7 +130,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="lib.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

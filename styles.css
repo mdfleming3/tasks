@@ -150,7 +150,7 @@ dialog input.picker.empty { color: var(--muted); }
 /* Phones: the task sheet becomes a bottom sheet that fits the screen */
 @media (max-width: 599px) {
   dialog {
-    width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0;
+    width: calc(100% - 20px); max-width: calc(100% - 20px); margin: auto 10px 0; border-radius: 16px 16px 0 0;
     max-height: 92dvh; padding: 1rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
   }
   dialog label { margin: 0.75rem 0; }
@@ -166,3 +166,11 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 #repeat-summary { margin-top: 0.5rem; }
 #repeat-field .field-label { margin-top: 0.9rem; }
 .task-meta .repeat { color: var(--muted); }
+
+/* Archive link at the end of the list */
+.archive-link, .back-link { color: var(--muted); font-size: 0.9rem; text-decoration: none; padding: 0.4rem 0; }
+.archive-link { display: block; width: max-content; margin: 1.5rem auto 0; }
+.back-link { display: inline-block; margin-top: 0.6rem; }
+@media (hover: hover) { .archive-link:hover, .back-link:hover { color: var(--text); } }
+/* No calendar on phones */
+@media (max-width: 599px) { .tabs .cal-tab { display: none; } }
