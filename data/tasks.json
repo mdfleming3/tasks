@@ -512,14 +512,15 @@
     "id": "b6c82b60-fa69-4608-8e11-a7593dd8c837",
     "title": "Pay OCBF Sponsorship",
     "date": "2026-12-15",
-    "time": "12:00",
+    "time": "09:30",
     "tag": "",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.057Z",
-    "dueAt": "2026-12-15T18:00:00.000Z"
+    "dueAt": "2026-12-15T15:30:00.000Z",
+    "updated": "2026-12-14T17:01:54.750Z"
   },
   {
     "id": "446d7d03-474d-42b7-9c98-a9decf46ff09",
