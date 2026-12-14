@@ -151,7 +151,13 @@ function renderList() {
   for (const key of Object.keys(names)) {
     if (!g[key].length) continue;
     const card = el("div", { className: "card" }, ...g[key].map((t) => taskRow(t)));
-    root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card));
+    if (key !== "upcoming") { root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card)); continue; }
+    const closed = localStorage.getItem("tasks.upcomingClosed") === "1";
+    const toggle = el("button", { type: "button", className: "group-toggle" + (closed ? " closed" : ""), textContent: `${names[key]} · ${g[key].length}` });
+    toggle.setAttribute("aria-expanded", String(!closed));
+    toggle.addEventListener("click", () => { localStorage.setItem("tasks.upcomingClosed", closed ? "0" : "1"); render(); });
+    card.hidden = closed;
+    root.append(el("section", { className: `group ${key}` }, el("h2", {}, toggle), card));
   }
   if (!root.childNodes.length) root.append(el("p", { className: "empty", textContent: "Nothing to do. Tap + to add a task." }));
   const n = archived(tasks).length;
@@ -189,7 +195,7 @@ function renderCalendar() {
       const items = tasksOn(tasks, d);
       for (const t of items.slice(0, 3)) {
         const chip = el("button", { type: "button", className: "mtask", textContent: (t.tag ? t.tag + " " : "") + t.title });
-        chip.addEventListener("click", (e) => { e.stopPropagation(); openTask(t); });
+        chip.addEventListener("click", (e) => { e.stopPropagation(); openTask(t, {}, t.repeat ? d : null); });
         cell.append(chip);
       }
       if (items.length > 3) cell.append(el("div", { className: "mmore", textContent: `+${items.length - 3}` }));
@@ -200,14 +206,129 @@ function renderCalendar() {
     return;
   }
 
-  const wrap = el("div", { className: `cal-days n${days.length}` });
+  renderTimeGrid(body, days, today);
+}
+
+// ---------- time grid (3-Day, Week) ----------
+const HOUR_PX = 48, SNAP = 15;
+let gridScroll = null; // keep the scroll position across re-renders
+function renderTimeGrid(body, days, today) {
+  const cols = `3.4rem repeat(${days.length}, minmax(0, 1fr))`;
+  const row = (cls) => { const r = el("div", { className: cls }); r.style.gridTemplateColumns = cols; return r; };
+  const head = row("tg-head"), allday = row("tg-allday"), grid = row("tg-grid");
+  head.append(el("div"));
+  allday.append(el("div", { className: "tg-label", textContent: "all-day" }));
+  const gutter = el("div", { className: "tg-gutter" });
+  for (let h = 1; h < 24; h++) {
+    const lab = el("div", { className: "tg-hour", textContent: new Date(2000, 0, 1, h).toLocaleTimeString([], { hour: "numeric" }) });
+    lab.style.top = h * HOUR_PX + "px";
+    gutter.append(lab);
+  }
+  grid.append(gutter);
+  grid.style.height = 24 * HOUR_PX + "px";
+  let earliest = 24 * 60;
   for (const d of days) {
     const items = tasksOn(tasks, d);
-    const head = el("h2", { className: "cal-day-head" + (d === today ? " today" : ""), textContent: fmtDay(d) });
-    const card = el("div", { className: "card" }, ...(items.length ? items.map((t) => taskRow(t, "time", { canCheck: !t.repeat || t.date === d })) : [el("div", { className: "cal-empty", textContent: "No tasks" })]));
-    wrap.append(el("section", { className: "cal-day" }, head, card));
+    head.append(el("div", { className: "tg-day" + (d === today ? " today" : "") },
+      el("span", { className: "tg-dow", textContent: fmtDay(d, { weekday: "short" }) }), el("span", { className: "tg-num", textContent: String(+d.slice(8)) })));
+    const cell = el("div", { className: "tg-allday-cell" });
+    cell.dataset.date = d;
+    for (const t of items.filter((t) => !t.time)) cell.append(gridEvent(t, d));
+    allday.append(cell);
+    const col = el("div", { className: "tg-col" + (d === today ? " today" : "") });
+    col.dataset.date = d;
+    for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time) })))) {
+      const ev = gridEvent(item.t, d);
+      ev.style.top = (item.start / 60) * HOUR_PX + "px";
+      ev.style.left = `calc(${(lane / lanes) * 100}% + 2px)`;
+      ev.style.width = `calc(${100 / lanes}% - 4px)`;
+      col.append(ev);
+      earliest = Math.min(earliest, item.start);
+    }
+    if (d === today) {
+      const now = new Date(), line = el("div", { className: "tg-now" });
+      line.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX + "px";
+      col.append(line);
+    }
+    grid.append(col);
   }
-  body.append(wrap);
+  const scroll = el("div", { className: "tg-scroll" }, grid);
+  scroll.addEventListener("scroll", () => (gridScroll = scroll.scrollTop));
+  body.append(el("div", { className: "tg" }, head, allday, scroll));
+  scroll.scrollTop = gridScroll ?? (Math.min(earliest, 8 * 60) / 60 - 1) * HOUR_PX;
+}
+
+function gridEvent(t, d) {
+  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") });
+  ev.append(el("span", { className: "tg-ev-title", textContent: (t.tag ? t.tag + " " : "") + t.title }));
+  if (t.time) ev.append(el("span", { className: "tg-ev-time", textContent: fmtTime(t.time) }));
+  if (t.repeat) ev.title = "↻ " + repeatLabel(t.repeat);
+  ev.addEventListener("pointerdown", (e) => startDrag(e, ev, t, d));
+  return ev;
+}
+
+// Drag a task to another time or day (snaps to 15 min); drop on the all-day row to clear its time.
+// A plain tap opens it. Moving one date of a repeating task moves only that date.
+function startDrag(e, ev, t, d) {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  ev.setPointerCapture(e.pointerId);
+  const sx = e.clientX, sy = e.clientY, r0 = ev.getBoundingClientRect();
+  const grabY = t.time ? sy - r0.top : 8;
+  const ghost = el("div", { className: "tg-ev tg-ghost" });
+  let moving = false, drop = null;
+  const scroll = document.querySelector(".tg-scroll");
+  const at = (x, y) => {
+    const hit = (sel) => [...document.querySelectorAll(sel)].find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right && y >= r.top && y < r.bottom; });
+    const cell = hit(".tg-allday-cell");
+    if (cell) return { date: cell.dataset.date, time: null, node: cell };
+    const sr = scroll.getBoundingClientRect();
+    const col = hit(".tg-col") || (y >= sr.top && [...document.querySelectorAll(".tg-col")].find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right; }));
+    if (!col) return null;
+    const mins = snapMin(((y - grabY - col.getBoundingClientRect().top) / HOUR_PX) * 60, SNAP);
+    return { date: col.dataset.date, time: fromMin(mins), node: col, mins };
+  };
+  const move = (m) => {
+    if (!moving && Math.hypot(m.clientX - sx, m.clientY - sy) < 5) return;
+    if (!moving) { moving = true; ev.classList.add("dragging"); }
+    const sr = scroll.getBoundingClientRect(); // auto-scroll near the edges
+    if (m.clientY > sr.bottom - 30) scroll.scrollTop += 12; else if (m.clientY < sr.top + 30 && m.clientY > sr.top) scroll.scrollTop -= 12;
+    drop = at(m.clientX, m.clientY);
+    if (!drop) return ghost.remove();
+    ghost.textContent = drop.time ? fmtTime(drop.time) : "all-day";
+    ghost.classList.toggle("untimed", !drop.time);
+    ghost.style.top = drop.time ? (drop.mins / 60) * HOUR_PX + "px" : "";
+    if (ghost.parentNode !== drop.node) drop.node.append(ghost);
+  };
+  const up = () => {
+    ev.removeEventListener("pointermove", move);
+    ev.removeEventListener("pointerup", up);
+    ev.removeEventListener("pointercancel", cancel);
+    ghost.remove();
+    ev.classList.remove("dragging");
+    if (!moving) return openTask(t, {}, t.repeat ? d : null);
+    if (drop) moveTask(t, d, drop.date, drop.time);
+  };
+  const cancel = () => { moving = false; drop = null; ghost.remove(); ev.classList.remove("dragging"); ev.removeEventListener("pointermove", move); ev.removeEventListener("pointerup", up); };
+  ev.addEventListener("pointermove", move);
+  ev.addEventListener("pointerup", up);
+  ev.addEventListener("pointercancel", cancel);
+}
+
+function moveTask(t, from, date, time) {
+  if (date === from && (time || null) === (t.time || null)) return;
+  const label = `${fmtDay(date)}${time ? " " + time : ""}`;
+  if (t.repeat) {
+    const data = { date, time, repeat: null };
+    data.dueAt = dueAt(data);
+    return saveOccurrence(t.id, from, data);
+  }
+  save((all) => {
+    const x = all.find((y) => y.id === t.id);
+    if (!x) return;
+    Object.assign(x, { date, time, updated: new Date().toISOString() });
+    x.dueAt = dueAt(x);
+  }, `Move: ${t.title} → ${label}`);
 }
 
 window.addEventListener("hashchange", render);
@@ -236,6 +357,7 @@ function ruleFromForm() {
   if (!kind || !f.date.value) return null;
   const keep = editingRepeat && editingRepeat.kind === kind && f.date.value >= editingRepeat.anchor;
   const r = { kind, anchor: keep ? editingRepeat.anchor : f.date.value };
+  if (keep && editingRepeat.skip?.length) r.skip = editingRepeat.skip.slice();
   if (kind === "everyN") r.every = Math.min(365, Math.max(2, Number(f.every.value) || 2));
   if (kind === "multi") r.days = repeatDays.slice().sort();
   return r;
@@ -282,16 +404,19 @@ $("#time-chips").addEventListener("click", (e) => {
 f.date.addEventListener("input", syncChips);
 f.time.addEventListener("input", syncChips);
 
-function openTask(t, defaults = {}) {
+// occ: which date of a repeating task was tapped (defaults to its next pending date).
+let editingOcc = null;
+function openTask(t, defaults = {}, occ = null) {
   editingId = t ? t.id : null;
+  editingOcc = t?.repeat ? occ || t.date : null;
   taskForm.reset();
   $("#task-dialog-title").textContent = t ? "Edit task" : "New task";
   $("#delete-btn").hidden = !t;
-  $("#done-field").hidden = !t; // never on a new task
-  const src = t || defaults;
+  $("#save-one-btn").hidden = !editingOcc;
+  $("#save-btn").textContent = editingOcc ? "Save all" : "Save";
+  const src = t ? { ...t, date: editingOcc || t.date } : defaults;
   for (const k of ["title", "date", "time", "description"]) f[k].value = src[k] || "";
   for (const r of f.tag) r.checked = !!t && r.value === t.tag;
-  f.done.checked = !!t?.done;
   editingRepeat = t?.repeat || null;
   f.repeat.value = editingRepeat?.kind || "";
   f.every.value = editingRepeat?.every || 3;
@@ -304,13 +429,14 @@ function openTask(t, defaults = {}) {
 async function save(fn, message) {
   if (!settings().token || !settings().repo) { render(); openSettings(); return; }
   setStatus("Saving…");
+  const real = tasks, preview = structuredClone(tasks); // show the change right away; GitHub catches up
+  fn(preview); tasks = preview; render(); tasks = real;
   try { await mutate(fn, message); setStatus(""); }
   catch (e) { setStatus(e instanceof TypeError ? "Couldn't reach GitHub. Your change wasn't saved." : e.message, true); }
   render();
 }
 
-taskForm.addEventListener("submit", (e) => {
-  e.preventDefault();
+function formData() {
   const data = {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
     tag: f.tag.value, description: f.description.value,
@@ -320,17 +446,22 @@ taskForm.addEventListener("submit", (e) => {
   if (data.repeat) data.date = nextOccurrence(data.repeat, data.date);
   data.tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
   data.dueAt = dueAt(data);
-  if (!data.title) return;
+  return data.title ? data : null;
+}
+
+taskForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const series = editingOcc && tasks.find((y) => y.id === editingId);
+  // "Save all" from a later occurrence: keep the series' own next date unless the date was changed
+  if (series && f.date.value === editingOcc && f.repeat.value === series.repeat.kind) f.date.value = series.date;
+  const data = formData();
+  if (!data) return;
   taskDialog.close();
   const id = editingId;
   if (id) {
-    const done = f.done.checked;
     save((all) => {
       const x = all.find((y) => y.id === id);
-      if (!x) return;
-      if (done && !x.done) x.completedAt = new Date().toISOString();
-      if (!done) delete x.completedAt;
-      Object.assign(x, data, { done, updated: new Date().toISOString() });
+      if (x) Object.assign(x, data, { updated: new Date().toISOString() });
     }, `Edit: ${data.title}`);
   } else save((all) => all.push({ id: crypto.randomUUID(), ...data, done: false, created: new Date().toISOString() }), `Add: ${data.title}`);
 });
@@ -343,6 +474,27 @@ let tagWasChecked = false;
 $("#tag-picker").addEventListener("pointerdown", (e) => { const r = e.target.closest("label")?.querySelector("input"); tagWasChecked = !!r?.checked; });
 $("#tag-picker").addEventListener("click", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r && tagWasChecked && e.target === r) { r.checked = false; tagWasChecked = false; } });
 $("#cancel-btn").addEventListener("click", () => taskDialog.close());
+
+// "Save this one": the tapped occurrence becomes its own task; the series skips that date.
+$("#save-one-btn").addEventListener("click", () => {
+  if (!f.title.value.trim()) return taskForm.reportValidity();
+  f.repeat.value = "";
+  const data = formData();
+  if (!data) return;
+  const id = editingId, occ = editingOcc;
+  taskDialog.close();
+  saveOccurrence(id, occ, data);
+});
+function saveOccurrence(seriesId, occ, data) {
+  save((all) => {
+    const x = all.find((y) => y.id === seriesId);
+    if (!x?.repeat) return;
+    x.repeat = { ...x.repeat, skip: [...new Set([...(x.repeat.skip || []), occ])].filter((d) => d >= addDays(x.date, -1)) };
+    if (x.date === occ) { x.date = nextOccurrence(x.repeat, addDays(occ, 1)); x.dueAt = dueAt(x); }
+    const { repeat, ...base } = x;
+    all.push({ ...base, ...data, repeat: null, id: crypto.randomUUID(), seriesId, occ, done: false, created: new Date().toISOString() });
+  }, `Edit one: ${data.title} (${occ})`);
+}
 
 // Tap outside a popup (on the dimmed backdrop) closes it without saving.
 for (const d of [taskDialog, settingsDialog]) {
@@ -389,4 +541,4 @@ tasks = JSON.parse(localStorage.getItem(LS.cache) || "[]");
 render();
 refresh();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !taskDialog.open) refresh(); });
-setInterval(() => { if (!taskDialog.open) render(); }, 60_000); // move tasks into Overdue as time passes
+setInterval(() => { if (!taskDialog.open && !document.querySelector(".dragging")) render(); }, 60_000); // move tasks into Overdue as time passes

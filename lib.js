@@ -93,7 +93,7 @@ const nthOf = (s) => Math.ceil(+s.slice(8) / 7); // 1..5
 const isLastOf = (s) => +s.slice(8) + 7 > daysInMonth(s);
 
 function occursOn(r, d) {
-  if (!r || d < r.anchor) return false;
+  if (!r || d < r.anchor || (r.skip && r.skip.includes(d))) return false; // skip: dates moved or edited on their own
   const a = r.anchor, day = +d.slice(8), sameDay = day === Math.min(+a.slice(8), daysInMonth(d));
   switch (r.kind) {
     case "daily": return true;
@@ -155,4 +155,23 @@ function zonedToUtc(date, time, tz) {
   return new Date(ms).toISOString();
 }
 
-if (typeof module !== "undefined") module.exports = { REPEAT_KINDS, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };
+// ---------- time grid ----------
+const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
+const fromMin = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const snapMin = (m, step = 15) => Math.min(24 * 60 - step, Math.max(0, Math.round(m / step) * step));
+// items: [{start (min)}], each shown `len` min tall. Returns [{item, lane, lanes}] so overlaps sit side by side.
+function layoutLanes(items, len = 30) {
+  const sorted = items.slice().sort((a, b) => a.start - b.start), out = [];
+  let cluster = [], end = -1;
+  const flush = () => { const lanes = Math.max(...cluster.map((c) => c.lane)) + 1; cluster.forEach((c) => (c.lanes = lanes)); out.push(...cluster); cluster = []; };
+  for (const item of sorted) {
+    if (cluster.length && item.start >= end) flush(), (end = -1);
+    const used = cluster.filter((c) => c.item.start + len > item.start).map((c) => c.lane);
+    let lane = 0; while (used.includes(lane)) lane++;
+    cluster.push({ item, lane }); end = Math.max(end, item.start + len);
+  }
+  if (cluster.length) flush();
+  return out;
+}
+
+if (typeof module !== "undefined") module.exports = { toMin, fromMin, snapMin, layoutLanes, REPEAT_KINDS, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };

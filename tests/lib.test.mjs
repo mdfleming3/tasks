@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { linkParts, groupTasks, dueAt, calendarDays, shiftAnchor, tasksOn, archived, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz } = createRequire(import.meta.url)("../lib.js");
+const { linkParts, groupTasks, dueAt, calendarDays, shiftAnchor, tasksOn, archived, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, snapMin, layoutLanes } = createRequire(import.meta.url)("../lib.js");
 
 // linkify: only http/https, trailing punctuation dropped, everything else plain text
 assert.deepEqual(linkParts("see https://a.com/x?y=1. ok"), [{ text: "see " }, { text: "https://a.com/x?y=1", href: "https://a.com/x?y=1" }, { text: ". ok" }]);
@@ -72,4 +72,13 @@ assert.equal(zonedToUtc("2026-12-14", "08:00", "America/Chicago"), "2026-12-14T1
 assert.equal(zonedToUtc("2026-07-14", "08:00", "America/Chicago"), "2026-07-14T13:00:00.000Z");
 assert.equal(zonedToUtc("2026-03-08", "03:30", "America/Chicago"), "2026-03-08T08:30:00.000Z"); // just after spring-forward
 assert.equal(ymdInTz(Date.parse("2026-12-14T04:00:00Z"), "America/Chicago"), "2026-12-13");
+// skipped dates (edited or moved on their own)
+assert.deepEqual(next(R("daily", "2026-12-14", { skip: ["2026-12-15"] }), "2026-12-14", 3), ["2026-12-14", "2026-12-16", "2026-12-17"]);
+// time grid
+assert.equal(snapMin(7 * 60 + 52), 7 * 60 + 45);
+assert.equal(snapMin(7 * 60 + 53), 8 * 60);
+assert.equal(snapMin(-20), 0);
+assert.equal(snapMin(24 * 60 + 5), 23 * 60 + 45);
+const lanes = layoutLanes([{ start: 540 }, { start: 550 }, { start: 600 }, { start: 560 }]).map((x) => [x.item.start, x.lane, x.lanes]);
+assert.deepEqual(lanes, [[540, 0, 3], [550, 1, 3], [560, 2, 3], [600, 0, 1]]);
 console.log("lib ok");
