@@ -960,7 +960,7 @@
   {
     "id": "3abe7c88-fe2e-4ff0-a6c2-128276f3151a",
     "title": "Work Reset",
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "time": "15:00",
     "tag": "💼",
     "description": "",
@@ -970,7 +970,7 @@
       "anchor": "2026-12-16"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-16T21:00:00.000Z",
+    "dueAt": "2026-12-23T21:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:15:27.372Z"
   },
@@ -1561,5 +1561,20 @@
     "updated": "2026-12-14T16:49:27.959Z",
     "seriesId": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
     "completedAt": "2026-12-14T22:23:09.813Z"
+  },
+  {
+    "id": "30c7fcc3-3f2e-4be3-b467-719b7076cf3f",
+    "title": "Work Reset",
+    "date": "2026-12-16",
+    "time": "15:00",
+    "tag": "💼",
+    "description": "",
+    "high": false,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T21:00:00.000Z",
+    "done": true,
+    "created": "2026-12-14T21:15:27.372Z",
+    "seriesId": "3abe7c88-fe2e-4ff0-a6c2-128276f3151a",
+    "completedAt": "2026-12-14T22:23:21.204Z"
   }
 ]
