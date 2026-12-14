@@ -872,8 +872,13 @@
     "done": true,
     "created": "2026-12-14T16:19:17.035Z",
     "dueAt": "2026-12-14T13:30:00.000Z",
-    "updated": "2026-12-14T16:23:07.421Z",
+    "updated": "2026-12-14T17:28:15.510Z",
     "seriesId": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
-    "completedAt": "2026-12-14T17:27:56.637Z"
+    "completedAt": "2026-12-14T17:27:56.637Z",
+    "high": false,
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-14"
+    }
   }
 ]
