@@ -376,7 +376,7 @@
     "title": "Water Pothos & Philodendron",
     "date": "2026-12-14",
     "time": "14:45",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "weekly",
@@ -385,7 +385,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T20:45:00.000Z"
+    "dueAt": "2026-12-14T20:45:00.000Z",
+    "updated": "2026-12-14T16:45:50.267Z"
   },
   {
     "id": "425261b0-bc73-40c7-8e81-ffed037f9b34",
