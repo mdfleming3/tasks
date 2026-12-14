@@ -900,9 +900,12 @@
     "done": false,
     "created": "2026-12-14T18:00:01.411Z",
     "dueAt": "2026-12-23T23:00:00.000Z",
-    "updated": "2026-12-14T17:29:36.203Z",
+    "updated": "2026-12-14T18:00:10.697Z",
     "high": false,
-    "repeat": null,
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-23"
+    },
     "seriesId": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "occ": "2026-12-25"
   }
