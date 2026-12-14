@@ -493,7 +493,7 @@ function saveOccurrence(seriesId, occ, data) {
     if (x.date === occ) { x.date = nextOccurrence(x.repeat, addDays(occ, 1)); x.dueAt = dueAt(x); }
     const { repeat, ...base } = x;
     all.push({ ...base, ...data, repeat: null, id: crypto.randomUUID(), seriesId, occ, done: false, created: new Date().toISOString() });
-  }, `Edit one: ${data.title} (${occ})`);
+  }, `Edit one: ${data.title || tasks.find((y) => y.id === seriesId)?.title} (${occ})`);
 }
 
 // Tap outside a popup (on the dimmed backdrop) closes it without saving.
