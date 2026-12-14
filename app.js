@@ -266,8 +266,8 @@ function renderTimeGrid(body, days, today) {
   scroll.scrollTop = gridScroll ?? minToY(Math.min(earliest, 8 * 60) - 60);
 }
 
-const DURS = [15, 30, 45, 60];
 const dur = (t) => t.dur || 15;
+const fmtDur = (m) => (m >= 60 ? `${Math.floor(m / 60)} hr` + (m % 60 ? ` ${m % 60} min` : "") : `${m} min`);
 
 function gridEvent(t, d) {
   // overdue: this is the task's pending date (not a later repeat) and its time (or day, if all-day) has passed
@@ -291,7 +291,7 @@ function gridEvent(t, d) {
   return ev;
 }
 
-// Drag a block's bottom edge to change its length: 15, 30, 45 or 60 min.
+// Drag a block's bottom edge to change its length, in 15-min steps (to the end of the day).
 function startResize(e, ev, t, d) {
   if (e.button !== 0) return;
   e.preventDefault(); e.stopPropagation();
@@ -302,7 +302,7 @@ function startResize(e, ev, t, d) {
   ev.classList.add("resizing");
   const move = (m) => {
     const raw = start + ((m.clientY - sy) / HOUR_PX) * 60;
-    len = DURS.reduce((a, b) => (Math.abs(b - raw) < Math.abs(a - raw) ? b : a));
+    len = Math.max(15, Math.min(DAY_END - toMin(t.time), Math.round(raw / 15) * 15));
     ev.style.height = (len / 60) * HOUR_PX + "px";
     ev.classList.toggle("tall", len > 15);
   };
@@ -365,7 +365,7 @@ function startDrag(e, ev, t, d) {
 
 const moveDialog = $("#move-dialog");
 function askMove(t, date, time, len) {
-  $("#move-text").textContent = len ? `Make “${t.title}” ${len === 60 ? "1 hr" : len + " min"}?` : `Move “${t.title}” to ${fmtDay(date)}${time ? " at " + fmtTime(time) : " (all-day)"}?`;
+  $("#move-text").textContent = len ? `Make “${t.title}” ${fmtDur(len)}?` : `Move “${t.title}” to ${fmtDay(date)}${time ? " at " + fmtTime(time) : " (all-day)"}?`;
   moveDialog.showModal();
   return new Promise((done) => {
     const pick = (e) => { const b = e.target.closest("[data-move]"); if (!b) return; moveDialog.close(); finish(b.dataset.move); };
@@ -379,7 +379,7 @@ function askMove(t, date, time, len) {
 async function moveTask(t, from, date, time, len = dur(t)) {
   const resize = len !== dur(t);
   if (date === from && (time || null) === (t.time || null) && !resize) return;
-  const label = resize ? `${len} min` : `${fmtDay(date)}${time ? " " + time : ""}`;
+  const label = resize ? fmtDur(len) : `${fmtDay(date)}${time ? " " + time : ""}`;
   if (t.repeat) {
     const which = await askMove(t, date, time, resize && len);
     if (!which) return render();
@@ -475,6 +475,7 @@ $("#dur-chips").addEventListener("click", (e) => {
   const v = e.target.dataset.dur;
   if (v) { f.dur.value = v; syncChips(); }
 });
+f.dur.addEventListener("input", syncChips);
 f.date.addEventListener("input", syncChips);
 f.time.addEventListener("input", syncChips);
 
@@ -520,7 +521,7 @@ prioBtn.addEventListener("click", () => setPrio(!prio));
 function formData() {
   const data = {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
-    tag: f.tag.value, description: f.description.value, high: prio, dur: Number(f.dur.value) || 15,
+    tag: f.tag.value, description: f.description.value, high: prio, dur: Math.max(5, Math.round(Number(f.dur.value) || 15)),
   };
   data.repeat = ruleFromForm();
   if (data.repeat?.kind === "multi" && !data.repeat.days.length) { syncRepeat(); return; }

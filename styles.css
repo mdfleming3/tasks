@@ -207,6 +207,8 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 .tg-ev.untimed { position: static; height: auto; box-shadow: 0 0 0 1px var(--line); }
 .tg-ev-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 2.5em; flex: 0 1 auto; }
 .tg-ev-time { color: var(--muted); white-space: nowrap; font-size: 0.7rem; overflow: hidden; min-width: 0; flex: 0 1000 auto; } /* time gives way first */
+.dur-custom { display: flex; align-items: center; gap: 0.4rem; color: var(--muted); }
+.dur-custom input { width: 6em; }
 .tg-ev.tall { align-items: flex-start; padding-top: 2px; }
 .tg-resize { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; touch-action: none; }
 .tg-ev.resizing { z-index: 3; outline: 2px solid var(--accent, var(--text)); }

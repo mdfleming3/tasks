@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -71,7 +71,7 @@
             <button type="button" class="btn chip" data-dur="45">45 min</button>
             <button type="button" class="btn chip" data-dur="60">1 hr</button>
           </div>
-          <input name="dur" type="hidden" value="15">
+          <label class="dur-custom"><input name="dur" type="number" class="picker" min="5" max="1020" step="5" value="15" inputmode="numeric" aria-label="Length in minutes"> min</label>
         </div>
       </div>
 
@@ -152,7 +152,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="lib.js?v=18"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
