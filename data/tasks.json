@@ -245,7 +245,7 @@
     "title": "Clean toothbrush base",
     "date": "2026-12-13",
     "time": null,
-    "tag": "",
+    "tag": "🏋️‍♂️",
     "description": "",
     "repeat": {
       "kind": "monthlyWeekday",
@@ -254,7 +254,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.035Z",
-    "dueAt": null
+    "dueAt": null,
+    "updated": "2026-12-14T16:22:42.898Z"
   },
   {
     "id": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
