@@ -1513,5 +1513,20 @@
     "dueAt": "2026-12-16T16:30:00.000Z",
     "done": false,
     "created": "2026-12-14T22:20:53.794Z"
+  },
+  {
+    "id": "c00bf817-4853-4c98-a7a4-762b4ff1323b",
+    "title": "Send Reminder re: DSI 50 List",
+    "date": "2026-12-15",
+    "time": "09:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-15T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:22:03.343Z"
   }
 ]
