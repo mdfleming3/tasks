@@ -566,7 +566,7 @@
     "title": "Make Christmas tea from Madison",
     "date": "2026-12-24",
     "time": "09:15",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "annual",
@@ -575,7 +575,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.057Z",
-    "dueAt": "2026-12-24T15:15:00.000Z"
+    "dueAt": "2026-12-24T15:15:00.000Z",
+    "updated": "2026-12-14T16:49:53.647Z"
   },
   {
     "id": "eb44ee3d-f7ba-4212-9581-34c0ef65946a",
