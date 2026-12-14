@@ -1048,5 +1048,22 @@
     "dueAt": "2027-01-02T01:15:00.000Z",
     "done": false,
     "created": "2026-12-14T21:25:42.369Z"
+  },
+  {
+    "id": "5764a51d-e487-4fe4-ab60-e0d6a4947e21",
+    "title": "Water Haworthia",
+    "date": "2026-12-28",
+    "time": "14:45",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2026-12-28"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-28T20:45:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:27:36.766Z"
   }
 ]
