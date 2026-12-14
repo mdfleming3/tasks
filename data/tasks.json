@@ -179,26 +179,6 @@
     "completedAt": "2026-12-14T15:28:24.713Z"
   },
   {
-    "id": "9415f066-97ca-45a7-bc3b-d72cda2e1177",
-    "title": "Home Reset",
-    "date": "2026-12-14",
-    "time": "19:30",
-    "tag": "❤️",
-    "description": "",
-    "tz": "America/Chicago",
-    "dueAt": "2026-12-15T01:30:00.000Z",
-    "done": false,
-    "created": "2026-12-14T15:56:13.028Z",
-    "repeat": {
-      "kind": "daily",
-      "anchor": "2026-12-14"
-    },
-    "seriesId": "9a6e9c56-0666-48f0-929b-32655140ffc8",
-    "occ": "2026-12-14",
-    "updated": "2026-12-14T19:53:55.637Z",
-    "high": false
-  },
-  {
     "id": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "title": "Strength",
     "date": "2026-12-18",
