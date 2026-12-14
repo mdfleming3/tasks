@@ -434,8 +434,9 @@ function openTask(t, defaults = {}, occ = null) {
   f.every.value = editingRepeat?.every || 3;
   repeatDays = editingRepeat?.days?.slice() || [];
   syncChips();
-  taskDialog.showModal(); // the dialog itself takes focus (autofocus), so phones don't pop the keyboard
-  if (!t && !phone.matches) f.title.focus();
+  taskDialog.showModal(); // focus starts on an empty spot (autofocus), so phones don't pop the keyboard
+  if (phone.matches) { if (document.activeElement?.matches("input, textarea")) document.activeElement.blur(); }
+  else if (!t) f.title.focus();
 }
 
 async function save(fn, message) {

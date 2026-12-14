@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -39,8 +39,9 @@
     <button class="add" id="add-btn" aria-label="Add task">+</button>
   </nav>
 
-  <dialog id="task-dialog" autofocus>
+  <dialog id="task-dialog">
     <form method="dialog" id="task-form">
+      <span tabindex="-1" autofocus class="focus-start"></span>
       <label>Title<input name="title" required autocomplete="off" enterkeyhint="done"></label>
 
       <div class="field-label">Date</div>
@@ -140,7 +141,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="lib.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

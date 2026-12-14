@@ -214,10 +214,10 @@ body:has(.tg-ev.dragging) { cursor: grabbing; }
 
 /* High priority */
 .chip.prio { margin: 0.2rem 0 0.4rem; }
-.chip.prio.on { background: color-mix(in srgb, var(--warn) 18%, transparent); border-color: var(--warn); color: var(--warn); font-weight: 600; }
-.task.high { background: color-mix(in srgb, var(--warn) 13%, transparent); box-shadow: inset 3px 0 0 var(--warn); margin: 0 -0.6rem; padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 10px; }
-.task.high .task-title { color: var(--warn); }
-.tg-ev.high { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); box-shadow: inset 3px 0 0 var(--warn), 0 0 0 1px var(--line); }
+.chip.prio.on { background: color-mix(in srgb, var(--danger) 16%, transparent); border-color: var(--danger); color: var(--danger); font-weight: 600; }
+.task.high { background: color-mix(in srgb, var(--danger) 12%, transparent); box-shadow: inset 3px 0 0 var(--danger); margin: 0 -0.6rem; padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 10px; }
+.task.high .task-title { color: var(--danger); }
+.tg-ev.high { background: color-mix(in srgb, var(--danger) 22%, var(--surface)); box-shadow: inset 3px 0 0 var(--danger), 0 0 0 1px var(--line); }
 
 /* Dialog focus is for the keyboard-free start; no ring */
 dialog:focus { outline: none; }
@@ -233,3 +233,5 @@ dialog.small p { margin: 0.2rem 0 0.8rem; line-height: 1.4; }
   #task-form .actions #delete-btn { order: 4; flex-basis: 100%; margin-top: 0.2rem; }
   dialog.small { margin: auto; border-radius: var(--radius); width: calc(100% - 32px); }
 }
+.focus-start { position: absolute; width: 1px; height: 1px; overflow: hidden; outline: none; }
+#task-form .actions .btn { white-space: nowrap; }
