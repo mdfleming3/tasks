@@ -1425,5 +1425,22 @@
     "dueAt": "2027-11-09T15:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:04:07.098Z"
+  },
+  {
+    "id": "84a0c44e-ee9d-4cfb-a5ee-8f55411d29a8",
+    "title": "Put Christmas Tree up",
+    "date": "2027-11-15",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-11-15"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-11-15T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:05:25.513Z"
   }
 ]
