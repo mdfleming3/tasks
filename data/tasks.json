@@ -1576,5 +1576,20 @@
     "created": "2026-12-14T21:15:27.372Z",
     "seriesId": "3abe7c88-fe2e-4ff0-a6c2-128276f3151a",
     "completedAt": "2026-12-14T22:23:21.204Z"
+  },
+  {
+    "id": "7dc73fcc-b2ef-41f1-8178-6a1e34e29368",
+    "title": "Follow up with Photographer",
+    "date": "2026-12-16",
+    "time": "14:00",
+    "tag": "💼",
+    "description": "",
+    "high": false,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T20:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:26:09.038Z"
   }
 ]
