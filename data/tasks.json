@@ -1340,5 +1340,22 @@
     "dueAt": "2027-09-04T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:00:32.958Z"
+  },
+  {
+    "id": "ff5abd31-6788-45cf-9340-12941d1e05ac",
+    "title": "Wish Kayla Happy Birthday",
+    "date": "2027-09-25",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-09-25"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-09-25T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:01:11.861Z"
   }
 ]
