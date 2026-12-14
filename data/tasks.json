@@ -764,7 +764,7 @@
     "title": "Finance Review",
     "date": "2026-12-16",
     "time": "15:30",
-    "tag": "",
+    "tag": "💰",
     "description": "",
     "repeat": {
       "kind": "weekly",
@@ -773,7 +773,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-16T21:30:00.000Z"
+    "dueAt": "2026-12-16T21:30:00.000Z",
+    "updated": "2026-12-14T16:49:31.417Z"
   },
   {
     "id": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
