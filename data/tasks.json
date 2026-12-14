@@ -583,7 +583,7 @@
     "title": "Take Christmas Tree down",
     "date": "2027-01-01",
     "time": "14:00",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "annual",
@@ -592,7 +592,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.057Z",
-    "dueAt": "2027-01-01T20:00:00.000Z"
+    "dueAt": "2027-01-01T20:00:00.000Z",
+    "updated": "2026-12-14T16:49:57.051Z"
   },
   {
     "id": "cf577b99-c4a5-4e97-bfd2-c7dc81277012",
