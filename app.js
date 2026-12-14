@@ -638,8 +638,19 @@ async function refresh() {
   if (!settings().token || !settings().repo) { setStatus("Tap Settings to connect your GitHub repo."); render(); return; }
   setStatus("Loading…");
   try { await load(); setStatus(""); }
-  catch (e) { setStatus(`${e instanceof TypeError ? "Couldn't reach GitHub" : e.message}. Showing the last saved copy.`, true); }
+  catch (e) { setStatus(`${e instanceof TypeError ? "Couldn't reach GitHub" : e.message}. Showing the last saved copy.`, true); render(); return; }
   render();
+  doneFromLink();
+}
+
+// Widget checkbox: #/done/<id>/<date> ticks that task once (only while that date is still its pending one), then shows the list.
+function doneFromLink() {
+  const m = location.hash.match(/^#\/done\/([^/]+)\/(\d{4}-\d{2}-\d{2})$/);
+  if (!m) return;
+  history.replaceState(null, "", "#/list");
+  const t = tasks.find((x) => x.id === decodeURIComponent(m[1]));
+  if (!t || t.done || t.date !== m[2]) return setStatus(t ? `Already done: ${t.title}` : "That task is gone.");
+  setDone(t, true);
 }
 
 tasks = JSON.parse(localStorage.getItem(LS.cache) || "[]");
