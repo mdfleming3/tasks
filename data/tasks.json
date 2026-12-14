@@ -1255,5 +1255,22 @@
     "dueAt": "2027-03-14T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:56:50.973Z"
+  },
+  {
+    "id": "c666db1b-44be-4856-a0b4-02c6d68c8820",
+    "title": "Wish Laura Happy Birthday",
+    "date": "2027-06-23",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-06-23"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-06-23T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:57:51.309Z"
   }
 ]
