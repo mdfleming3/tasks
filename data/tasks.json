@@ -1529,5 +1529,20 @@
     "done": false,
     "created": "2026-12-14T22:22:03.343Z",
     "updated": "2026-12-14T22:22:08.161Z"
+  },
+  {
+    "id": "0868f34e-8460-452c-8260-8642f3601ff3",
+    "title": "Research 50th Venues for Each",
+    "date": "2026-12-16",
+    "time": "09:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 60,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:22:40.905Z"
   }
 ]
