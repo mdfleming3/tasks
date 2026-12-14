@@ -373,7 +373,7 @@
   {
     "id": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
     "title": "Water Pothos & Philodendron",
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "time": "14:45",
     "tag": "❤️",
     "description": "",
@@ -384,7 +384,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T20:45:00.000Z",
+    "dueAt": "2026-12-21T20:45:00.000Z",
     "updated": "2026-12-14T16:45:50.267Z"
   },
   {
@@ -959,5 +959,20 @@
     "high": false,
     "seriesId": "1c6bea5f-8f95-4377-b0a5-0db4d1a78f53",
     "completedAt": "2026-12-14T20:56:56.202Z"
+  },
+  {
+    "id": "0cd1423b-c389-454e-97e8-a0fdd5905aa1",
+    "title": "Water Pothos & Philodendron",
+    "date": "2026-12-14",
+    "time": "14:45",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T20:45:00.000Z",
+    "updated": "2026-12-14T16:45:50.267Z",
+    "seriesId": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
+    "completedAt": "2026-12-14T21:03:39.675Z"
   }
 ]
