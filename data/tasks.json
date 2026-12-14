@@ -215,7 +215,7 @@
     "id": "09a4a519-2db7-466a-8a86-1babf2716b44",
     "title": "Meal Prep",
     "date": "2026-12-13",
-    "time": "16:00",
+    "time": "14:15",
     "tag": "🥦",
     "description": "",
     "repeat": {
@@ -225,8 +225,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": "2026-12-13T22:00:00.000Z",
-    "updated": "2026-12-14T17:17:24.121Z",
+    "dueAt": "2026-12-13T20:15:00.000Z",
+    "updated": "2026-12-14T17:18:29.150Z",
     "high": false
   },
   {
