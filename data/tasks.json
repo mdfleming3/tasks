@@ -32,9 +32,10 @@
     "tag": "❤️",
     "description": "",
     "dueAt": "2026-12-14T16:00:00.000Z",
-    "done": false,
+    "done": true,
     "created": "2026-12-13T21:54:34.146Z",
-    "updated": "2026-12-14T15:56:40.216Z"
+    "updated": "2026-12-14T15:56:40.216Z",
+    "completedAt": "2026-12-14T19:46:54.672Z"
   },
   {
     "id": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
