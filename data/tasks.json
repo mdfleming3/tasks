@@ -1037,7 +1037,7 @@
     "id": "e649e18a-9f96-4b8b-a4c4-1484c1d7d943",
     "title": "Replace Water Filter",
     "date": "2026-06-01",
-    "time": "16:00",
+    "time": "16:15",
     "tag": "❤️",
     "description": "",
     "high": false,
@@ -1046,8 +1046,9 @@
       "anchor": "2026-06-01"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-06-01T21:00:00.000Z",
+    "dueAt": "2026-06-01T21:15:00.000Z",
     "done": false,
-    "created": "2026-12-14T21:23:11.444Z"
+    "created": "2026-12-14T21:23:11.444Z",
+    "updated": "2026-12-14T21:23:39.120Z"
   }
 ]
