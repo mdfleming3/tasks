@@ -197,7 +197,7 @@
     "id": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "title": "Strength C",
     "date": "2026-12-13",
-    "time": null,
+    "time": "11:30",
     "tag": "🏋️‍♂️",
     "description": "obsidian://open?vault=Obsidian%20Vault&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
     "repeat": {
@@ -207,8 +207,9 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": null,
-    "updated": "2026-12-14T16:22:57.288Z"
+    "dueAt": "2026-12-13T17:30:00.000Z",
+    "updated": "2026-12-14T17:18:07.120Z",
+    "high": false
   },
   {
     "id": "09a4a519-2db7-466a-8a86-1babf2716b44",
