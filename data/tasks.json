@@ -696,7 +696,7 @@
     "title": "Grocery Shopping",
     "date": "2026-12-19",
     "time": "10:00",
-    "tag": "",
+    "tag": "🥦",
     "description": "",
     "repeat": {
       "kind": "weekly",
@@ -705,7 +705,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
-    "dueAt": "2026-12-19T16:00:00.000Z"
+    "dueAt": "2026-12-19T16:00:00.000Z",
+    "updated": "2026-12-14T16:49:46.686Z"
   },
   {
     "id": "8540fe05-8e9e-49ce-9057-5e008f590a75",
