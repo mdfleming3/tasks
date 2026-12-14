@@ -660,14 +660,16 @@
     "title": "Create California Bankruptcy Forum Ad (Due April 6)",
     "date": "2027-03-09",
     "time": "12:00",
-    "tag": "",
+    "tag": "💼",
     "description": "From email by Alex Kerstner (Dec 3 2026), subject 'Thank You from CBF & 2027 Sponsorship Opportunities': Program book ad due April 6. Half-page color ad, 7.5 in wide x 4.75 in tall.",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
     "dueAt": "2027-03-09T18:00:00.000Z",
-    "updated": "2026-12-14T21:24:02.481Z"
+    "updated": "2026-12-14T23:59:00.813Z",
+    "high": false,
+    "dur": 15
   },
   {
     "id": "d52cbf47-d728-4db7-a433-c09f439488f3",
