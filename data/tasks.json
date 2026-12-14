@@ -359,7 +359,7 @@
     "title": "Meditation",
     "date": "2026-12-14",
     "time": "13:00",
-    "tag": "",
+    "tag": "🏋️‍♂️",
     "description": "",
     "repeat": {
       "kind": "weekdays",
@@ -368,7 +368,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T19:00:00.000Z"
+    "dueAt": "2026-12-14T19:00:00.000Z",
+    "updated": "2026-12-14T16:43:30.559Z"
   },
   {
     "id": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
