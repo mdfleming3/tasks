@@ -1153,5 +1153,22 @@
     "dueAt": "2027-02-04T15:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:50:41.023Z"
+  },
+  {
+    "id": "f3fddc36-2210-40dd-a481-8dbbc363a1a6",
+    "title": "Wish Ellery Happy Birthday",
+    "date": "2027-01-11",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-01-11"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-01-11T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:51:16.675Z"
   }
 ]
