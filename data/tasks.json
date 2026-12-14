@@ -1429,7 +1429,7 @@
     "title": "Home Reset",
     "date": "2026-12-14",
     "time": "19:30",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "high": false,
     "repeat": {
@@ -1439,6 +1439,7 @@
     "tz": "America/Chicago",
     "dueAt": "2026-12-15T01:30:00.000Z",
     "done": false,
-    "created": "2026-12-14T22:09:42.620Z"
+    "created": "2026-12-14T22:09:42.620Z",
+    "updated": "2026-12-14T22:09:46.678Z"
   }
 ]
