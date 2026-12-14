@@ -727,7 +727,7 @@
     "title": "Creative",
     "date": "2026-12-16",
     "time": "14:30",
-    "tag": "",
+    "tag": "🎨",
     "description": "",
     "repeat": {
       "kind": "multi",
@@ -740,7 +740,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-16T20:30:00.000Z"
+    "dueAt": "2026-12-16T20:30:00.000Z",
+    "updated": "2026-12-14T16:49:27.959Z"
   },
   {
     "id": "a857d368-edab-4422-9996-48120e7f1561",
