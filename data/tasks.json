@@ -1103,18 +1103,37 @@
   {
     "id": "dbfb53fa-940d-47a5-b3db-1c93bdd9ee38",
     "title": "Wish Mom Happy B-day!",
-    "date": "2027-02-05",
+    "date": "2028-02-05",
     "time": "09:00",
     "tag": "❤️",
     "description": "",
     "high": true,
     "repeat": {
       "kind": "annual",
-      "anchor": "2027-02-05"
+      "anchor": "2027-02-05",
+      "skip": [
+        "2027-02-05"
+      ]
     },
     "tz": "America/Chicago",
-    "dueAt": "2027-02-05T15:00:00.000Z",
+    "dueAt": "2028-02-05T15:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:49:34.036Z"
+  },
+  {
+    "id": "4de76254-77c0-4446-994d-9b743c10aebc",
+    "title": "Wish Mom Happy B-day!",
+    "date": "2027-02-04",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "tz": "America/Chicago",
+    "dueAt": "2027-02-04T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:49:59.443Z",
+    "repeat": null,
+    "seriesId": "dbfb53fa-940d-47a5-b3db-1c93bdd9ee38",
+    "occ": "2027-02-05"
   }
 ]
