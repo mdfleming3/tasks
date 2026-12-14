@@ -1008,5 +1008,22 @@
     "dueAt": "2026-12-21T20:45:00.000Z",
     "done": false,
     "created": "2026-12-14T21:17:31.032Z"
+  },
+  {
+    "id": "96c08dc8-974d-4409-94ef-2d96db78ba65",
+    "title": "Water Monstera",
+    "date": "2026-12-21",
+    "time": "14:45",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "biweekly",
+      "anchor": "2026-12-21"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-21T20:45:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:18:36.780Z"
   }
 ]
