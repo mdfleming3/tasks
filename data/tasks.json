@@ -626,13 +626,14 @@
     "title": "Check AAdvantage credit card account status (should I downgrade to mile up card?)",
     "date": "2027-02-09",
     "time": "14:00",
-    "tag": "",
+    "tag": "💰",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.058Z",
-    "dueAt": "2027-02-09T20:00:00.000Z"
+    "dueAt": "2027-02-09T20:00:00.000Z",
+    "updated": "2026-12-14T16:50:09.853Z"
   },
   {
     "id": "61bd9675-f3d0-4939-9356-816db21885c2",
