@@ -991,5 +991,22 @@
     "dueAt": "2026-12-16T21:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:15:27.372Z"
+  },
+  {
+    "id": "bd94496d-7e4c-4dce-b294-51494fdf79da",
+    "title": "Water Ficus",
+    "date": "2026-12-21",
+    "time": "14:45",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "biweekly",
+      "anchor": "2026-12-21"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-21T20:45:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:17:31.032Z"
   }
 ]
