@@ -1188,5 +1188,22 @@
     "dueAt": "2027-01-12T20:15:00.000Z",
     "done": false,
     "created": "2026-12-14T21:52:14.763Z"
+  },
+  {
+    "id": "039c330b-b139-41fa-8ff5-cb6706c75bb2",
+    "title": "Wish Dad Happy Birthday",
+    "date": "2027-01-30",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-01-30"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-01-30T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:53:09.132Z"
   }
 ]
