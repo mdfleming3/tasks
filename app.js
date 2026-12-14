@@ -137,8 +137,11 @@ function currentView() {
   return VIEWS.includes(v) ? v : "list";
 }
 
+let lastView = null;
 function render() {
   const view = currentView();
+  if (view === "calendar" && lastView !== "calendar") gridScroll = null; // opening the calendar scrolls to your tasks
+  lastView = view;
   for (const v of VIEWS) $(`#view-${v}`).hidden = v !== view;
   document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === (view === "archive" ? "list" : view)));
   ({ list: renderList, calendar: renderCalendar, archive: renderArchive })[view]();
@@ -238,7 +241,7 @@ function renderTimeGrid(body, days, today) {
     grid.append(col);
   }
   const scroll = el("div", { className: "tg-scroll" }, grid);
-  scroll.addEventListener("scroll", () => (gridScroll = scroll.scrollTop));
+  scroll.addEventListener("scroll", () => { if (scroll.clientHeight) gridScroll = scroll.scrollTop; });
   body.append(el("div", { className: "tg" }, head, allday, scroll));
   scroll.scrollTop = gridScroll ?? (Math.min(earliest, 8 * 60) / 60 - 1) * HOUR_PX;
 }
