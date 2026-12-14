@@ -10,4 +10,7 @@ crons = ["* * * * *"]
 binding = "KV"
 id = "eacffcd2bce44da498e59c9fd6278c76" # npx wrangler kv namespace create KV
 
-# Secrets (not in repo): npx wrangler secret put TG_TOKEN ; npx wrangler secret put TG_CHAT
+# Secrets (not in repo): npx wrangler secret put TG_TOKEN ; npx wrangler secret put TG_CHAT ; npx wrangler secret put GH_TOKEN
+
+[vars]
+GH_REPO = "mdfleming3/tasks"
