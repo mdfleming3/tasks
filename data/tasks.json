@@ -351,7 +351,7 @@
   {
     "id": "2a5f94f9-559f-4b89-aab4-441e9b398848",
     "title": "Meditation",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "time": "13:00",
     "tag": "🏋️‍♂️",
     "description": "",
@@ -362,7 +362,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T19:00:00.000Z",
+    "dueAt": "2026-12-15T19:00:00.000Z",
     "updated": "2026-12-14T16:43:30.559Z"
   },
   {
@@ -907,5 +907,20 @@
     },
     "seriesId": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "occ": "2026-12-25"
+  },
+  {
+    "id": "e8929788-13c4-47c3-840d-54d16789ce07",
+    "title": "Meditation",
+    "date": "2026-12-14",
+    "time": "13:00",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T19:00:00.000Z",
+    "updated": "2026-12-14T16:43:30.559Z",
+    "seriesId": "2a5f94f9-559f-4b89-aab4-441e9b398848",
+    "completedAt": "2026-12-14T19:46:56.643Z"
   }
 ]
