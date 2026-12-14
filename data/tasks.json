@@ -534,7 +534,7 @@
     "title": "Assemble HubSpot Claude requirements",
     "date": "2026-12-16",
     "time": "14:15",
-    "tag": "",
+    "tag": "💼",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
@@ -542,7 +542,8 @@
     "created": "2026-12-14T16:19:17.057Z",
     "dueAt": "2026-12-16T20:15:00.000Z",
     "dur": 45,
-    "updated": "2026-12-14T22:23:16.608Z"
+    "updated": "2026-12-14T23:58:45.758Z",
+    "high": false
   },
   {
     "id": "6ae0923d-b5d0-4c7e-9364-04b288eca02e",
