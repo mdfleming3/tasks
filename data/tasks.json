@@ -1206,5 +1206,22 @@
     "dueAt": "2027-01-30T15:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:53:09.132Z"
+  },
+  {
+    "id": "d87f3fc0-fff7-4c64-bdc8-4b70ae97f9da",
+    "title": "Wish Keisha Happy B-Day",
+    "date": "2027-03-02",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-03-02"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-03-02T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:54:41.043Z"
   }
 ]
