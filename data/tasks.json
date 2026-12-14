@@ -654,7 +654,7 @@
     "title": "Replace Air Filter",
     "date": "2027-03-01",
     "time": "16:00",
-    "tag": "",
+    "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "semiannual",
@@ -663,7 +663,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
-    "dueAt": "2027-03-01T22:00:00.000Z"
+    "dueAt": "2027-03-01T22:00:00.000Z",
+    "updated": "2026-12-14T16:50:18.304Z"
   },
   {
     "id": "482fe532-2847-430c-be17-1ed78f526af7",
