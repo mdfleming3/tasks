@@ -1051,5 +1051,22 @@
     "done": false,
     "created": "2026-12-14T21:23:11.444Z",
     "updated": "2026-12-14T21:23:39.120Z"
+  },
+  {
+    "id": "9ca1916d-0333-4408-b6e7-aa0a80c60ace",
+    "title": "Replace Contacts",
+    "date": "2027-01-01",
+    "time": "19:15",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "monthlyDate",
+      "anchor": "2027-01-01"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-01-02T01:15:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:25:42.369Z"
   }
 ]
