@@ -1585,12 +1585,12 @@
     "tag": "💼",
     "description": "",
     "high": false,
-    "dur": 15,
+    "dur": 30,
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": "2026-12-15T20:15:00.000Z",
     "done": false,
     "created": "2026-12-14T22:26:09.038Z",
-    "updated": "2026-12-14T22:26:21.341Z"
+    "updated": "2026-12-14T22:26:24.056Z"
   }
 ]
