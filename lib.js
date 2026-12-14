@@ -5,7 +5,7 @@ const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate(
 // Split text into plain-text and http(s) link parts. Nothing else is ever treated as markup.
 function linkParts(text) {
   const parts = [];
-  const re = /https?:\/\/[^\s<>"']+/g;
+  const re = /(?:https?|obsidian):\/\/[^\s<>"']+/g; // web links and Obsidian notes; nothing else (no javascript: etc.)
   let last = 0, m;
   while ((m = re.exec(text))) {
     let url = m[0];
@@ -169,7 +169,7 @@ function zonedToUtc(date, time, tz) {
 // ---------- time grid ----------
 const toMin = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 const fromMin = (m) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-const snapMin = (m, step = 15) => Math.min(24 * 60 - step, Math.max(0, Math.round(m / step) * step));
+const snapMin = (m, step = 15, lo = 0, hi = 24 * 60) => Math.min(hi - step, Math.max(lo, Math.round(m / step) * step));
 // items: [{start (min)}], each shown `len` min tall. Returns [{item, lane, lanes}] so overlaps sit side by side.
 function layoutLanes(items, len = 30) {
   const sorted = items.slice().sort((a, b) => a.start - b.start), out = [];

@@ -71,7 +71,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0.25rem 1rem 2rem; }
 .task-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .group.overdue .when { color: var(--warn); }
 .task-tag { margin-right: 0.4rem; font-weight: 400; }
-.task-desc { margin-top: 0.25rem; font-size: 0.92rem; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.task-desc { margin-top: 0.25rem; font-size: 0.92rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line; full text in the editor */
 .task-desc a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .task.done .task-title { text-decoration: line-through; color: var(--muted); font-weight: 500; }
 .empty { color: var(--muted); text-align: center; margin-top: 3rem; font-size: 0.9rem; }
@@ -154,17 +154,12 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 #repeat-field .field-label { margin-top: 0.9rem; }
 .task-meta .repeat { color: var(--muted); }
 
-/* Archive link at the end of the list */
-.archive-link, .back-link { color: var(--muted); font-size: 0.9rem; text-decoration: none; padding: 0.4rem 0; }
-.archive-link { display: block; width: max-content; margin: 1.5rem auto 0; }
-.back-link { display: inline-block; margin-top: 0.6rem; }
-@media (hover: hover) { .archive-link:hover, .back-link:hover { color: var(--text); } }
 /* No calendar on phones */
 @media (max-width: 599px) {
   #cal-modes { display: none; } /* phones: 3-Day only */
   .cal-nav { gap: 0.3rem; }
   .cal-nav #cal-title { font-size: 0.9rem; }
-  .tg-ev { font-size: 0.7rem; padding: 2px 4px; }
+  .tg-ev { font-size: 0.66rem; padding: 0 4px; }
   .tg-ev-time { display: none; }
   .tg-scroll { height: calc(100dvh - 15rem); }
 }
@@ -196,17 +191,18 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 .tg-hour { position: absolute; right: 0.45rem; transform: translateY(-50%); font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
 .tg-col {
   position: relative; border-left: 1px solid var(--line); min-width: 0;
-  background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 100% 48px;
+  background-image: linear-gradient(to bottom, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px);
+  background-size: 100% 64px, 100% 16px; /* hour lines, fainter 15-minute lines */
 }
 .tg-col.today { background-color: color-mix(in srgb, var(--surface) 55%, transparent); }
 .tg-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--danger); z-index: 2; pointer-events: none; }
 .tg-now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--danger); }
 .tg-ev {
-  position: absolute; z-index: 1; min-height: 22px; height: 24px; overflow: hidden; box-sizing: border-box;
-  display: flex; align-items: baseline; gap: 0.3rem; padding: 2px 6px; border-radius: 6px;
+  position: absolute; z-index: 1; height: 16px; overflow: hidden; box-sizing: border-box;
+  display: flex; align-items: center; gap: 0.3rem; padding: 0 6px; border-radius: 4px;
   background: var(--surface); box-shadow: inset 3px 0 0 var(--text), 0 0 0 1px var(--line);
-  font-size: 0.75rem; line-height: 1.25; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+  font-size: 0.7rem; line-height: 1; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
 }
 .tg-ev.untimed { position: static; height: auto; box-shadow: 0 0 0 1px var(--line); }
 .tg-ev-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 2.5em; flex: 0 1 auto; }
@@ -215,3 +211,25 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 .tg-ghost { left: 2px; right: 2px; z-index: 3; pointer-events: none; background: var(--primary); color: var(--primary-ink); box-shadow: none; font-weight: 600; }
 .tg-ghost.untimed { position: static; }
 body:has(.tg-ev.dragging) { cursor: grabbing; }
+
+/* High priority */
+.chip.prio { margin: 0.2rem 0 0.4rem; }
+.chip.prio.on { background: color-mix(in srgb, var(--warn) 18%, transparent); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+.task.high { background: color-mix(in srgb, var(--warn) 13%, transparent); box-shadow: inset 3px 0 0 var(--warn); margin: 0 -0.6rem; padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 10px; }
+.task.high .task-title { color: var(--warn); }
+.tg-ev.high { background: color-mix(in srgb, var(--warn) 22%, var(--surface)); box-shadow: inset 3px 0 0 var(--warn), 0 0 0 1px var(--line); }
+
+/* Dialog focus is for the keyboard-free start; no ring */
+dialog:focus { outline: none; }
+dialog.small { width: min(420px, calc(100vw - 24px)); }
+dialog.small p { margin: 0.2rem 0 0.8rem; line-height: 1.4; }
+
+/* Phones: Save buttons on top row, Delete alone at the bottom */
+@media (max-width: 599px) {
+  #task-form .actions .spacer { display: none; }
+  #task-form .actions #cancel-btn { order: 1; }
+  #task-form .actions #save-one-btn { order: 2; flex: 1; }
+  #task-form .actions #save-btn { order: 3; flex: 1; }
+  #task-form .actions #delete-btn { order: 4; flex-basis: 100%; margin-top: 0.2rem; }
+  dialog.small { margin: auto; border-radius: var(--radius); width: calc(100% - 32px); }
+}

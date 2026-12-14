@@ -60,7 +60,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const statusEl = $("#status");
 const taskDialog = $("#task-dialog"), taskForm = $("#task-form");
 const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form");
-const VIEWS = ["list", "calendar", "archive"];
+const VIEWS = ["list", "calendar"];
 let editingId = null;
 let cal = JSON.parse(localStorage.getItem("tasks.cal") || "null") || { mode: "week", anchor: ymd(new Date()) };
 if (cal.mode !== "3day" && cal.mode !== "week") cal.mode = "week"; // Day and Month views were removed
@@ -76,7 +76,8 @@ function setStatus(msg, isError = false) {
 function renderDesc(target, text) {
   for (const p of linkParts(text)) {
     if (p.href) {
-      const a = el("a", { href: p.href, textContent: p.text, target: "_blank", rel: "noopener noreferrer" });
+      const web = /^https?:/.test(p.href);
+      const a = el("a", { href: p.href, textContent: p.text, ...(web ? { target: "_blank", rel: "noopener noreferrer" } : {}) });
       a.addEventListener("click", (e) => e.stopPropagation());
       target.append(a);
     } else target.append(document.createTextNode(p.text));
@@ -99,7 +100,7 @@ function titleEl(t) {
 
 // One task row. meta: "when" (date and time), "time" (time only), or a custom string.
 function taskRow(t, meta = "when", { canCheck = true } = {}) {
-  const row = el("article", { className: "task" + (t.done ? " done" : "") });
+  const row = el("article", { className: "task" + (t.done ? " done" : "") + (t.high && !t.done ? " high" : "") });
   const cb = el("input", { type: "checkbox", checked: !!t.done, disabled: !canCheck });
   cb.setAttribute("aria-label", t.done ? "Restore" : "Complete");
   cb.addEventListener("change", () => setDone(t, cb.checked));
@@ -143,8 +144,8 @@ function render() {
   if (view === "calendar" && lastView !== "calendar") gridScroll = null; // opening the calendar scrolls to your tasks
   lastView = view;
   for (const v of VIEWS) $(`#view-${v}`).hidden = v !== view;
-  document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === (view === "archive" ? "list" : view)));
-  ({ list: renderList, calendar: renderCalendar, archive: renderArchive })[view]();
+  document.querySelectorAll(".tabs a[data-view]").forEach((a) => a.classList.toggle("on", a.dataset.view === view));
+  ({ list: renderList, calendar: renderCalendar })[view]();
 }
 
 function renderList() {
@@ -156,26 +157,26 @@ function renderList() {
     if (!g[key].length) continue;
     const card = el("div", { className: "card" }, ...g[key].map((t) => taskRow(t)));
     if (key !== "upcoming") { root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card)); continue; }
-    const closed = localStorage.getItem("tasks.upcomingClosed") === "1";
-    const toggle = el("button", { type: "button", className: "group-toggle" + (closed ? " closed" : ""), textContent: `${names[key]} · ${g[key].length}` });
-    toggle.setAttribute("aria-expanded", String(!closed));
-    toggle.addEventListener("click", () => { localStorage.setItem("tasks.upcomingClosed", closed ? "0" : "1"); render(); });
-    card.hidden = closed;
-    root.append(el("section", { className: `group ${key}` }, el("h2", {}, toggle), card));
+    root.append(collapsible("upcoming", names[key], g[key].length, card, "tasks.upcomingClosed", false));
   }
   if (!root.childNodes.length) root.append(el("p", { className: "empty", textContent: "Nothing to do. Tap + to add a task." }));
-  const n = archived(tasks).length;
-  root.append(el("a", { className: "archive-link", href: "#/archive", textContent: n ? `Archive (${n}) →` : "Archive →" }));
+  const done = archived(tasks);
+  if (done.length) {
+    const when = (t) => (t.completedAt ? `Completed ${fmtDay(ymd(new Date(t.completedAt)))}` : "Completed");
+    const card = el("div", { className: "card" }, ...done.map((t) => taskRow(t, when(t))));
+    root.append(collapsible("archive", "Archive", done.length, card, "tasks.archiveClosed", true));
+  }
 }
 
-function renderArchive() {
-  const root = $("#view-archive");
-  const done = archived(tasks);
-  root.replaceChildren(el("a", { className: "back-link", href: "#/list", textContent: "← List" }), el("h2", { className: "view-title", textContent: "Archive" }));
-  if (!done.length) { root.append(el("p", { className: "empty", textContent: "Completed tasks will appear here." })); return; }
-  const when = (t) => (t.completedAt ? `Completed ${fmtDay(ymd(new Date(t.completedAt)))}` : "Completed");
-  root.append(el("div", { className: "card" }, ...done.map((t) => taskRow(t, when(t)))));
-  root.append(el("p", { className: "hint", textContent: "Uncheck a task to move it back to your list." }));
+// A section whose heading folds it away; remembers its state. key: localStorage, "1" = closed.
+function collapsible(cls, name, count, card, key, closedByDefault) {
+  const saved = localStorage.getItem(key);
+  const closed = saved === null ? closedByDefault : saved === "1";
+  const toggle = el("button", { type: "button", className: "group-toggle" + (closed ? " closed" : ""), textContent: `${name} · ${count}` });
+  toggle.setAttribute("aria-expanded", String(!closed));
+  toggle.addEventListener("click", () => { localStorage.setItem(key, closed ? "0" : "1"); render(); });
+  card.hidden = closed;
+  return el("section", { className: `group ${cls}` }, el("h2", {}, toggle), card);
 }
 
 function renderCalendar() {
@@ -192,7 +193,9 @@ function renderCalendar() {
 }
 
 // ---------- time grid (3-Day, Week) ----------
-const HOUR_PX = 48, SNAP = 15;
+const HOUR_PX = 64, SNAP = 15, DAY_START = 6 * 60, DAY_END = 23 * 60; // 6 AM - 11 PM, 16px per 15 min
+const minToY = (m) => ((Math.min(Math.max(m, DAY_START), DAY_END - SNAP) - DAY_START) / 60) * HOUR_PX;
+const yToMin = (y) => snapMin(DAY_START + (y / HOUR_PX) * 60, SNAP, DAY_START, DAY_END);
 let gridScroll = null; // keep the scroll position across re-renders
 function renderTimeGrid(body, days, today) {
   const cols = `3.4rem repeat(${days.length}, minmax(0, 1fr))`;
@@ -201,13 +204,13 @@ function renderTimeGrid(body, days, today) {
   head.append(el("div"));
   allday.append(el("div", { className: "tg-label", textContent: "all-day" }));
   const gutter = el("div", { className: "tg-gutter" });
-  for (let h = 1; h < 24; h++) {
+  for (let h = DAY_START / 60 + 1; h < DAY_END / 60; h++) {
     const lab = el("div", { className: "tg-hour", textContent: new Date(2000, 0, 1, h).toLocaleTimeString([], { hour: "numeric" }) });
-    lab.style.top = h * HOUR_PX + "px";
+    lab.style.top = minToY(h * 60) + "px";
     gutter.append(lab);
   }
   grid.append(gutter);
-  grid.style.height = 24 * HOUR_PX + "px";
+  grid.style.height = ((DAY_END - DAY_START) / 60) * HOUR_PX + "px";
   let earliest = 24 * 60;
   for (const d of days) {
     const items = tasksOn(tasks, d);
@@ -222,12 +225,12 @@ function renderTimeGrid(body, days, today) {
     col.dataset.date = d;
     col.addEventListener("click", (e) => {
       if (e.target !== col) return; // a task was tapped, not empty space
-      const mins = snapMin(((e.clientY - col.getBoundingClientRect().top) / HOUR_PX) * 60, SNAP);
+      const mins = yToMin(e.clientY - col.getBoundingClientRect().top - 8); // centre of the tapped 15-min row
       openTask(null, { date: d, time: fromMin(mins) });
     });
-    for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time) })))) {
+    for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time) })), SNAP)) {
       const ev = gridEvent(item.t, d);
-      ev.style.top = (item.start / 60) * HOUR_PX + "px";
+      ev.style.top = minToY(item.start) + "px";
       ev.style.left = `calc(${(lane / lanes) * 100}% + 2px)`;
       ev.style.width = `calc(${100 / lanes}% - 4px)`;
       col.append(ev);
@@ -235,7 +238,9 @@ function renderTimeGrid(body, days, today) {
     }
     if (d === today) {
       const now = new Date(), line = el("div", { className: "tg-now" });
-      line.style.top = ((now.getHours() * 60 + now.getMinutes()) / 60) * HOUR_PX + "px";
+      const nm = now.getHours() * 60 + now.getMinutes();
+      line.style.top = ((nm - DAY_START) / 60) * HOUR_PX + "px";
+      line.hidden = nm < DAY_START || nm > DAY_END;
       col.append(line);
     }
     grid.append(col);
@@ -243,11 +248,11 @@ function renderTimeGrid(body, days, today) {
   const scroll = el("div", { className: "tg-scroll" }, grid);
   scroll.addEventListener("scroll", () => { if (scroll.clientHeight) gridScroll = scroll.scrollTop; });
   body.append(el("div", { className: "tg" }, head, allday, scroll));
-  scroll.scrollTop = gridScroll ?? (Math.min(earliest, 8 * 60) / 60 - 1) * HOUR_PX;
+  scroll.scrollTop = gridScroll ?? minToY(Math.min(earliest, 8 * 60) - 60);
 }
 
 function gridEvent(t, d) {
-  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") });
+  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.high ? " high" : "") });
   ev.append(el("span", { className: "tg-ev-title", textContent: (t.tag ? t.tag + " " : "") + t.title }));
   if (t.time) ev.append(el("span", { className: "tg-ev-time", textContent: fmtTime(t.time) }));
   if (t.repeat) ev.title = "↻ " + repeatLabel(t.repeat);
@@ -273,7 +278,7 @@ function startDrag(e, ev, t, d) {
     const sr = scroll.getBoundingClientRect();
     const col = hit(".tg-col") || (y >= sr.top && [...document.querySelectorAll(".tg-col")].find((c) => { const r = c.getBoundingClientRect(); return x >= r.left && x < r.right; }));
     if (!col) return null;
-    const mins = snapMin(((y - grabY - col.getBoundingClientRect().top) / HOUR_PX) * 60, SNAP);
+    const mins = yToMin(y - grabY - col.getBoundingClientRect().top);
     return { date: col.dataset.date, time: fromMin(mins), node: col, mins };
   };
   const move = (m) => {
@@ -285,7 +290,7 @@ function startDrag(e, ev, t, d) {
     if (!drop) return ghost.remove();
     ghost.textContent = drop.time ? fmtTime(drop.time) : "all-day";
     ghost.classList.toggle("untimed", !drop.time);
-    ghost.style.top = drop.time ? (drop.mins / 60) * HOUR_PX + "px" : "";
+    ghost.style.top = drop.time ? minToY(drop.mins) + "px" : "";
     if (ghost.parentNode !== drop.node) drop.node.append(ghost);
   };
   const up = () => {
@@ -303,10 +308,26 @@ function startDrag(e, ev, t, d) {
   ev.addEventListener("pointercancel", cancel);
 }
 
-function moveTask(t, from, date, time) {
+const moveDialog = $("#move-dialog");
+function askMove(t, date, time) {
+  $("#move-text").textContent = `Move “${t.title}” to ${fmtDay(date)}${time ? " at " + fmtTime(time) : " (all-day)"}?`;
+  moveDialog.showModal();
+  return new Promise((done) => {
+    const pick = (e) => { const b = e.target.closest("[data-move]"); if (!b) return; moveDialog.close(); finish(b.dataset.move); };
+    const finish = (v) => { moveDialog.removeEventListener("click", pick); moveDialog.removeEventListener("close", onClose); done(v); };
+    const onClose = () => finish("");
+    moveDialog.addEventListener("click", pick);
+    moveDialog.addEventListener("close", onClose);
+  });
+}
+
+async function moveTask(t, from, date, time) {
   if (date === from && (time || null) === (t.time || null)) return;
   const label = `${fmtDay(date)}${time ? " " + time : ""}`;
   if (t.repeat) {
+    const which = await askMove(t, date, time);
+    if (!which) return render();
+    if (which === "all") return moveSeries(t, from, date, time);
     const data = { date, time, repeat: null };
     data.dueAt = dueAt(data);
     return saveOccurrence(t.id, from, data);
@@ -407,13 +428,14 @@ function openTask(t, defaults = {}, occ = null) {
   const src = t ? { ...t, date: editingOcc || t.date } : defaults;
   for (const k of ["title", "date", "time", "description"]) f[k].value = src[k] || "";
   for (const r of f.tag) r.checked = !!t && r.value === t.tag;
+  setPrio(!!t?.high);
   editingRepeat = t?.repeat || null;
   f.repeat.value = editingRepeat?.kind || "";
   f.every.value = editingRepeat?.every || 3;
   repeatDays = editingRepeat?.days?.slice() || [];
   syncChips();
-  taskDialog.showModal();
-  if (!t) f.title.focus();
+  taskDialog.showModal(); // the dialog itself takes focus (autofocus), so phones don't pop the keyboard
+  if (!t && !phone.matches) f.title.focus();
 }
 
 async function save(fn, message) {
@@ -426,10 +448,15 @@ async function save(fn, message) {
   render();
 }
 
+let prio = false;
+const prioBtn = $("#prio-btn");
+function setPrio(on) { prio = on; prioBtn.classList.toggle("on", on); prioBtn.setAttribute("aria-pressed", String(on)); }
+prioBtn.addEventListener("click", () => setPrio(!prio));
+
 function formData() {
   const data = {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
-    tag: f.tag.value, description: f.description.value,
+    tag: f.tag.value, description: f.description.value, high: prio,
   };
   data.repeat = ruleFromForm();
   if (data.repeat?.kind === "multi" && !data.repeat.days.length) { syncRepeat(); return; }
@@ -465,6 +492,28 @@ $("#tag-picker").addEventListener("pointerdown", (e) => { const r = e.target.clo
 $("#tag-picker").addEventListener("click", (e) => { const r = e.target.closest("label")?.querySelector("input"); if (r && tagWasChecked && e.target === r) { r.checked = false; tagWasChecked = false; } });
 $("#cancel-btn").addEventListener("click", () => taskDialog.close());
 
+// Move a whole series: new time for every date; a day change shifts the pattern by the same number of days
+// (e.g. every Monday -> every Tuesday). Daily, weekday and weekend series only change their time.
+function moveSeries(t, from, date, time) {
+  const delta = Math.round((parseYmd(date) - parseYmd(from)) / 864e5);
+  save((all) => {
+    const x = all.find((y) => y.id === t.id);
+    if (!x?.repeat) return;
+    const r = { ...x.repeat };
+    const fixed = ["daily", "weekdays", "weekends"].includes(r.kind);
+    if (delta && !fixed) {
+      r.anchor = addDays(r.anchor, delta);
+      if (r.days) r.days = r.days.map((d) => (((d + delta) % 7) + 7) % 7).sort();
+      delete r.skip; // skipped dates belonged to the old pattern
+    }
+    x.repeat = r;
+    x.time = time;
+    x.date = nextOccurrence(r, delta && !fixed ? addDays(x.date, delta) : x.date);
+    x.dueAt = dueAt(x);
+    x.updated = new Date().toISOString();
+  }, `Move all: ${t.title} → ${time || "all-day"}${delta ? ` (${delta > 0 ? "+" : ""}${delta}d)` : ""}`);
+}
+
 // "Save this one": the tapped occurrence becomes its own task; the series skips that date.
 $("#save-one-btn").addEventListener("click", () => {
   if (!f.title.value.trim()) return taskForm.reportValidity();
@@ -487,7 +536,7 @@ function saveOccurrence(seriesId, occ, data) {
 }
 
 // Tap outside a popup (on the dimmed backdrop) closes it without saving.
-for (const d of [taskDialog, settingsDialog]) {
+for (const d of [taskDialog, settingsDialog, $("#move-dialog")]) {
   let downOutside = false; // only when the press both starts and ends outside, so text-selection drags don't close it
   const outside = (e) => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
   d.addEventListener("pointerdown", (e) => { downOutside = e.target === d && outside(e); });

@@ -5,6 +5,10 @@ const { linkParts, groupTasks, dueAt, calendarDays, shiftAnchor, tasksOn, archiv
 // linkify: only http/https, trailing punctuation dropped, everything else plain text
 assert.deepEqual(linkParts("see https://a.com/x?y=1. ok"), [{ text: "see " }, { text: "https://a.com/x?y=1", href: "https://a.com/x?y=1" }, { text: ". ok" }]);
 assert.deepEqual(linkParts("javascript:alert(1) <b>hi</b> ftp://x"), [{ text: "javascript:alert(1) <b>hi</b> ftp://x" }]);
+const ob = "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2FSpeech";
+assert.deepEqual(linkParts("note: " + ob), [{ text: "note: " }, { text: ob, href: ob }]);
+assert.equal(snapMin(5 * 60, 15, 360, 1380), 360); // 6 AM floor
+assert.equal(snapMin(23 * 60 + 30, 15, 360, 1380), 22 * 60 + 45); // last slot before 11 PM
 assert.equal(linkParts("(http://a.com)").find((p) => p.href).href, "http://a.com");
 assert.deepEqual(linkParts(""), []);
 
