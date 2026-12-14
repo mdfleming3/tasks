@@ -1289,5 +1289,22 @@
     "dueAt": "2027-06-26T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:58:27.323Z"
+  },
+  {
+    "id": "776a3844-9163-4fcb-b107-b2ef26e30ddc",
+    "title": "Wish Katie a Happy Birthday!",
+    "date": "2027-08-12",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-08-12"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-08-12T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:59:12.726Z"
   }
 ]
