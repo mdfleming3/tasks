@@ -622,13 +622,15 @@
     "title": "Post Yale's NYIC speaking announcements (do this Thursday 1/14)",
     "date": "2027-01-14",
     "time": "12:30",
-    "tag": "",
+    "tag": "💼",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.058Z",
-    "dueAt": "2027-01-14T18:30:00.000Z"
+    "dueAt": "2027-01-14T18:30:00.000Z",
+    "high": false,
+    "updated": "2026-12-14T21:19:45.586Z"
   },
   {
     "id": "dd04be9f-0d08-4bb7-afbe-d6c793ec4bf7",
