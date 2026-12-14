@@ -467,7 +467,7 @@
     "id": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
     "title": "Last Call Ernie",
     "date": "2026-12-14",
-    "time": "21:15",
+    "time": "21:00",
     "tag": "❤️",
     "description": "",
     "repeat": {
@@ -477,8 +477,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.055Z",
-    "dueAt": "2026-12-15T03:15:00.000Z",
-    "updated": "2026-12-14T16:50:25.148Z"
+    "dueAt": "2026-12-15T03:00:00.000Z",
+    "updated": "2026-12-14T20:39:53.926Z"
   },
   {
     "id": "56b2a281-bbe1-46e2-82ea-445eac0a667e",
