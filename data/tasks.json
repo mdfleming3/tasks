@@ -40,7 +40,7 @@
   {
     "id": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "title": "Lunch",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "time": "14:00",
     "tag": "🥦",
     "description": "",
@@ -49,7 +49,7 @@
       "anchor": "2026-12-13"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-15T20:00:00.000Z",
+    "dueAt": "2026-12-16T20:00:00.000Z",
     "done": false,
     "created": "2026-12-13T22:01:11.933Z",
     "updated": "2026-12-14T17:01:43.620Z"
@@ -1483,5 +1483,20 @@
     "dueAt": "2026-12-15T15:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:19:57.935Z"
+  },
+  {
+    "id": "04f337c2-86e6-4f87-bfe9-88fd943957b3",
+    "title": "Lunch",
+    "date": "2026-12-15",
+    "time": "14:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-15T20:00:00.000Z",
+    "done": true,
+    "created": "2026-12-13T22:01:11.933Z",
+    "updated": "2026-12-14T17:01:43.620Z",
+    "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
+    "completedAt": "2026-12-14T22:20:10.209Z"
   }
 ]
