@@ -302,7 +302,7 @@
     "title": "Add To-do items for day",
     "date": "2026-12-14",
     "time": "08:30",
-    "tag": "",
+    "tag": "🧠",
     "description": "",
     "repeat": {
       "kind": "weekdays",
@@ -311,7 +311,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.052Z",
-    "dueAt": "2026-12-14T14:30:00.000Z"
+    "dueAt": "2026-12-14T14:30:00.000Z",
+    "updated": "2026-12-14T16:23:28.275Z"
   },
   {
     "id": "97b954e6-739b-4569-9f04-370c05b2f097",
