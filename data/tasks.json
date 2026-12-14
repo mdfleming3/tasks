@@ -607,13 +607,15 @@
     "title": "Bazaar Meats - lock in F&B order",
     "date": "2027-01-05",
     "time": "11:30",
-    "tag": "",
+    "tag": "💼",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.058Z",
-    "dueAt": "2027-01-05T17:30:00.000Z"
+    "dueAt": "2027-01-05T17:30:00.000Z",
+    "high": false,
+    "updated": "2026-12-14T21:19:29.516Z"
   },
   {
     "id": "cc3e21c9-82cb-4f10-992f-f054c0a06a76",
