@@ -1408,5 +1408,22 @@
     "dueAt": "2027-10-18T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:03:30.846Z"
+  },
+  {
+    "id": "5d2f4cb2-c706-4aa3-a90e-a51c6c1c9afa",
+    "title": "Wish Carter Happy B-Day",
+    "date": "2027-11-09",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-11-09"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-11-09T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:04:07.098Z"
   }
 ]
