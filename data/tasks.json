@@ -1323,5 +1323,22 @@
     "dueAt": "2027-08-14T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:59:41.504Z"
+  },
+  {
+    "id": "63a74b5c-a1dc-49d0-991e-8c6cceb16d82",
+    "title": "Get Kayla Birthday Gift",
+    "date": "2027-09-04",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2027-09-04"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-09-04T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:00:32.958Z"
   }
 ]
