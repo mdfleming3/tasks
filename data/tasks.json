@@ -1374,5 +1374,22 @@
     "dueAt": "2027-11-01T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:02:12.325Z"
+  },
+  {
+    "id": "e2914702-be23-43c2-ba65-395813bac9dc",
+    "title": "Put up Skeletons",
+    "date": "2027-09-27",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-09-27"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-09-27T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:03:03.276Z"
   }
 ]
