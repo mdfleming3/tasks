@@ -326,7 +326,7 @@
     "id": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
     "title": "Breakfast",
     "date": "2026-12-14",
-    "time": "14:00",
+    "time": "11:00",
     "tag": "🥦",
     "description": "",
     "repeat": {
@@ -336,8 +336,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T20:00:00.000Z",
-    "updated": "2026-12-14T17:01:17.732Z"
+    "dueAt": "2026-12-14T17:00:00.000Z",
+    "updated": "2026-12-14T17:01:38.461Z"
   },
   {
     "id": "2a5f94f9-559f-4b89-aab4-441e9b398848",
