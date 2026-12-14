@@ -940,7 +940,8 @@
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": null,
-    "done": false,
-    "created": "2026-12-14T20:31:32.049Z"
+    "done": true,
+    "created": "2026-12-14T20:31:32.049Z",
+    "completedAt": "2026-12-14T20:31:34.884Z"
   }
 ]
