@@ -63,9 +63,9 @@ const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form")
 const VIEWS = ["list", "calendar"];
 let editingId = null;
 let cal = JSON.parse(localStorage.getItem("tasks.cal") || "null") || { mode: "week", anchor: ymd(new Date()) };
-if (cal.mode !== "3day" && cal.mode !== "week") cal.mode = "week"; // Day and Month views were removed
+if (!["day", "3day", "week"].includes(cal.mode)) cal.mode = "week"; // Month view was removed
 const phone = matchMedia("(max-width: 599px)"); // phones get 3-Day only
-const calMode = () => (phone.matches ? "3day" : cal.mode);
+const calMode = () => (phone.matches && cal.mode === "week" ? "3day" : cal.mode); // no Week on phones
 
 function setStatus(msg, isError = false) {
   statusEl.hidden = !msg;
@@ -116,6 +116,19 @@ function taskRow(t, meta = "when", { canCheck = true } = {}) {
   return row;
 }
 
+// Tick a later date of a repeating task: that date goes to the Archive and the series skips it.
+function completeOccurrence(t, d) {
+  save((all) => {
+    const x = all.find((y) => y.id === t.id);
+    if (!x?.repeat) return;
+    x.repeat = { ...x.repeat, skip: [...new Set([...(x.repeat.skip || []), d])] };
+    const { repeat, ...occurrence } = x;
+    const done = { ...occurrence, date: d, id: crypto.randomUUID(), seriesId: x.id, occ: d, done: true, completedAt: new Date().toISOString() };
+    done.dueAt = dueAt(done);
+    all.push(done);
+  }, `Complete: ${t.title} (${d})`);
+}
+
 function setDone(t, done) {
   save((all) => {
     const x = all.find((y) => y.id === t.id);
@@ -156,8 +169,8 @@ function renderList() {
   for (const key of Object.keys(names)) {
     if (!g[key].length) continue;
     const card = el("div", { className: "card" }, ...g[key].map((t) => taskRow(t)));
-    if (key !== "upcoming") { root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card)); continue; }
-    root.append(collapsible("upcoming", names[key], g[key].length, card, "tasks.upcomingClosed", false));
+    if (key === "nodate") { root.append(el("section", { className: `group ${key}` }, el("h2", { textContent: names[key] }), card)); continue; }
+    root.append(collapsible(key, names[key], g[key].length, card, `tasks.${key}Closed`, false));
   }
   if (!root.childNodes.length) root.append(el("p", { className: "empty", textContent: "Nothing to do. Tap + to add a task." }));
   const done = archived(tasks);
@@ -181,10 +194,11 @@ function collapsible(cls, name, count, card, key, closedByDefault) {
 
 function renderCalendar() {
   localStorage.setItem("tasks.cal", JSON.stringify(cal));
-  document.querySelectorAll("#cal-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === cal.mode));
+  document.querySelectorAll("#cal-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === calMode()));
   const days = calendarDays(calMode(), cal.anchor);
   const today = ymd(new Date());
-  const title = `${fmtDay(days[0], { month: "short", day: "numeric" })} – ${fmtDay(days.at(-1), { month: "short", day: "numeric" })}`;
+  const title = days.length === 1 ? fmtDay(days[0], { weekday: "long", month: "short", day: "numeric" })
+    : `${fmtDay(days[0], { month: "short", day: "numeric" })} – ${fmtDay(days.at(-1), { month: "short", day: "numeric" })}`;
   $("#cal-title").textContent = title;
   const body = $("#cal-body");
   body.replaceChildren();
@@ -253,6 +267,12 @@ function renderTimeGrid(body, days, today) {
 
 function gridEvent(t, d) {
   const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.high ? " high" : "") });
+  const cb = el("input", { type: "checkbox", className: "tg-cb" });
+  cb.setAttribute("aria-label", `Complete ${t.title}`);
+  cb.addEventListener("pointerdown", (e) => e.stopPropagation()); // a tick isn't a drag
+  cb.addEventListener("click", (e) => e.stopPropagation());
+  cb.addEventListener("change", () => (t.repeat && d !== t.date ? completeOccurrence(t, d) : setDone(t, true)));
+  ev.append(cb);
   ev.append(el("span", { className: "tg-ev-title", textContent: (t.tag ? t.tag + " " : "") + t.title }));
   if (t.time) ev.append(el("span", { className: "tg-ev-time", textContent: fmtTime(t.time) }));
   if (t.repeat) ev.title = "↻ " + repeatLabel(t.repeat);

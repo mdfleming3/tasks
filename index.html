@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -18,15 +18,16 @@
   <main id="view-calendar" hidden>
     <div class="cal-head">
       <div class="seg" id="cal-modes">
+        <button type="button" data-mode="day">Day</button>
         <button type="button" data-mode="3day">3-Day</button>
-        <button type="button" data-mode="week">Week</button>
+        <button type="button" data-mode="week" class="wide-only">Week</button>
       </div>
       <div class="cal-nav">
         <button type="button" class="btn icon" id="cal-prev" aria-label="Previous">‹</button>
         <span id="cal-title"></span>
         <button type="button" class="btn icon" id="cal-next" aria-label="Next">›</button>
         <button type="button" class="btn chip" id="cal-today">Today</button>
-        <span class="btn chip goto" title="Go to a date">Go to…<input type="date" id="cal-goto" aria-label="Go to a date"></span>
+        <span class="btn chip goto" title="Go to a date">Go to<input type="date" id="cal-goto" aria-label="Go to a date"></span>
       </div>
     </div>
     <div id="cal-body"></div>
@@ -141,7 +142,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="lib.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
