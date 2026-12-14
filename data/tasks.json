@@ -102,16 +102,19 @@
   {
     "id": "9a6e9c56-0666-48f0-929b-32655140ffc8",
     "title": "Home Reset",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "time": "19:30",
     "tag": "❤️",
     "description": "",
     "repeat": {
       "kind": "daily",
-      "anchor": "2026-12-13"
+      "anchor": "2026-12-13",
+      "skip": [
+        "2026-12-14"
+      ]
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-15T01:30:00.000Z",
+    "dueAt": "2026-12-16T01:30:00.000Z",
     "done": false,
     "created": "2026-12-13T22:05:22.186Z"
   },
@@ -186,5 +189,20 @@
     "created": "2026-12-13T22:01:11.933Z",
     "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "completedAt": "2026-12-14T15:37:57.502Z"
+  },
+  {
+    "id": "9415f066-97ca-45a7-bc3b-d72cda2e1177",
+    "title": "Home Reset",
+    "date": "2026-12-14",
+    "time": "18:45",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-15T00:45:00.000Z",
+    "done": false,
+    "created": "2026-12-14T15:56:13.028Z",
+    "repeat": null,
+    "seriesId": "9a6e9c56-0666-48f0-929b-32655140ffc8",
+    "occ": "2026-12-14"
   }
 ]
