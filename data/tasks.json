@@ -181,16 +181,16 @@
     "id": "67ec65e9-cd56-4c08-9bcc-cf021fddc9f1",
     "title": "Lunch",
     "date": "2026-12-14",
-    "time": "14:00",
+    "time": "11:00",
     "tag": "🥦",
     "description": "",
     "tz": "America/Chicago",
-    "dueAt": "2026-12-14T20:00:00.000Z",
+    "dueAt": "2026-12-14T17:00:00.000Z",
     "done": false,
     "created": "2026-12-13T22:01:11.933Z",
     "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "repeat": null,
-    "updated": "2026-12-14T16:51:11.887Z"
+    "updated": "2026-12-14T16:51:17.632Z"
   },
   {
     "id": "9415f066-97ca-45a7-bc3b-d72cda2e1177",
