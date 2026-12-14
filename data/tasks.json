@@ -434,7 +434,7 @@
     "title": "Brush Teeth + Remove Contacts",
     "date": "2026-12-14",
     "time": "19:15",
-    "tag": "",
+    "tag": "🏋️‍♂️",
     "description": "",
     "repeat": {
       "kind": "daily",
@@ -443,7 +443,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-15T01:15:00.000Z"
+    "dueAt": "2026-12-15T01:15:00.000Z",
+    "updated": "2026-12-14T16:48:16.065Z"
   },
   {
     "id": "d97f3793-4522-4042-abb1-d66100d01ddd",
