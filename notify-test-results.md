@@ -8,7 +8,7 @@ Device: iPhone 16e · OS: iOS 27.2.1 · Telegram app version: not recorded
 |---|---|---|---|
 | 1. Short, run 1 (ntfy) | 10:43, 10:50, 11:00 AM, Dec 13 | **FAIL** | #1, #2 not delivered: ntfy.sh returned 429 |
 | 1. Short, run 2 (Telegram) | 1:40, 1:47, 1:57 PM, Dec 13 | **PASS** | All 3 arrived; sent at +29 s each. #1 had no push banner, likely because Telegram Web was open on the Mac (Telegram silences phone pushes while another client is active). |
-| 2. Overnight | | _pending_ | |
+| 2. Overnight | 11:30 PM, 1:15, 3:40, 5:50, 7:00 AM, Dec 13–14 | **PASS** | All 5 arrived, none twice; each sent at +13.3 to +13.8 s (cron runs had shifted to ~:13 past the minute). |
 | 3. Stress (5 at once) | 2:02 PM, Dec 13 | **PASS** | All 5 arrived, none twice; sent in one run at +29.1 to +30.1 s. |
 | 4. Recovery | 2:06, 2:07 PM, Dec 13; cron off 2:03–2:10 | **PASS** | Pausing took ~4 min to take effect, so #1 still went out on time at 2:06. #2 was missed while paused and sent once, marked late, at 2:15:13 (+493 s), when cron resumed ~5 min after re-enabling. No duplicates in the log; confirmed on the phone (#1 arrived once). |
 
@@ -47,3 +47,14 @@ Note: cron trigger changes take about 4–5 minutes to take effect on Cloudflare
 16:46–16:52   short-1 retried each minute, FAILED
 16:50:28 run  short-2 due 16:50:00  FAILED (+29 s)  error: 429 daily message quota reached
 ```
+
+## Overnight test log (UTC)
+| id | due | sent | delay |
+|---|---|---|---|
+| overnight-12132016-1 | 05:30:00 | 05:30:13.585 | 13.6 s |
+| overnight-12132016-2 | 07:15:00 | 07:15:13.284 | 13.3 s |
+| overnight-12132016-3 | 09:40:00 | 09:40:13.404 | 13.4 s |
+| overnight-12132016-4 | 11:50:00 | 11:50:13.796 | 13.8 s |
+| overnight-12132016-5 | 13:00:00 | 13:00:13.518 | 13.5 s |
+
+**Spike verdict: PASS.** Telegram meets every criterion: all reminders within 60 s, no duplicates, none dropped (recovery catches up once, marked late).
