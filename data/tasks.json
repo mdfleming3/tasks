@@ -745,7 +745,7 @@
     "title": "Send Marketing Update",
     "date": "2026-12-17",
     "time": "15:00",
-    "tag": "",
+    "tag": "💼",
     "description": "",
     "repeat": {
       "kind": "weekly",
@@ -754,7 +754,9 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-17T21:00:00.000Z"
+    "dueAt": "2026-12-17T21:00:00.000Z",
+    "high": true,
+    "updated": "2026-12-14T17:03:59.281Z"
   },
   {
     "id": "db2b3c09-18d7-4a55-9cd7-d4092c4f29fa",
