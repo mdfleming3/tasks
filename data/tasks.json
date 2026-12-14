@@ -1099,5 +1099,22 @@
     "dueAt": "2026-12-28T20:45:00.000Z",
     "done": false,
     "created": "2026-12-14T21:29:09.149Z"
+  },
+  {
+    "id": "dbfb53fa-940d-47a5-b3db-1c93bdd9ee38",
+    "title": "Wish Mom Happy B-day!",
+    "date": "2027-02-05",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-02-05"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-02-05T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:49:34.036Z"
   }
 ]
