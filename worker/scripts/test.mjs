@@ -17,17 +17,18 @@ store.set("reminders", JSON.stringify([
   ...[1, 2, 3, 4, 5].map((n) => ({ id: "b" + n, title: "B" + n, due: iso(T - 30_000) })), // burst
   { id: "m1", title: "M1", due: iso(T - 10 * 60_000) },     // missed (cron paused)
   { id: "m2", title: "M2", due: iso(T - 9 * 60_000) },
-  { id: "f", title: "F", due: iso(T + 60_000) },            // future
+  { id: "f", title: "F", due: iso(T + 60_000) },            // next minute: sent ahead, on the second
+  { id: "g", title: "G", due: iso(T + 120_000) },           // further out: later run
   { id: "p", title: "P", due: iso(T - 90_000) },            // previous window, within settle: skip
 ]));
 let r = await run(env, T, fakeFetch);
-assert.deepEqual(r.sent.map((s) => s.id).sort(), ["a", "b1", "b2", "b3", "b4", "b5", "m1", "m2"]);
+assert.deepEqual(r.sent.map((s) => s.id).sort(), ["a", "b1", "b2", "b3", "b4", "b5", "f", "m1", "m2"]);
 assert.ok(r.sent.find((s) => s.id === "m1").late);
 r = await run(env, T, fakeFetch); // same run again: nothing twice
 assert.equal(r.sent.length, 0);
 r = await run(env, T + 60_000, fakeFetch);
-assert.deepEqual(r.sent.map((s) => s.id).sort(), ["f", "p"]); // p caught up once settled
-assert.equal(calls.length, 10);
+assert.deepEqual(r.sent.map((s) => s.id).sort(), ["g", "p"]); // g sent ahead; p caught up once settled
+assert.equal(calls.length, 11);
 assert.equal(JSON.parse(store.get("log")).length, 2);
 // retry cap: a failing reminder is tried MAX_ATTEMPTS times, then given up
 store.set("reminders", JSON.stringify([{ id: "x", title: "X", due: iso(T + 120_000) }]));
@@ -77,4 +78,24 @@ store.clear(); store.set("reminders", JSON.stringify([{ id: "m1", title: "Lunch"
 calls.length = 0;
 await run({ KV, TG_TOKEN: "x", TG_CHAT: "1" }, Date.parse("2026-12-20T18:00:28Z"), fakeFetch);
 assert.deepEqual(calls.sort(), ["Gym", "Lunch\nBring the salad"]);
+// look-ahead: a run at 18:00:13 (scheduled 18:00:00) sends the 18:01 reminder at 18:01:00, and the 18:01 run skips it
+store.clear(); calls.length = 0;
+store.set("reminders", JSON.stringify([{ id: "la", title: "Ahead", due: "2026-12-21T18:01:00Z" }]));
+let clock = Date.parse("2026-12-21T18:00:13Z"); const slept = [];
+const opts = { now: () => clock, sleep: async (ms) => { slept.push(ms); clock += ms; } };
+const env0 = { KV, TG_TOKEN: "x", TG_CHAT: "1" };
+let res = await run(env0, Date.parse("2026-12-21T18:00:00Z"), fakeFetch, opts);
+assert.deepEqual([res.sent.length, res.sent[0].delayMs, slept[0]], [1, 0, 47_000]);
+clock = Date.parse("2026-12-21T18:01:13Z");
+res = await run(env0, Date.parse("2026-12-21T18:01:00Z"), fakeFetch, opts);
+assert.equal(res.sent.length, 0);
+assert.deepEqual(calls, ["Ahead"]);
+// a failed look-ahead send is retried by the next run
+store.clear(); calls.length = 0; clock = Date.parse("2026-12-21T18:00:13Z");
+store.set("reminders", JSON.stringify([{ id: "lb", title: "Retry", due: "2026-12-21T18:01:00Z" }]));
+res = await run(env0, Date.parse("2026-12-21T18:00:00Z"), failFetch, opts);
+assert.equal(store.has("sent:lb"), false);
+clock = Date.parse("2026-12-21T18:01:13Z");
+res = await run(env0, Date.parse("2026-12-21T18:01:00Z"), fakeFetch, opts);
+assert.equal(res.sent.length, 1);
 console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length, "; repeat ok");

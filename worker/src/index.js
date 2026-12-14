@@ -28,13 +28,27 @@ export default {
   },
 };
 
-export async function run(env, scheduledTime, fetchImpl = fetch) {
-  const runAt = Date.now();
+const realSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Each run (cron starts ~10-30 s into the minute) also takes the reminders due at the start of the NEXT minute:
+// it claims them in KV right away, waits until the exact second (waiting costs no CPU), then sends.
+// The next run sees the claim and skips them; if a send fails, the claim is dropped so that run retries.
+export async function run(env, scheduledTime, fetchImpl = fetch, { now = Date.now, sleep = realSleep } = {}) {
+  const runAt = now();
   const testReminders = (await env.KV.get("reminders", "json")) || []; // Phase 1 spike list; delete the key after the spike
   let ghError = null; // a GitHub outage must not block other reminders
   const reminders = testReminders.concat(await taskReminders(env, fetchImpl, scheduledTime).catch((e) => ((ghError = String(e)), [])));
   const sent = [];
   const failed = [];
+
+  const ahead = [];
+  for (const r of reminders) {
+    const due = Date.parse(r.due);
+    if (!(due > scheduledTime && due <= scheduledTime + WINDOW_MS)) continue;
+    if (await env.KV.get(`sent:${r.id}`)) continue;
+    await env.KV.put(`sent:${r.id}`, "claimed", { expirationTtl: 7 * 86400 });
+    ahead.push({ r, due });
+  }
 
   for (const r of reminders) {
     const due = Date.parse(r.due);
@@ -45,7 +59,7 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
     if (await env.KV.get(`sent:${r.id}`)) continue;
     const attempts = Number((await env.KV.get(`fail:${r.id}`)) || 0);
 
-    const sendAt = Date.now();
+    const sendAt = now();
     const late = sendAt - due > WINDOW_MS;
     const { ok, error } = await sendTelegram(env, r, due, sendAt, late, fetchImpl);
     const rec = { id: r.id, title: r.title, due: r.due, sentAt: new Date(sendAt).toISOString(), delayMs: sendAt - due, late };
@@ -61,6 +75,23 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
       } else {
         await env.KV.put(`fail:${r.id}`, String(rec.attempt), { expirationTtl: 86400 });
       }
+      failed.push(rec);
+    }
+  }
+
+  ahead.sort((a, b) => a.due - b.due);
+  for (const { r, due } of ahead) {
+    const wait = due - now();
+    if (wait > 0) await sleep(wait);
+    const sendAt = now();
+    const { ok, error } = await sendTelegram(env, r, due, sendAt, false, fetchImpl);
+    const rec = { id: r.id, title: r.title, due: r.due, sentAt: new Date(sendAt).toISOString(), delayMs: sendAt - due, late: false, early: true };
+    if (ok) {
+      await env.KV.put(`sent:${r.id}`, rec.sentAt, { expirationTtl: 7 * 86400 });
+      sent.push(rec);
+    } else {
+      rec.error = error;
+      await env.KV.delete(`sent:${r.id}`); // let the next run retry it
       failed.push(rec);
     }
   }
