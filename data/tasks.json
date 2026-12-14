@@ -1468,5 +1468,20 @@
     "updated": "2026-12-14T17:03:38.660Z",
     "seriesId": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
     "completedAt": "2026-12-14T22:19:19.202Z"
+  },
+  {
+    "id": "9f4d82a9-a463-44a4-8b4b-957545922d08",
+    "title": "Finish Website feedback + Keri's Request",
+    "date": "2026-12-15",
+    "time": "09:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 60,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-15T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:19:57.935Z"
   }
 ]
