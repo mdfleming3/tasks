@@ -1065,5 +1065,22 @@
     "dueAt": "2026-12-28T20:45:00.000Z",
     "done": false,
     "created": "2026-12-14T21:27:36.766Z"
+  },
+  {
+    "id": "44c7328e-e7a6-4bb0-ad0a-76a791b296f6",
+    "title": "Water Snake Plant",
+    "date": "2026-12-28",
+    "time": "14:45",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2026-12-28"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-28T20:45:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:28:22.163Z"
   }
 ]
