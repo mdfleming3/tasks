@@ -250,7 +250,7 @@
   {
     "id": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
     "title": "Cardio",
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "time": "07:30",
     "tag": "🏋️‍♂️",
     "description": "obsidian://open?vault=Obsidian%20Vault%202&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
@@ -265,7 +265,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.035Z",
-    "dueAt": "2026-12-14T13:30:00.000Z",
+    "dueAt": "2026-12-19T13:30:00.000Z",
     "updated": "2026-12-14T16:23:07.421Z"
   },
   {
@@ -860,5 +860,20 @@
     "updated": "2026-12-14T17:01:38.461Z",
     "seriesId": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
     "completedAt": "2026-12-14T17:16:35.026Z"
+  },
+  {
+    "id": "cfe7d0a4-a7c1-49cc-87bd-4df7c5bd2a9d",
+    "title": "Cardio",
+    "date": "2026-12-14",
+    "time": "07:30",
+    "tag": "🏋️‍♂️",
+    "description": "obsidian://open?vault=Obsidian%20Vault%202&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.035Z",
+    "dueAt": "2026-12-14T13:30:00.000Z",
+    "updated": "2026-12-14T16:23:07.421Z",
+    "seriesId": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
+    "completedAt": "2026-12-14T17:27:56.637Z"
   }
 ]
