@@ -1272,5 +1272,22 @@
     "dueAt": "2027-06-23T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T21:57:51.309Z"
+  },
+  {
+    "id": "39caa45b-d6e6-4481-9fde-04e4c3e3d6b3",
+    "title": "Wish Debbi Happy Birthday",
+    "date": "2027-06-26",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-06-26"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-06-26T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:58:27.323Z"
   }
 ]
