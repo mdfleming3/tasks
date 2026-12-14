@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-const { linkParts, groupTasks, dueAt, calendarDays, shiftAnchor, tasksOn, archived, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, snapMin, layoutLanes } = createRequire(import.meta.url)("../lib.js");
+const { linkParts, groupTasks, dueAt, calendarDays, shiftAnchor, tasksOn, archived, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, snapMin, layoutLanes, pruneArchive } = createRequire(import.meta.url)("../lib.js");
 
 // linkify: only http/https, trailing punctuation dropped, everything else plain text
 assert.deepEqual(linkParts("see https://a.com/x?y=1. ok"), [{ text: "see " }, { text: "https://a.com/x?y=1", href: "https://a.com/x?y=1" }, { text: ". ok" }]);
@@ -81,4 +81,14 @@ assert.equal(snapMin(-20), 0);
 assert.equal(snapMin(24 * 60 + 5), 23 * 60 + 45);
 const lanes = layoutLanes([{ start: 540 }, { start: 550 }, { start: 600 }, { start: 560 }]).map((x) => [x.item.start, x.lane, x.lanes]);
 assert.deepEqual(lanes, [[540, 0, 3], [550, 1, 3], [560, 2, 3], [600, 0, 1]]);
+// archive: completed tasks go after 14 days; open tasks never
+const NOW = Date.parse("2026-12-30T12:00:00Z");
+const pr = pruneArchive([
+  { id: "a", done: true, completedAt: "2026-12-15T11:00:00Z" }, // 15 days
+  { id: "b", done: true, completedAt: "2026-12-17T12:00:00Z" }, // 13 days
+  { id: "c", done: false, created: "2026-01-01T00:00:00Z" },
+  { id: "d", done: true, updated: "2026-11-01T00:00:00Z" },     // no completedAt: falls back to updated
+  { id: "e", done: true },                                       // no dates: kept
+], NOW).map((x) => x.id);
+assert.deepEqual(pr, ["b", "c", "e"]);
 console.log("lib ok");

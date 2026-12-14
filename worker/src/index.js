@@ -132,8 +132,9 @@ export function tasksToReminders(tasks, nowMs) {
 }
 
 async function sendTelegram(env, r, due, sendAt, late, fetchImpl) {
-  const t = (ms) => new Date(ms).toISOString().slice(11, 19) + "Z";
-  const text = `${late ? "[late] " : ""}${r.title}\n\n${r.description || ""}\n\ndue ${t(due)} · sent ${t(sendAt)}${late ? " · LATE (missed run)" : ""}`;
+  // Title, then notes only if there are any: no blank lines or debug info. Timing is still in the /log.
+  const notes = (r.description || "").trim();
+  const text = `${late ? "[late] " : ""}${r.title}${notes ? "\n" + notes : ""}`;
   try {
     const res = await fetchImpl(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
       method: "POST",

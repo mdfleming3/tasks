@@ -133,17 +133,6 @@ dialog input.picker.empty { color: var(--muted); }
 .cal-nav { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; }
 .cal-nav #cal-title { flex: 1; text-align: center; font-weight: 600; }
 .btn.icon { width: 2.3rem; height: 2.3rem; padding: 0; font-size: 1.2rem; line-height: 1; }
-.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 0.4rem; }
-.dow { text-align: center; color: var(--muted); font-size: 0.72rem; padding: 0.2rem 0; }
-.mcell { min-height: 4.6rem; background: var(--surface); border-radius: 8px; padding: 0.2rem; cursor: pointer; overflow: hidden; }
-.mcell.out { opacity: 0.4; }
-.mnum { font-size: 0.75rem; color: var(--muted); padding: 0 0.15rem; }
-.mcell.today .mnum { color: var(--primary-ink); background: var(--primary); border-radius: 999px; display: inline-block; min-width: 1.3rem; text-align: center; font-weight: 600; }
-.mtask {
-  display: block; width: 100%; margin-top: 2px; padding: 0.05rem 0.2rem; border: none; border-radius: 4px; text-align: left;
-  background: var(--bg); color: var(--text); font: 0.68rem/1.35 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
-}
-.mmore { font-size: 0.65rem; color: var(--muted); padding: 0 0.2rem; }
 
 /* Phones: the task sheet becomes a bottom sheet that fits the screen */
 @media (max-width: 599px) {
@@ -171,7 +160,17 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 .back-link { display: inline-block; margin-top: 0.6rem; }
 @media (hover: hover) { .archive-link:hover, .back-link:hover { color: var(--text); } }
 /* No calendar on phones */
-@media (max-width: 599px) { .tabs .cal-tab { display: none; } }
+@media (max-width: 599px) {
+  #cal-modes { display: none; } /* phones: 3-Day only */
+  .cal-nav { gap: 0.3rem; }
+  .cal-nav #cal-title { font-size: 0.9rem; }
+  .tg-ev { font-size: 0.7rem; padding: 2px 4px; }
+  .tg-ev-time { display: none; }
+  .tg-scroll { height: calc(100dvh - 15rem); }
+}
+/* Go to date: a real date input laid invisibly over the button, so tapping it opens the picker everywhere */
+.goto { position: relative; overflow: hidden; }
+.goto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
 
 /* Collapsible Upcoming */
 .group-toggle { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }

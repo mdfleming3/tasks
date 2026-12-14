@@ -72,8 +72,19 @@ function tasksOn(tasks, date) {
 }
 
 // Completed tasks, most recently completed first.
+// Completed tasks are deleted 14 days after completion (git history still has them).
+const ARCHIVE_DAYS = 14;
+function expired(t, now = Date.now()) {
+  const at = Date.parse(t.completedAt || t.updated || t.created || "");
+  return !!t.done && !isNaN(at) && now - at > ARCHIVE_DAYS * 864e5;
+}
+function pruneArchive(all, now = Date.now()) {
+  for (let i = all.length - 1; i >= 0; i--) if (expired(all[i], now)) all.splice(i, 1);
+  return all;
+}
+
 function archived(tasks) {
-  return tasks.filter((t) => t.done).sort((a, b) => (b.completedAt || b.updated || "").localeCompare(a.completedAt || a.updated || ""));
+  return tasks.filter((t) => t.done && !expired(t)).sort((a, b) => (b.completedAt || b.updated || "").localeCompare(a.completedAt || a.updated || ""));
 }
 
 // ---------- recurrence ----------
@@ -174,4 +185,4 @@ function layoutLanes(items, len = 30) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { toMin, fromMin, snapMin, layoutLanes, REPEAT_KINDS, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };
+if (typeof module !== "undefined") module.exports = { pruneArchive, expired, toMin, fromMin, snapMin, layoutLanes, REPEAT_KINDS, occursOn, nextOccurrence, repeatLabel, zonedToUtc, ymdInTz, linkParts, groupTasks, dueAt, ymd, addDays, calendarDays, shiftAnchor, tasksOn, archived };

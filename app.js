@@ -40,6 +40,7 @@ async function mutate(fn, message) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const next = structuredClone(tasks);
     fn(next);
+    pruneArchive(next); // completed tasks older than 14 days are deleted
     const res = await gh("PUT", { message, content: b64encode(JSON.stringify(next, null, 2) + "\n"), ...(sha ? { sha } : {}) });
     if (res.ok) {
       sha = (await res.json()).content.sha;
@@ -62,8 +63,9 @@ const settingsDialog = $("#settings-dialog"), settingsForm = $("#settings-form")
 const VIEWS = ["list", "calendar", "archive"];
 let editingId = null;
 let cal = JSON.parse(localStorage.getItem("tasks.cal") || "null") || { mode: "week", anchor: ymd(new Date()) };
-if (cal.mode === "day") cal.mode = "3day"; // Day view was removed
-const phone = matchMedia("(max-width: 599px)"); // no calendar on phones
+if (cal.mode !== "3day" && cal.mode !== "week") cal.mode = "week"; // Day and Month views were removed
+const phone = matchMedia("(max-width: 599px)"); // phones get 3-Day only
+const calMode = () => (phone.matches ? "3day" : cal.mode);
 
 function setStatus(msg, isError = false) {
   statusEl.hidden = !msg;
@@ -132,7 +134,6 @@ function setDone(t, done) {
 // ---------- views ----------
 function currentView() {
   const v = location.hash.replace(/^#\//, "");
-  if (v === "calendar" && phone.matches) return "list";
   return VIEWS.includes(v) ? v : "list";
 }
 
@@ -177,34 +178,12 @@ function renderArchive() {
 function renderCalendar() {
   localStorage.setItem("tasks.cal", JSON.stringify(cal));
   document.querySelectorAll("#cal-modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === cal.mode));
-  const days = calendarDays(cal.mode, cal.anchor);
+  const days = calendarDays(calMode(), cal.anchor);
   const today = ymd(new Date());
-  const title = cal.mode === "month" ? fmtDay(cal.anchor, { month: "long", year: "numeric" })
-    : `${fmtDay(days[0], { month: "short", day: "numeric" })} – ${fmtDay(days.at(-1), { month: "short", day: "numeric" })}`;
+  const title = `${fmtDay(days[0], { month: "short", day: "numeric" })} – ${fmtDay(days.at(-1), { month: "short", day: "numeric" })}`;
   $("#cal-title").textContent = title;
   const body = $("#cal-body");
   body.replaceChildren();
-
-  if (cal.mode === "month") {
-    const month = cal.anchor.slice(0, 7);
-    const grid = el("div", { className: "month" });
-    for (const w of ["S", "M", "T", "W", "T", "F", "S"]) grid.append(el("div", { className: "dow", textContent: w }));
-    for (const d of days) {
-      const cell = el("div", { className: "mcell" + (d.slice(0, 7) !== month ? " out" : "") + (d === today ? " today" : "") });
-      cell.append(el("div", { className: "mnum", textContent: String(Number(d.slice(8))) }));
-      const items = tasksOn(tasks, d);
-      for (const t of items.slice(0, 3)) {
-        const chip = el("button", { type: "button", className: "mtask", textContent: (t.tag ? t.tag + " " : "") + t.title });
-        chip.addEventListener("click", (e) => { e.stopPropagation(); openTask(t, {}, t.repeat ? d : null); });
-        cell.append(chip);
-      }
-      if (items.length > 3) cell.append(el("div", { className: "mmore", textContent: `+${items.length - 3}` }));
-      cell.addEventListener("click", () => { cal = { mode: "3day", anchor: d }; render(); });
-      grid.append(cell);
-    }
-    body.append(grid);
-    return;
-  }
 
   renderTimeGrid(body, days, today);
 }
@@ -233,10 +212,16 @@ function renderTimeGrid(body, days, today) {
       el("span", { className: "tg-dow", textContent: fmtDay(d, { weekday: "short" }) }), el("span", { className: "tg-num", textContent: String(+d.slice(8)) })));
     const cell = el("div", { className: "tg-allday-cell" });
     cell.dataset.date = d;
+    cell.addEventListener("click", (e) => { if (e.target === cell) openTask(null, { date: d }); });
     for (const t of items.filter((t) => !t.time)) cell.append(gridEvent(t, d));
     allday.append(cell);
     const col = el("div", { className: "tg-col" + (d === today ? " today" : "") });
     col.dataset.date = d;
+    col.addEventListener("click", (e) => {
+      if (e.target !== col) return; // a task was tapped, not empty space
+      const mins = snapMin(((e.clientY - col.getBoundingClientRect().top) / HOUR_PX) * 60, SNAP);
+      openTask(null, { date: d, time: fromMin(mins) });
+    });
     for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time) })))) {
       const ev = gridEvent(item.t, d);
       ev.style.top = (item.start / 60) * HOUR_PX + "px";
@@ -334,8 +319,11 @@ function moveTask(t, from, date, time) {
 window.addEventListener("hashchange", render);
 phone.addEventListener("change", render);
 $("#cal-modes").addEventListener("click", (e) => { const m = e.target.dataset.mode; if (m) { cal.mode = m; render(); } });
-$("#cal-prev").addEventListener("click", () => { cal.anchor = shiftAnchor(cal.mode, cal.anchor, -1); render(); });
-$("#cal-next").addEventListener("click", () => { cal.anchor = shiftAnchor(cal.mode, cal.anchor, 1); render(); });
+$("#cal-prev").addEventListener("click", () => { cal.anchor = shiftAnchor(calMode(), cal.anchor, -1); render(); });
+$("#cal-next").addEventListener("click", () => { cal.anchor = shiftAnchor(calMode(), cal.anchor, 1); render(); });
+const goto = $("#cal-goto");
+goto.addEventListener("click", () => { try { goto.showPicker(); } catch {} });
+goto.addEventListener("change", () => { if (goto.value) { cal.anchor = goto.value; gridScroll = null; render(); } goto.value = ""; });
 $("#cal-today").addEventListener("click", () => { cal.anchor = ymd(new Date()); render(); });
 
 // ---------- task sheet ----------
@@ -410,7 +398,6 @@ function openTask(t, defaults = {}, occ = null) {
   editingId = t ? t.id : null;
   editingOcc = t?.repeat ? occ || t.date : null;
   taskForm.reset();
-  $("#task-dialog-title").textContent = t ? "Edit task" : "New task";
   $("#delete-btn").hidden = !t;
   $("#save-one-btn").hidden = !editingOcc;
   $("#save-btn").textContent = editingOcc ? "Save all" : "Save";

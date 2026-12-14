@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -20,13 +20,13 @@
       <div class="seg" id="cal-modes">
         <button type="button" data-mode="3day">3-Day</button>
         <button type="button" data-mode="week">Week</button>
-        <button type="button" data-mode="month">Month</button>
       </div>
       <div class="cal-nav">
         <button type="button" class="btn icon" id="cal-prev" aria-label="Previous">‹</button>
         <span id="cal-title"></span>
         <button type="button" class="btn icon" id="cal-next" aria-label="Next">›</button>
         <button type="button" class="btn chip" id="cal-today">Today</button>
+        <span class="btn chip goto" title="Go to a date">Go to…<input type="date" id="cal-goto" aria-label="Go to a date"></span>
       </div>
     </div>
     <div id="cal-body"></div>
@@ -35,14 +35,13 @@
 
   <nav class="tabs">
     <a href="#/list" data-view="list">List</a>
-    <a href="#/calendar" data-view="calendar" class="cal-tab">Calendar</a>
+    <a href="#/calendar" data-view="calendar">Calendar</a>
     <a href="#" id="settings-btn">Settings</a>
     <button class="add" id="add-btn" aria-label="Add task">+</button>
   </nav>
 
   <dialog id="task-dialog">
     <form method="dialog" id="task-form">
-      <h2 id="task-dialog-title">New task</h2>
       <label>Title<input name="title" required autocomplete="off" enterkeyhint="done"></label>
 
       <div class="field-label">Date</div>
@@ -130,7 +129,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="lib.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

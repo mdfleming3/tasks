@@ -72,4 +72,9 @@ assert.equal(calls.length, 1);
 assert.match(calls[0], /GH_TOKEN/);
 ghOk = true; await run(envR, t0 + 31 * 60_000, gh401);
 assert.equal(store.has("gh-fail-since"), false);
+// compact message: title, notes on the next line, nothing else
+store.clear(); store.set("reminders", JSON.stringify([{ id: "m1", title: "Lunch", description: "Bring the salad\n", due: "2026-12-20T18:00:00Z" }, { id: "m2", title: "Gym", due: "2026-12-20T18:00:00Z" }]));
+calls.length = 0;
+await run({ KV, TG_TOKEN: "x", TG_CHAT: "1" }, Date.parse("2026-12-20T18:00:28Z"), fakeFetch);
+assert.deepEqual(calls.sort(), ["Gym", "Lunch\nBring the salad"]);
 console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length, "; repeat ok");
