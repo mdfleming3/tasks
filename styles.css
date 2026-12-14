@@ -207,6 +207,9 @@ dialog label.inline input { width: 5rem; margin: 0; text-align: center; }
 .tg-ev.untimed { position: static; height: auto; box-shadow: 0 0 0 1px var(--line); }
 .tg-ev-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 2.5em; flex: 0 1 auto; }
 .tg-ev-time { color: var(--muted); white-space: nowrap; font-size: 0.7rem; overflow: hidden; min-width: 0; flex: 0 1000 auto; } /* time gives way first */
+.tg-ev.tall { align-items: flex-start; padding-top: 2px; }
+.tg-resize { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; cursor: ns-resize; touch-action: none; }
+.tg-ev.resizing { z-index: 3; outline: 2px solid var(--accent, var(--text)); }
 .tg-ev.dragging { opacity: 0.35; cursor: grabbing; }
 .tg-ghost { left: 2px; right: 2px; z-index: 3; pointer-events: none; background: var(--primary); color: var(--primary-ink); box-shadow: none; font-weight: 600; }
 .tg-ghost.untimed { position: static; }
@@ -252,6 +255,6 @@ dialog.small p { margin: 0.2rem 0 0.8rem; line-height: 1.4; }
   .tags { flex-wrap: nowrap; gap: 0.3rem; }
   .tags label { flex: 1 1 0; min-width: 0; }
   .tags span { width: 100%; height: 2.5rem; font-size: 1.2rem; }
-  #date-chips, #time-chips { flex-wrap: nowrap; gap: 0.3rem; }
-  #date-chips .chip, #time-chips .chip { flex: 1 1 auto; padding: 0.4rem 0.3rem; font-size: 0.8rem; white-space: nowrap; }
+  #date-chips, #time-chips, #dur-chips { flex-wrap: nowrap; gap: 0.3rem; }
+  #date-chips .chip, #time-chips .chip, #dur-chips .chip { flex: 1 1 auto; padding: 0.4rem 0.3rem; font-size: 0.8rem; white-space: nowrap; }
 }

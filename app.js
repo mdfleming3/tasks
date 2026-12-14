@@ -242,9 +242,10 @@ function renderTimeGrid(body, days, today) {
       const mins = yToMin(e.clientY - col.getBoundingClientRect().top - 8); // centre of the tapped 15-min row
       openTask(null, { date: d, time: fromMin(mins) });
     });
-    for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time) })), SNAP)) {
+    for (const { item, lane, lanes } of layoutLanes(items.filter((t) => t.time).map((t) => ({ t, start: toMin(t.time), len: dur(t) })), SNAP)) {
       const ev = gridEvent(item.t, d);
       ev.style.top = minToY(item.start) + "px";
+      ev.style.height = (Math.min(item.len, DAY_END - item.start) / 60) * HOUR_PX + "px";
       ev.style.left = `calc(${(lane / lanes) * 100}% + 2px)`;
       ev.style.width = `calc(${100 / lanes}% - 4px)`;
       col.append(ev);
@@ -265,10 +266,13 @@ function renderTimeGrid(body, days, today) {
   scroll.scrollTop = gridScroll ?? minToY(Math.min(earliest, 8 * 60) - 60);
 }
 
+const DURS = [15, 30, 45, 60];
+const dur = (t) => t.dur || 15;
+
 function gridEvent(t, d) {
   // overdue: this is the task's pending date (not a later repeat) and its time (or day, if all-day) has passed
   const late = d === t.date && (t.time ? new Date(`${d}T${t.time}`) < new Date() : d < ymd(new Date()));
-  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.high ? " high" : "") + (late ? " overdue" : "") });
+  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.time && dur(t) > 15 ? " tall" : "") + (t.high ? " high" : "") + (late ? " overdue" : "") });
   const cb = el("input", { type: "checkbox", className: "tg-cb" });
   cb.setAttribute("aria-label", `Complete ${t.title}`);
   cb.addEventListener("pointerdown", (e) => e.stopPropagation()); // a tick isn't a drag
@@ -279,7 +283,35 @@ function gridEvent(t, d) {
   if (t.time) ev.append(el("span", { className: "tg-ev-time", textContent: fmtTime(t.time) }));
   if (t.repeat) ev.title = "↻ " + repeatLabel(t.repeat);
   ev.addEventListener("pointerdown", (e) => startDrag(e, ev, t, d));
+  if (t.time) {
+    const h = el("div", { className: "tg-resize" });
+    h.addEventListener("pointerdown", (e) => startResize(e, ev, t, d));
+    ev.append(h);
+  }
   return ev;
+}
+
+// Drag a block's bottom edge to change its length: 15, 30, 45 or 60 min.
+function startResize(e, ev, t, d) {
+  if (e.button !== 0) return;
+  e.preventDefault(); e.stopPropagation();
+  const h = e.currentTarget;
+  h.setPointerCapture(e.pointerId);
+  const sy = e.clientY, start = dur(t);
+  let len = start;
+  ev.classList.add("resizing");
+  const move = (m) => {
+    const raw = start + ((m.clientY - sy) / HOUR_PX) * 60;
+    len = DURS.reduce((a, b) => (Math.abs(b - raw) < Math.abs(a - raw) ? b : a));
+    ev.style.height = (len / 60) * HOUR_PX + "px";
+    ev.classList.toggle("tall", len > 15);
+  };
+  const up = () => {
+    h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+    ev.classList.remove("resizing");
+    if (len !== start) moveTask(t, d, d, t.time, len); else render();
+  };
+  h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
 }
 
 // Drag a task to another time or day (snaps to 15 min); drop on the all-day row to clear its time.
@@ -313,6 +345,7 @@ function startDrag(e, ev, t, d) {
     ghost.textContent = drop.time ? fmtTime(drop.time) : "all-day";
     ghost.classList.toggle("untimed", !drop.time);
     ghost.style.top = drop.time ? minToY(drop.mins) + "px" : "";
+    ghost.style.height = drop.time ? (dur(t) / 60) * HOUR_PX + "px" : "";
     if (ghost.parentNode !== drop.node) drop.node.append(ghost);
   };
   const up = () => {
@@ -331,8 +364,8 @@ function startDrag(e, ev, t, d) {
 }
 
 const moveDialog = $("#move-dialog");
-function askMove(t, date, time) {
-  $("#move-text").textContent = `Move “${t.title}” to ${fmtDay(date)}${time ? " at " + fmtTime(time) : " (all-day)"}?`;
+function askMove(t, date, time, len) {
+  $("#move-text").textContent = len ? `Make “${t.title}” ${len === 60 ? "1 hr" : len + " min"}?` : `Move “${t.title}” to ${fmtDay(date)}${time ? " at " + fmtTime(time) : " (all-day)"}?`;
   moveDialog.showModal();
   return new Promise((done) => {
     const pick = (e) => { const b = e.target.closest("[data-move]"); if (!b) return; moveDialog.close(); finish(b.dataset.move); };
@@ -343,23 +376,24 @@ function askMove(t, date, time) {
   });
 }
 
-async function moveTask(t, from, date, time) {
-  if (date === from && (time || null) === (t.time || null)) return;
-  const label = `${fmtDay(date)}${time ? " " + time : ""}`;
+async function moveTask(t, from, date, time, len = dur(t)) {
+  const resize = len !== dur(t);
+  if (date === from && (time || null) === (t.time || null) && !resize) return;
+  const label = resize ? `${len} min` : `${fmtDay(date)}${time ? " " + time : ""}`;
   if (t.repeat) {
-    const which = await askMove(t, date, time);
+    const which = await askMove(t, date, time, resize && len);
     if (!which) return render();
-    if (which === "all") return moveSeries(t, from, date, time);
-    const data = { date, time, repeat: null };
+    if (which === "all") return moveSeries(t, from, date, time, len);
+    const data = { date, time, dur: len, repeat: null };
     data.dueAt = dueAt(data);
     return saveOccurrence(t.id, from, data);
   }
   save((all) => {
     const x = all.find((y) => y.id === t.id);
     if (!x) return;
-    Object.assign(x, { date, time, updated: new Date().toISOString() });
+    Object.assign(x, { date, time, dur: len, updated: new Date().toISOString() });
     x.dueAt = dueAt(x);
-  }, `Move: ${t.title} → ${label}`);
+  }, `${resize ? "Resize" : "Move"}: ${t.title} → ${label}`);
 }
 
 window.addEventListener("hashchange", render);
@@ -378,6 +412,8 @@ function syncChips() {
   const today = ymd(new Date());
   document.querySelectorAll("#date-chips [data-date]").forEach((b) => b.classList.toggle("on", b.dataset.date === "" ? !f.date.value : f.date.value === addDays(today, Number(b.dataset.date))));
   document.querySelectorAll("#time-chips [data-time]").forEach((b) => b.classList.toggle("on", b.dataset.time === f.time.value));
+  document.querySelectorAll("#dur-chips [data-dur]").forEach((b) => b.classList.toggle("on", b.dataset.dur === f.dur.value));
+  $("#dur-row").hidden = !f.time.value; // length only matters for timed tasks
   $("#time-field").hidden = $("#repeat-field").hidden = !f.date.value; // time and repeat need a date
   f.date.classList.toggle("empty", !f.date.value);
   f.time.classList.toggle("empty", !f.time.value);
@@ -435,6 +471,10 @@ $("#time-chips").addEventListener("click", (e) => {
   f.time.value = v;
   syncChips();
 });
+$("#dur-chips").addEventListener("click", (e) => {
+  const v = e.target.dataset.dur;
+  if (v) { f.dur.value = v; syncChips(); }
+});
 f.date.addEventListener("input", syncChips);
 f.time.addEventListener("input", syncChips);
 
@@ -449,6 +489,7 @@ function openTask(t, defaults = {}, occ = null) {
   $("#save-btn").textContent = editingOcc ? "Save all" : "Save";
   const src = t ? { ...t, date: editingOcc || t.date } : defaults;
   for (const k of ["title", "date", "time", "description"]) f[k].value = src[k] || "";
+  f.dur.value = String(dur(src));
   for (const r of f.tag) r.checked = !!t && r.value === t.tag;
   setPrio(!!t?.high);
   editingRepeat = t?.repeat || null;
@@ -479,7 +520,7 @@ prioBtn.addEventListener("click", () => setPrio(!prio));
 function formData() {
   const data = {
     title: f.title.value.trim(), date: f.date.value || null, time: f.date.value ? f.time.value || null : null,
-    tag: f.tag.value, description: f.description.value, high: prio,
+    tag: f.tag.value, description: f.description.value, high: prio, dur: Number(f.dur.value) || 15,
   };
   data.repeat = ruleFromForm();
   if (data.repeat?.kind === "multi" && !data.repeat.days.length) { syncRepeat(); return; }
@@ -517,7 +558,7 @@ $("#cancel-btn").addEventListener("click", () => taskDialog.close());
 
 // Move a whole series: new time for every date; a day change shifts the pattern by the same number of days
 // (e.g. every Monday -> every Tuesday). Daily, weekday and weekend series only change their time.
-function moveSeries(t, from, date, time) {
+function moveSeries(t, from, date, time, len = dur(t)) {
   const delta = Math.round((parseYmd(date) - parseYmd(from)) / 864e5);
   save((all) => {
     const x = all.find((y) => y.id === t.id);
@@ -531,6 +572,7 @@ function moveSeries(t, from, date, time) {
     }
     x.repeat = r;
     x.time = time;
+    x.dur = len;
     x.date = nextOccurrence(r, delta && !fixed ? addDays(x.date, delta) : x.date);
     x.dueAt = dueAt(x);
     x.updated = new Date().toISOString();

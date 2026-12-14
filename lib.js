@@ -177,9 +177,9 @@ function layoutLanes(items, len = 30) {
   const flush = () => { const lanes = Math.max(...cluster.map((c) => c.lane)) + 1; cluster.forEach((c) => (c.lanes = lanes)); out.push(...cluster); cluster = []; };
   for (const item of sorted) {
     if (cluster.length && item.start >= end) flush(), (end = -1);
-    const used = cluster.filter((c) => c.item.start + len > item.start).map((c) => c.lane);
+    const used = cluster.filter((c) => c.item.start + (c.item.len || len) > item.start).map((c) => c.lane);
     let lane = 0; while (used.includes(lane)) lane++;
-    cluster.push({ item, lane }); end = Math.max(end, item.start + len);
+    cluster.push({ item, lane }); end = Math.max(end, item.start + (item.len || len));
   }
   if (cluster.length) flush();
   return out;

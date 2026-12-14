@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Tasks">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <p id="status" class="status" hidden></p>
@@ -63,6 +63,16 @@
           <button type="button" class="btn chip" data-time="">All day</button>
         </div>
         <input name="time" type="time" class="picker" aria-label="Time">
+        <div id="dur-row">
+          <div class="field-label">Length</div>
+          <div class="chips" id="dur-chips">
+            <button type="button" class="btn chip" data-dur="15">15 min</button>
+            <button type="button" class="btn chip" data-dur="30">30 min</button>
+            <button type="button" class="btn chip" data-dur="45">45 min</button>
+            <button type="button" class="btn chip" data-dur="60">1 hr</button>
+          </div>
+          <input name="dur" type="hidden" value="15">
+        </div>
       </div>
 
       <div id="repeat-field">
@@ -142,7 +152,7 @@
     </form>
   </dialog>
 
-  <script src="lib.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="lib.js?v=17"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>
