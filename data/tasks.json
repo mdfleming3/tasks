@@ -1357,5 +1357,22 @@
     "dueAt": "2027-09-25T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:01:11.861Z"
+  },
+  {
+    "id": "d3040f4e-886d-467e-ab06-d800a5318373",
+    "title": "Take down skeletons",
+    "date": "2027-11-01",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2027-11-01"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-11-01T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:02:12.325Z"
   }
 ]
