@@ -262,7 +262,7 @@
   {
     "id": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
     "title": "Add To-do items for day",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "time": "08:15",
     "tag": "🧠",
     "description": "",
@@ -273,7 +273,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.052Z",
-    "dueAt": "2026-12-15T14:15:00.000Z",
+    "dueAt": "2026-12-16T14:15:00.000Z",
     "updated": "2026-12-14T22:16:45.937Z",
     "dur": 15
   },
@@ -1610,5 +1610,21 @@
     "dur": 30,
     "seriesId": "425261b0-bc73-40c7-8e81-ffed037f9b34",
     "completedAt": "2026-12-14T23:56:31.526Z"
+  },
+  {
+    "id": "03569607-4c92-47f5-83d9-45a0e05d7468",
+    "title": "Add To-do items for day",
+    "date": "2026-12-15",
+    "time": "08:15",
+    "tag": "🧠",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-15T14:15:00.000Z",
+    "updated": "2026-12-14T22:16:45.937Z",
+    "dur": 15,
+    "seriesId": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
+    "completedAt": "2026-12-14T23:58:03.459Z"
   }
 ]
