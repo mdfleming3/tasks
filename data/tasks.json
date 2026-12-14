@@ -354,7 +354,7 @@
     "date": "2026-12-15",
     "time": "13:00",
     "tag": "🏋️‍♂️",
-    "description": "",
+    "description": "https://mdfleming3.github.io/workout/",
     "repeat": {
       "kind": "weekdays",
       "anchor": "2026-12-14"
@@ -363,7 +363,8 @@
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
     "dueAt": "2026-12-15T19:00:00.000Z",
-    "updated": "2026-12-14T16:43:30.559Z"
+    "updated": "2026-12-14T19:52:12.974Z",
+    "high": false
   },
   {
     "id": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
