@@ -283,7 +283,7 @@
   {
     "id": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
     "title": "Speech",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "time": "08:00",
     "tag": "🧠",
     "description": "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2F02_Areas%2FSpeech",
@@ -294,7 +294,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.052Z",
-    "dueAt": "2026-12-14T14:00:00.000Z",
+    "dueAt": "2026-12-15T14:00:00.000Z",
     "updated": "2026-12-14T16:25:36.300Z"
   },
   {
@@ -800,5 +800,20 @@
     "updated": "2026-12-14T16:23:28.275Z",
     "seriesId": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
     "completedAt": "2026-12-14T16:26:47.813Z"
+  },
+  {
+    "id": "aff72cc0-759a-4487-abd5-d8d44a7429f0",
+    "title": "Speech",
+    "date": "2026-12-14",
+    "time": "08:00",
+    "tag": "🧠",
+    "description": "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2F02_Areas%2FSpeech",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-14T14:00:00.000Z",
+    "updated": "2026-12-14T16:25:36.300Z",
+    "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
+    "completedAt": "2026-12-14T16:26:49.419Z"
   }
 ]
