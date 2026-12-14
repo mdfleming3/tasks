@@ -1582,16 +1582,16 @@
     "id": "7dc73fcc-b2ef-41f1-8178-6a1e34e29368",
     "title": "Follow up with Photographer",
     "date": "2026-12-15",
-    "time": "14:15",
+    "time": "13:30",
     "tag": "💼",
     "description": "",
     "high": false,
     "dur": 30,
     "repeat": null,
     "tz": "America/Chicago",
-    "dueAt": "2026-12-15T20:15:00.000Z",
+    "dueAt": "2026-12-15T19:30:00.000Z",
     "done": false,
     "created": "2026-12-14T22:26:09.038Z",
-    "updated": "2026-12-14T22:26:24.056Z"
+    "updated": "2026-12-14T22:30:54.981Z"
   }
 ]
