@@ -1498,5 +1498,20 @@
     "updated": "2026-12-14T17:01:43.620Z",
     "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "completedAt": "2026-12-14T22:20:10.209Z"
+  },
+  {
+    "id": "922f717f-3043-4aff-aefe-7390dcaecba7",
+    "title": "Cleanup SMD Report",
+    "date": "2026-12-16",
+    "time": "10:30",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 30,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T16:30:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:20:53.794Z"
   }
 ]
