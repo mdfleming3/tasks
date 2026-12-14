@@ -679,7 +679,7 @@
     "title": "Create Grocery List",
     "date": "2026-12-18",
     "time": "15:00",
-    "tag": "",
+    "tag": "🥦",
     "description": "obsidian://open?vault=Obsidian%20Vault%202&file=00_Kayla%20%26%20Mark%2FGrocery%20List",
     "repeat": {
       "kind": "weekly",
@@ -689,7 +689,7 @@
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
     "dueAt": "2026-12-18T21:00:00.000Z",
-    "updated": "2026-12-14T16:49:34.131Z"
+    "updated": "2026-12-14T16:49:37.773Z"
   },
   {
     "id": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
