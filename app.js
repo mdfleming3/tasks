@@ -266,7 +266,9 @@ function renderTimeGrid(body, days, today) {
 }
 
 function gridEvent(t, d) {
-  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.high ? " high" : "") });
+  // overdue: this is the task's pending date (not a later repeat) and its time (or day, if all-day) has passed
+  const late = d === t.date && (t.time ? new Date(`${d}T${t.time}`) < new Date() : d < ymd(new Date()));
+  const ev = el("div", { className: "tg-ev" + (t.time ? "" : " untimed") + (t.high ? " high" : "") + (late ? " overdue" : "") });
   const cb = el("input", { type: "checkbox", className: "tg-cb" });
   cb.setAttribute("aria-label", `Complete ${t.title}`);
   cb.addEventListener("pointerdown", (e) => e.stopPropagation()); // a tick isn't a drag

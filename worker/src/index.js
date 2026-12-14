@@ -115,7 +115,7 @@ export function tasksToReminders(tasks, nowMs) {
   const out = [];
   for (const t of tasks) {
     if (t.done || !t.date || !t.time) continue;
-    const base = { title: t.title, description: t.description || "" };
+    const base = { title: (t.tag ? t.tag + " " : "") + t.title, description: t.description || "" };
     if (!t.repeat) {
       if (t.dueAt) out.push({ ...base, id: `task:${t.id}:${t.dueAt}`, due: t.dueAt });
       continue;

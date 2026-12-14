@@ -1,14 +1,14 @@
 /* Tasks: tokens and patterns from Daybook / Workout (client/css/app.css). Light and dark follow the system. */
 :root {
   --bg: #ffffff; --surface: #f4f4f4; --line: #e5e5e5; --text: #0d0d0d; --muted: #6b6b6b;
-  --primary: #0d0d0d; --primary-ink: #ffffff; --warn: #b45309; --danger: #dc2626; --ok: #10a37f;
+  --primary: #0d0d0d; --primary-ink: #ffffff; --warn: #b45309; --danger: #dc2626; --ok: #10a37f; --gold: #b8860b;
   --radius: 16px;
   --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #212121; --surface: #2f2f2f; --line: #3a3a3a; --text: #ececec;
-    --muted: #9b9b9b; --primary: #ececec; --primary-ink: #0d0d0d; --warn: #f59e0b;
+    --muted: #9b9b9b; --primary: #ececec; --primary-ink: #0d0d0d; --warn: #f59e0b; --gold: #e3b341;
   }
 }
 
@@ -50,7 +50,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0.25rem 1rem 2rem; }
 /* Groups and task rows */
 .group:first-child h2 { margin-top: 0.8rem; }
 .group h2 { margin: 1.6rem 0 0.4rem; color: var(--muted); font-size: 0.8rem; font-weight: 500; }
-.group.overdue h2 { color: var(--warn); }
+.group.overdue h2 { color: var(--danger); }
 .group .card { background: var(--surface); border-radius: var(--radius); padding: 0 1rem; }
 .task { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
 .task:last-child { border-bottom: none; }
@@ -69,7 +69,7 @@ main { max-width: 720px; margin: 0 auto; padding: 0.25rem 1rem 2rem; }
 .task-body { flex: 1; min-width: 0; cursor: pointer; }
 .task-title { font-weight: 600; overflow-wrap: anywhere; }
 .task-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.group.overdue .when { color: var(--warn); }
+.group.overdue .when { color: var(--danger); }
 .task-tag { margin-right: 0.4rem; font-weight: 400; }
 .task-desc { margin-top: 0.25rem; font-size: 0.92rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* one line; full text in the editor */
 .task-desc a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
@@ -214,10 +214,14 @@ body:has(.tg-ev.dragging) { cursor: grabbing; }
 
 /* High priority */
 .chip.prio { margin: 0.2rem 0 0.4rem; }
-.chip.prio.on { background: color-mix(in srgb, var(--danger) 16%, transparent); border-color: var(--danger); color: var(--danger); font-weight: 600; }
-.task.high { background: color-mix(in srgb, var(--danger) 12%, transparent); box-shadow: inset 3px 0 0 var(--danger); margin: 0 -0.6rem; padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 10px; }
-.task.high .task-title { color: var(--danger); }
-.tg-ev.high { background: color-mix(in srgb, var(--danger) 22%, var(--surface)); box-shadow: inset 3px 0 0 var(--danger), 0 0 0 1px var(--line); }
+.chip.prio.on { background: color-mix(in srgb, var(--gold) 18%, transparent); border-color: var(--gold); color: var(--gold); font-weight: 600; }
+.task.high { background: color-mix(in srgb, var(--gold) 14%, transparent); box-shadow: inset 3px 0 0 var(--gold); margin: 0 -0.6rem; padding-left: 0.6rem; padding-right: 0.6rem; border-radius: 10px; }
+.task.high .task-title { color: var(--gold); }
+.tg-ev.high { background: color-mix(in srgb, var(--gold) 24%, var(--surface)); box-shadow: inset 3px 0 0 var(--gold), 0 0 0 1px var(--line); }
+/* Overdue in the calendar: red; a high-priority overdue task keeps its gold bar */
+.tg-ev.overdue { background: color-mix(in srgb, var(--danger) 22%, var(--surface)); box-shadow: inset 3px 0 0 var(--danger), 0 0 0 1px var(--line); }
+.tg-ev.overdue .tg-ev-time { color: var(--danger); }
+.tg-ev.overdue.high { box-shadow: inset 3px 0 0 var(--gold), 0 0 0 1px var(--danger); }
 
 /* Dialog focus is for the keyboard-free start; no ring */
 dialog:focus { outline: none; }
@@ -242,3 +246,12 @@ dialog.small p { margin: 0.2rem 0 0.8rem; line-height: 1.4; }
 .tg-cb:checked { background: var(--ok); border-color: var(--ok); }
 .tg-cb:disabled { opacity: 0.3; cursor: default; }
 @media (max-width: 599px) { .tg-cb { width: 12px; height: 12px; } }
+
+/* Phones: tags and date/time chips stay on one line */
+@media (max-width: 599px) {
+  .tags { flex-wrap: nowrap; gap: 0.3rem; }
+  .tags label { flex: 1 1 0; min-width: 0; }
+  .tags span { width: 100%; height: 2.5rem; font-size: 1.2rem; }
+  #date-chips, #time-chips { flex-wrap: nowrap; gap: 0.3rem; }
+  #date-chips .chip, #time-chips .chip { flex: 1 1 auto; padding: 0.4rem 0.3rem; font-size: 0.8rem; white-space: nowrap; }
+}
