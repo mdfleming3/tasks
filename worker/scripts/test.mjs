@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { run, taskReminders, tasksToReminders } from "../src/index.js";
 const store = new Map();
 const KV = {
+  delete: async (k) => void store.delete(k),
   get: async (k, t) => (store.has(k) ? (t === "json" ? JSON.parse(store.get(k)) : store.get(k)) : null),
   put: async (k, v) => void store.set(k, v),
 };
@@ -61,4 +62,14 @@ const envR = { KV, TG_TOKEN: "x", TG_CHAT: "1", GH_REPO: "o/r" };
 const both = async (url, init) => (String(url).includes("api.github.com") ? ghRep() : fakeFetch(url, init));
 assert.equal((await run(envR, sched, both)).sent.length, 1);
 assert.equal((await run(envR, sched + 60_000, both)).sent.length, 0);
+// expired token: no alert for a blip, one alert after 10 min, none again that day, cleared on recovery
+store.clear(); store.set("reminders", "[]"); calls.length = 0;
+let ghOk = false;
+const gh401 = async (url, init) => (String(url).includes("api.github.com") ? (ghOk ? ghRep() : { ok: false, status: 401, json: async () => ({}) }) : fakeFetch(url, init));
+const t0 = Date.parse("2026-12-20T15:00:28Z");
+for (let m = 0; m <= 30; m++) await run(envR, t0 + m * 60_000, gh401);
+assert.equal(calls.length, 1);
+assert.match(calls[0], /GH_TOKEN/);
+ghOk = true; await run(envR, t0 + 31 * 60_000, gh401);
+assert.equal(store.has("gh-fail-since"), false);
 console.log("ok", calls.length, "sends; retry cap", tries, "; tasks", tr.length, "; repeat ok");

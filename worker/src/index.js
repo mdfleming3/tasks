@@ -71,7 +71,30 @@ export async function run(env, scheduledTime, fetchImpl = fetch) {
     log.push({ runAt: new Date(runAt).toISOString(), scheduledTime: new Date(scheduledTime).toISOString(), sent, failed, ...(ghError ? { ghError } : {}) });
     await env.KV.put("log", JSON.stringify(log.slice(-LOG_MAX)));
   }
+  await watchGitHub(env, ghError, scheduledTime, fetchImpl);
   return { sent, failed };
+}
+
+// If GitHub stays unreadable for 10+ minutes (e.g. the token expired or was revoked), say so in Telegram,
+// at most once a day, instead of failing silently. Short GitHub blips are ignored.
+const GH_ALERT_AFTER_MS = 10 * 60_000;
+async function watchGitHub(env, ghError, nowMs, fetchImpl) {
+  if (!env.GH_REPO) return;
+  const since = await env.KV.get("gh-fail-since");
+  if (!ghError) {
+    if (since) await env.KV.delete("gh-fail-since");
+    return;
+  }
+  if (!since) return env.KV.put("gh-fail-since", String(nowMs));
+  if (nowMs - Number(since) < GH_ALERT_AFTER_MS || (await env.KV.get("gh-alerted"))) return;
+  const auth = /\b(401|403|404)\b/.test(ghError);
+  const text = `⚠️ Task reminders are paused: the Worker can't read tasks.json (${ghError}).\n\n`
+    + (auth ? "The GitHub token has probably expired or lost access. Make a new read-only token for mdfleming3/tasks, then in the task-app/worker folder run:\nnpx wrangler secret put GH_TOKEN"
+            : "GitHub may be down; this usually fixes itself.");
+  const res = await fetchImpl(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: env.TG_CHAT, text }),
+  }).catch(() => null);
+  if (res?.ok) await env.KV.put("gh-alerted", String(nowMs), { expirationTtl: 86400 });
 }
 
 // Open tasks with a due time (date + time). Editing the time re-arms (new id).
