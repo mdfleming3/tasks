@@ -141,5 +141,18 @@
     "created": "2026-12-13T22:04:05.168Z",
     "seriesId": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
     "completedAt": "2026-12-14T13:59:34.799Z"
+  },
+  {
+    "id": "d50752be-a658-42d5-abf0-8ad3b265b324",
+    "title": "Test mark task",
+    "date": "2026-12-14",
+    "time": "08:35",
+    "tag": "🎨",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-14T14:35:00.000Z",
+    "done": false,
+    "created": "2026-12-14T14:30:19.610Z"
   }
 ]
