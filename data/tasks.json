@@ -229,7 +229,7 @@
     "title": "Meal Prep",
     "date": "2026-12-13",
     "time": null,
-    "tag": "",
+    "tag": "🥦",
     "description": "",
     "repeat": {
       "kind": "weekly",
@@ -238,7 +238,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": null
+    "dueAt": null,
+    "updated": "2026-12-14T16:22:50.847Z"
   },
   {
     "id": "1c6bea5f-8f95-4377-b0a5-0db4d1a78f53",
