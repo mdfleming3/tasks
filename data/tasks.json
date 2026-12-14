@@ -196,27 +196,24 @@
   {
     "id": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "title": "Strength",
-    "date": "2026-12-20",
+    "date": "2026-12-18",
     "time": "11:30",
     "tag": "🏋️‍♂️",
     "description": "obsidian://open?vault=Obsidian%20Vault&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
     "repeat": {
       "kind": "multi",
-      "anchor": "2026-12-20",
+      "anchor": "2026-12-18",
       "days": [
         0,
         1,
         5
-      ],
-      "skip": [
-        "2026-12-25"
       ]
     },
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": "2026-12-20T17:30:00.000Z",
-    "updated": "2026-12-14T17:29:36.203Z",
+    "dueAt": "2026-12-18T17:30:00.000Z",
+    "updated": "2026-12-14T18:01:10.287Z",
     "high": false
   },
   {
