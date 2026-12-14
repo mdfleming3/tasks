@@ -242,7 +242,7 @@
   {
     "id": "1c6bea5f-8f95-4377-b0a5-0db4d1a78f53",
     "title": "Clean toothbrush base",
-    "date": "2026-12-13",
+    "date": "2027-01-10",
     "time": "19:15",
     "tag": "🏋️‍♂️",
     "description": "",
@@ -253,7 +253,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.035Z",
-    "dueAt": "2026-12-14T01:15:00.000Z",
+    "dueAt": "2027-01-11T01:15:00.000Z",
     "updated": "2026-12-14T17:17:11.213Z",
     "high": false
   },
@@ -943,5 +943,21 @@
     "done": true,
     "created": "2026-12-14T20:31:32.049Z",
     "completedAt": "2026-12-14T20:31:34.884Z"
+  },
+  {
+    "id": "c83117f6-3a3f-42d4-a06c-404f34db33d0",
+    "title": "Clean toothbrush base",
+    "date": "2026-12-13",
+    "time": "19:15",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.035Z",
+    "dueAt": "2026-12-14T01:15:00.000Z",
+    "updated": "2026-12-14T17:17:11.213Z",
+    "high": false,
+    "seriesId": "1c6bea5f-8f95-4377-b0a5-0db4d1a78f53",
+    "completedAt": "2026-12-14T20:56:56.202Z"
   }
 ]
