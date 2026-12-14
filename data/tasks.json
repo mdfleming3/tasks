@@ -325,7 +325,7 @@
   {
     "id": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
     "title": "Breakfast",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "time": "11:00",
     "tag": "🥦",
     "description": "",
@@ -336,7 +336,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-14T17:00:00.000Z",
+    "dueAt": "2026-12-15T17:00:00.000Z",
     "updated": "2026-12-14T17:01:38.461Z"
   },
   {
@@ -841,5 +841,20 @@
     "updated": "2026-12-14T16:23:38.726Z",
     "seriesId": "97b954e6-739b-4569-9f04-370c05b2f097",
     "completedAt": "2026-12-14T17:16:32.040Z"
+  },
+  {
+    "id": "18bbfad0-0956-4cbf-be16-ca3e5cc892ee",
+    "title": "Breakfast",
+    "date": "2026-12-14",
+    "time": "11:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T17:00:00.000Z",
+    "updated": "2026-12-14T17:01:38.461Z",
+    "seriesId": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
+    "completedAt": "2026-12-14T17:16:35.026Z"
   }
 ]
