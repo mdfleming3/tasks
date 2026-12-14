@@ -974,5 +974,22 @@
     "updated": "2026-12-14T16:45:50.267Z",
     "seriesId": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
     "completedAt": "2026-12-14T21:03:39.675Z"
+  },
+  {
+    "id": "3abe7c88-fe2e-4ff0-a6c2-128276f3151a",
+    "title": "Work Reset",
+    "date": "2026-12-16",
+    "time": "15:00",
+    "tag": "💼",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-16"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T21:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:15:27.372Z"
   }
 ]
