@@ -463,16 +463,17 @@
     "id": "b4e3ad7c-5329-4680-9370-93c546224093",
     "title": "Marketing Newsletter",
     "date": "2026-12-15",
-    "time": "10:30",
+    "time": "10:15",
     "tag": "💼",
     "description": "",
     "repeat": null,
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.056Z",
-    "dueAt": "2026-12-15T16:30:00.000Z",
-    "updated": "2026-12-14T17:04:08.229Z",
-    "high": true
+    "dueAt": "2026-12-15T16:15:00.000Z",
+    "updated": "2026-12-14T22:15:30.404Z",
+    "high": true,
+    "dur": 15
   },
   {
     "id": "93e6c53a-b16e-4c8a-b266-d6f52d57b381",
