@@ -1391,5 +1391,22 @@
     "dueAt": "2027-09-27T14:00:00.000Z",
     "done": false,
     "created": "2026-12-14T22:03:03.276Z"
+  },
+  {
+    "id": "24d7e5bb-1817-43a0-bbb1-175f83e8c599",
+    "title": "Wish Preston Happy B-Day",
+    "date": "2027-10-18",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-10-18"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-10-18T14:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T22:03:30.846Z"
   }
 ]
