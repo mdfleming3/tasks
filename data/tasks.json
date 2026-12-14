@@ -1171,5 +1171,22 @@
     "done": false,
     "created": "2026-12-14T21:51:16.675Z",
     "updated": "2026-12-14T21:51:31.707Z"
+  },
+  {
+    "id": "6a5054e1-7a08-4c38-be72-2fa359cb6a05",
+    "title": "Log-in to BCBSIL",
+    "date": "2027-01-12",
+    "time": "14:15",
+    "tag": "💰",
+    "description": "",
+    "high": false,
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2027-01-12"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-01-12T20:15:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:52:14.763Z"
   }
 ]
