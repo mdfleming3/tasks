@@ -519,8 +519,9 @@
     "done": false,
     "created": "2026-12-14T16:19:17.057Z",
     "dueAt": "2026-12-15T18:30:00.000Z",
-    "updated": "2026-12-14T17:18:56.273Z",
-    "high": true
+    "updated": "2026-12-14T22:15:39.388Z",
+    "high": true,
+    "dur": 30
   },
   {
     "id": "807107c0-6cfa-46a3-9adf-f5ed829d4bc9",
