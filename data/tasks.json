@@ -1136,5 +1136,22 @@
     "seriesId": "dbfb53fa-940d-47a5-b3db-1c93bdd9ee38",
     "occ": "2027-02-05",
     "updated": "2026-12-14T21:50:03.525Z"
+  },
+  {
+    "id": "b343899e-e3de-4975-838a-401f2d0011e7",
+    "title": "Wish Connor Happy Birthday",
+    "date": "2027-02-04",
+    "time": "09:00",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-02-04"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2027-02-04T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-14T21:50:41.023Z"
   }
 ]
