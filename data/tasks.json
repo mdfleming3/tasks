@@ -417,7 +417,7 @@
     "title": "Dinner",
     "date": "2026-12-14",
     "time": "18:00",
-    "tag": "",
+    "tag": "🥦",
     "description": "obsidian://open?vault=Obsidian%20Vault&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
     "repeat": {
       "kind": "daily",
@@ -426,7 +426,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-15T00:00:00.000Z"
+    "dueAt": "2026-12-15T00:00:00.000Z",
+    "updated": "2026-12-14T16:46:47.450Z"
   },
   {
     "id": "faea4f3c-ff5e-4918-9318-a5e723a2b3a4",
