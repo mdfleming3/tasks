@@ -40,7 +40,7 @@
     "id": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "title": "Lunch",
     "date": "2026-12-15",
-    "time": "11:00",
+    "time": "14:00",
     "tag": "🥦",
     "description": "",
     "repeat": {
@@ -48,10 +48,10 @@
       "anchor": "2026-12-13"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-15T17:00:00.000Z",
+    "dueAt": "2026-12-15T20:00:00.000Z",
     "done": false,
     "created": "2026-12-13T22:01:11.933Z",
-    "updated": "2026-12-14T15:39:29.687Z"
+    "updated": "2026-12-14T17:01:43.620Z"
   },
   {
     "id": "07c0ac2f-296c-4556-a1a7-5f922a0b5dda",
