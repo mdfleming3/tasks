@@ -207,5 +207,576 @@
     "seriesId": "9a6e9c56-0666-48f0-929b-32655140ffc8",
     "occ": "2026-12-14",
     "updated": "2026-12-14T15:56:27.156Z"
+  },
+  {
+    "id": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
+    "title": "Strength C",
+    "date": "2026-12-13",
+    "time": null,
+    "tag": "",
+    "description": "obsidian://open?vault=Obsidian%20Vault&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-13"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.034Z",
+    "dueAt": null
+  },
+  {
+    "id": "09a4a519-2db7-466a-8a86-1babf2716b44",
+    "title": "Meal Prep",
+    "date": "2026-12-13",
+    "time": null,
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-13"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.034Z",
+    "dueAt": null
+  },
+  {
+    "id": "1c6bea5f-8f95-4377-b0a5-0db4d1a78f53",
+    "title": "Clean toothbrush base",
+    "date": "2026-12-13",
+    "time": null,
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2026-12-13"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.035Z",
+    "dueAt": null
+  },
+  {
+    "id": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
+    "title": "Cardio",
+    "date": "2026-12-14",
+    "time": "07:30",
+    "tag": "",
+    "description": "obsidian://open?vault=Obsidian%20Vault%202&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
+    "repeat": {
+      "kind": "multi",
+      "anchor": "2026-12-14",
+      "days": [
+        1,
+        6
+      ]
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.035Z",
+    "dueAt": "2026-12-14T13:30:00.000Z"
+  },
+  {
+    "id": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
+    "title": "Speech",
+    "date": "2026-12-14",
+    "time": "08:00",
+    "tag": "",
+    "description": "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2F02_Areas%2FSpeech",
+    "repeat": {
+      "kind": "weekdays",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-14T14:00:00.000Z"
+  },
+  {
+    "id": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
+    "title": "Add To-do items for day",
+    "date": "2026-12-14",
+    "time": "08:30",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekdays",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-14T14:30:00.000Z"
+  },
+  {
+    "id": "97b954e6-739b-4569-9f04-370c05b2f097",
+    "title": "Walk & Feed Ernie",
+    "date": "2026-12-14",
+    "time": "10:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "multi",
+      "anchor": "2026-12-14",
+      "days": [
+        0,
+        1,
+        5,
+        6
+      ]
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-14T16:15:00.000Z"
+  },
+  {
+    "id": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
+    "title": "Breakfast",
+    "date": "2026-12-14",
+    "time": "11:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T17:00:00.000Z"
+  },
+  {
+    "id": "2a5f94f9-559f-4b89-aab4-441e9b398848",
+    "title": "Meditation",
+    "date": "2026-12-14",
+    "time": "13:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekdays",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T19:00:00.000Z"
+  },
+  {
+    "id": "d57e9535-060a-4f33-8675-da45c0e2bbd2",
+    "title": "Water Pothos & Philodendron",
+    "date": "2026-12-14",
+    "time": "14:45",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-14T20:45:00.000Z"
+  },
+  {
+    "id": "425261b0-bc73-40c7-8e81-ffed037f9b34",
+    "title": "Walk & Feed Ernie",
+    "date": "2026-12-14",
+    "time": "17:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "multi",
+      "anchor": "2026-12-14",
+      "days": [
+        0,
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-14T23:15:00.000Z"
+  },
+  {
+    "id": "087261fc-b526-4744-aab6-011859033bee",
+    "title": "Dinner",
+    "date": "2026-12-14",
+    "time": "18:00",
+    "tag": "",
+    "description": "obsidian://open?vault=Obsidian%20Vault&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-15T00:00:00.000Z"
+  },
+  {
+    "id": "faea4f3c-ff5e-4918-9318-a5e723a2b3a4",
+    "title": "Brush Teeth + Remove Contacts",
+    "date": "2026-12-14",
+    "time": "19:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-15T01:15:00.000Z"
+  },
+  {
+    "id": "d97f3793-4522-4042-abb1-d66100d01ddd",
+    "title": "Shave",
+    "date": "2026-12-14",
+    "time": "19:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.055Z",
+    "dueAt": "2026-12-15T01:15:00.000Z"
+  },
+  {
+    "id": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
+    "title": "Last Call Ernie",
+    "date": "2026-12-14",
+    "time": "21:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "daily",
+      "anchor": "2026-12-14"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.055Z",
+    "dueAt": "2026-12-15T03:15:00.000Z"
+  },
+  {
+    "id": "56b2a281-bbe1-46e2-82ea-445eac0a667e",
+    "title": "Create final order for name badges",
+    "date": "2026-12-15",
+    "time": "09:30",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.055Z",
+    "dueAt": "2026-12-15T15:30:00.000Z"
+  },
+  {
+    "id": "b4e3ad7c-5329-4680-9370-93c546224093",
+    "title": "Marketing Newsletter",
+    "date": "2026-12-15",
+    "time": "10:00",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.056Z",
+    "dueAt": "2026-12-15T16:00:00.000Z"
+  },
+  {
+    "id": "93e6c53a-b16e-4c8a-b266-d6f52d57b381",
+    "title": "Marketing Newsletter",
+    "date": "2027-01-12",
+    "time": "10:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "monthlyWeekday",
+      "anchor": "2027-01-12"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.056Z",
+    "dueAt": "2027-01-12T16:00:00.000Z"
+  },
+  {
+    "id": "b6c82b60-fa69-4608-8e11-a7593dd8c837",
+    "title": "Pay OCBF Sponsorship",
+    "date": "2026-12-15",
+    "time": "12:00",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.057Z",
+    "dueAt": "2026-12-15T18:00:00.000Z"
+  },
+  {
+    "id": "446d7d03-474d-42b7-9c98-a9decf46ff09",
+    "title": "TSA Pre-check Sign-up",
+    "date": "2026-12-15",
+    "time": "12:00",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.057Z",
+    "dueAt": "2026-12-15T18:00:00.000Z"
+  },
+  {
+    "id": "807107c0-6cfa-46a3-9adf-f5ed829d4bc9",
+    "title": "Assemble HubSpot Claude requirements",
+    "date": "2026-12-16",
+    "time": "12:30",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.057Z",
+    "dueAt": "2026-12-16T18:30:00.000Z"
+  },
+  {
+    "id": "6ae0923d-b5d0-4c7e-9364-04b288eca02e",
+    "title": "Make Christmas tea from Madison",
+    "date": "2026-12-24",
+    "time": "09:15",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2026-12-24"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.057Z",
+    "dueAt": "2026-12-24T15:15:00.000Z"
+  },
+  {
+    "id": "eb44ee3d-f7ba-4212-9581-34c0ef65946a",
+    "title": "Take Christmas Tree down",
+    "date": "2027-01-01",
+    "time": "14:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "annual",
+      "anchor": "2027-01-01"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.057Z",
+    "dueAt": "2027-01-01T20:00:00.000Z"
+  },
+  {
+    "id": "cf577b99-c4a5-4e97-bfd2-c7dc81277012",
+    "title": "Bazaar Meats - lock in F&B order",
+    "date": "2027-01-05",
+    "time": "11:30",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.058Z",
+    "dueAt": "2027-01-05T17:30:00.000Z"
+  },
+  {
+    "id": "cc3e21c9-82cb-4f10-992f-f054c0a06a76",
+    "title": "Post Yale's NYIC speaking announcements (do this Thursday 1/14)",
+    "date": "2027-01-14",
+    "time": "12:30",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.058Z",
+    "dueAt": "2027-01-14T18:30:00.000Z"
+  },
+  {
+    "id": "dd04be9f-0d08-4bb7-afbe-d6c793ec4bf7",
+    "title": "Check AAdvantage credit card account status (should I downgrade to mile up card?)",
+    "date": "2027-02-09",
+    "time": "14:00",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.058Z",
+    "dueAt": "2027-02-09T20:00:00.000Z"
+  },
+  {
+    "id": "61bd9675-f3d0-4939-9356-816db21885c2",
+    "title": "Investigate lowering progressive auto (1 month out)",
+    "date": "2027-02-16",
+    "time": "14:00",
+    "tag": "",
+    "description": "",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.058Z",
+    "dueAt": "2027-02-16T20:00:00.000Z"
+  },
+  {
+    "id": "05fcc4b1-263a-4598-b7e1-ee8132257d39",
+    "title": "Replace Air Filter",
+    "date": "2027-03-01",
+    "time": "16:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "semiannual",
+      "anchor": "2027-03-01"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2027-03-01T22:00:00.000Z"
+  },
+  {
+    "id": "482fe532-2847-430c-be17-1ed78f526af7",
+    "title": "Create California Bankruptcy Forum Ad (Due April 6)",
+    "date": "2027-03-09",
+    "time": "13:00",
+    "tag": "",
+    "description": "From email by Alex Kerstner (Dec 3 2026), subject 'Thank You from CBF & 2027 Sponsorship Opportunities': Program book ad due April 6. Half-page color ad, 7.5 in wide x 4.75 in tall.",
+    "repeat": null,
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2027-03-09T19:00:00.000Z"
+  },
+  {
+    "id": "d52cbf47-d728-4db7-a433-c09f439488f3",
+    "title": "Create Grocery List",
+    "date": "2026-12-18",
+    "time": "15:00",
+    "tag": "",
+    "description": "obsidian://open?vault=Obsidian%20Vault%202&file=00_Kayla%20%26%20Mark%2FGrocery%20List",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-18"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2026-12-18T21:00:00.000Z"
+  },
+  {
+    "id": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
+    "title": "Grocery Shopping",
+    "date": "2026-12-19",
+    "time": "10:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-19"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2026-12-19T16:00:00.000Z"
+  },
+  {
+    "id": "8540fe05-8e9e-49ce-9057-5e008f590a75",
+    "title": "Silence",
+    "date": "2026-12-20",
+    "time": "08:30",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-20"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2026-12-20T14:30:00.000Z"
+  },
+  {
+    "id": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
+    "title": "Creative",
+    "date": "2026-12-16",
+    "time": "14:30",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "multi",
+      "anchor": "2026-12-16",
+      "days": [
+        3,
+        5
+      ]
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-16T20:30:00.000Z"
+  },
+  {
+    "id": "a857d368-edab-4422-9996-48120e7f1561",
+    "title": "Send Marketing Update",
+    "date": "2026-12-17",
+    "time": "15:00",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-17"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-17T21:00:00.000Z"
+  },
+  {
+    "id": "db2b3c09-18d7-4a55-9cd7-d4092c4f29fa",
+    "title": "Finance Review",
+    "date": "2026-12-16",
+    "time": "15:30",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-16"
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-16T21:30:00.000Z"
+  },
+  {
+    "id": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
+    "title": "Script Subtraction",
+    "date": "2026-12-15",
+    "time": "14:30",
+    "tag": "",
+    "description": "",
+    "repeat": {
+      "kind": "multi",
+      "anchor": "2026-12-15",
+      "days": [
+        2,
+        4
+      ]
+    },
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-15T20:30:00.000Z"
   }
 ]
