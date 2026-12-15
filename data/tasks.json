@@ -187,7 +187,7 @@
   {
     "id": "09a4a519-2db7-466a-8a86-1babf2716b44",
     "title": "Meal Prep",
-    "date": "2026-12-13",
+    "date": "2026-12-20",
     "time": "14:30",
     "tag": "🥦",
     "description": "",
@@ -198,7 +198,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": "2026-12-13T20:30:00.000Z",
+    "dueAt": "2026-12-20T20:30:00.000Z",
     "updated": "2026-12-14T17:28:48.305Z",
     "high": false
   },
@@ -1691,5 +1691,21 @@
     "high": false,
     "seriesId": "087261fc-b526-4744-aab6-011859033bee",
     "completedAt": "2026-12-15T01:18:35.704Z"
+  },
+  {
+    "id": "bcaf20e4-7cb2-443b-b376-286ec5e5153a",
+    "title": "Meal Prep",
+    "date": "2026-12-13",
+    "time": "14:30",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.034Z",
+    "dueAt": "2026-12-13T20:30:00.000Z",
+    "updated": "2026-12-14T17:28:48.305Z",
+    "high": false,
+    "seriesId": "09a4a519-2db7-466a-8a86-1babf2716b44",
+    "completedAt": "2026-12-15T01:23:03.578Z"
   }
 ]
