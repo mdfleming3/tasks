@@ -321,7 +321,7 @@
   {
     "id": "2a5f94f9-559f-4b89-aab4-441e9b398848",
     "title": "Meditation",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "time": "13:00",
     "tag": "🏋️‍♂️",
     "description": "https://mdfleming3.github.io/workout/",
@@ -332,7 +332,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.053Z",
-    "dueAt": "2026-12-15T19:00:00.000Z",
+    "dueAt": "2026-12-16T19:00:00.000Z",
     "updated": "2026-12-14T19:52:12.974Z",
     "high": false
   },
@@ -1833,5 +1833,21 @@
     "dueAt": "2026-12-18T21:15:00.000Z",
     "done": false,
     "created": "2026-12-15T14:12:50.974Z"
+  },
+  {
+    "id": "9f66946d-1628-4fcc-b7f3-9d868841b96f",
+    "title": "Meditation",
+    "date": "2026-12-15",
+    "time": "13:00",
+    "tag": "🏋️‍♂️",
+    "description": "https://mdfleming3.github.io/workout/",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-15T19:00:00.000Z",
+    "updated": "2026-12-14T19:52:12.974Z",
+    "high": false,
+    "seriesId": "2a5f94f9-559f-4b89-aab4-441e9b398848",
+    "completedAt": "2026-12-15T14:37:48.889Z"
   }
 ]
