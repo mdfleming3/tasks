@@ -773,18 +773,21 @@
   {
     "id": "db2b3c09-18d7-4a55-9cd7-d4092c4f29fa",
     "title": "Finance Review",
-    "date": "2026-12-16",
+    "date": "2026-12-23",
     "time": "15:30",
     "tag": "💰",
     "description": "",
     "repeat": {
       "kind": "weekly",
-      "anchor": "2026-12-16"
+      "anchor": "2026-12-16",
+      "skip": [
+        "2026-12-16"
+      ]
     },
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-16T21:30:00.000Z",
+    "dueAt": "2026-12-23T21:30:00.000Z",
     "updated": "2026-12-14T16:49:31.417Z"
   },
   {
@@ -1957,5 +1960,22 @@
     "done": false,
     "created": "2026-12-15T22:51:59.501Z",
     "updated": "2026-12-15T22:52:03.884Z"
+  },
+  {
+    "id": "80cd1bd9-9ada-4b9f-a193-0fb6e8de9d22",
+    "title": "Finance Review",
+    "date": "2026-12-16",
+    "time": "15:15",
+    "tag": "💰",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-15T22:52:10.703Z",
+    "dueAt": "2026-12-16T21:15:00.000Z",
+    "updated": "2026-12-14T16:49:31.417Z",
+    "dur": 15,
+    "repeat": null,
+    "seriesId": "db2b3c09-18d7-4a55-9cd7-d4092c4f29fa",
+    "occ": "2026-12-16"
   }
 ]
