@@ -417,7 +417,7 @@
   {
     "id": "d97f3793-4522-4042-abb1-d66100d01ddd",
     "title": "Shave",
-    "date": "2026-12-14",
+    "date": "2026-12-21",
     "time": "19:15",
     "tag": "🏋️‍♂️",
     "description": "",
@@ -428,7 +428,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.055Z",
-    "dueAt": "2026-12-15T01:15:00.000Z",
+    "dueAt": "2026-12-22T01:15:00.000Z",
     "updated": "2026-12-14T16:48:18.572Z"
   },
   {
@@ -1738,5 +1738,20 @@
     "done": false,
     "created": "2026-12-15T01:34:20.847Z",
     "updated": "2026-12-15T01:40:36.147Z"
+  },
+  {
+    "id": "7f660018-c483-4162-aea9-63a33eee5a30",
+    "title": "Shave",
+    "date": "2026-12-14",
+    "time": "19:15",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.055Z",
+    "dueAt": "2026-12-15T01:15:00.000Z",
+    "updated": "2026-12-14T16:48:18.572Z",
+    "seriesId": "d97f3793-4522-4042-abb1-d66100d01ddd",
+    "completedAt": "2026-12-15T02:08:23.932Z"
   }
 ]
