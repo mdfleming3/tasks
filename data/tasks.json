@@ -1726,16 +1726,17 @@
   {
     "id": "df748175-856d-4755-a408-31665ea07bd3",
     "title": "Prep for Emmy Meeting",
-    "date": "2026-12-16",
-    "time": "13:30",
+    "date": "2026-12-15",
+    "time": "14:00",
     "tag": "❤️",
     "description": "",
     "high": true,
     "dur": 60,
     "repeat": null,
     "tz": "America/Chicago",
-    "dueAt": "2026-12-16T19:30:00.000Z",
+    "dueAt": "2026-12-15T20:00:00.000Z",
     "done": false,
-    "created": "2026-12-15T01:34:20.847Z"
+    "created": "2026-12-15T01:34:20.847Z",
+    "updated": "2026-12-15T01:40:36.147Z"
   }
 ]
