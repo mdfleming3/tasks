@@ -468,18 +468,21 @@
   {
     "id": "b4e3ad7c-5329-4680-9370-93c546224093",
     "title": "Marketing Newsletter",
-    "date": "2026-12-15",
+    "date": "2027-01-15",
     "time": "11:15",
     "tag": "💼",
     "description": "",
     "repeat": {
       "kind": "monthlyDate",
-      "anchor": "2026-12-15"
+      "anchor": "2026-12-15",
+      "skip": [
+        "2026-12-15"
+      ]
     },
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.056Z",
-    "dueAt": "2026-12-15T17:15:00.000Z",
+    "dueAt": "2027-01-15T17:15:00.000Z",
     "updated": "2026-12-15T18:44:17.114Z",
     "high": true,
     "dur": 60
@@ -1901,5 +1904,23 @@
     "updated": "2026-12-14T16:25:36.300Z",
     "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
     "completedAt": "2026-12-15T18:35:08.946Z"
+  },
+  {
+    "id": "652aa514-8aad-4080-8ff7-668167455ed5",
+    "title": "Marketing Newsletter",
+    "date": "2026-12-15",
+    "time": "14:00",
+    "tag": "💼",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-15T18:44:25.356Z",
+    "dueAt": "2026-12-15T20:00:00.000Z",
+    "updated": "2026-12-15T18:44:17.114Z",
+    "high": true,
+    "dur": 60,
+    "repeat": null,
+    "seriesId": "b4e3ad7c-5329-4680-9370-93c546224093",
+    "occ": "2026-12-15"
   }
 ]
