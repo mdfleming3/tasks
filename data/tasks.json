@@ -1818,5 +1818,20 @@
     "high": false,
     "seriesId": "6f931958-b05f-446b-94a2-ea9532bbec96",
     "completedAt": "2026-12-15T13:32:05.365Z"
+  },
+  {
+    "id": "1748d75a-c2c2-4a79-8497-d110dfbd62e8",
+    "title": "Wrap Kayla’s gifts",
+    "date": "2026-12-18",
+    "time": "15:15",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-18T21:15:00.000Z",
+    "done": false,
+    "created": "2026-12-15T14:12:50.974Z"
   }
 ]
