@@ -1969,14 +1969,15 @@
     "tag": "💰",
     "description": "",
     "tz": "America/Chicago",
-    "done": false,
+    "done": true,
     "created": "2026-12-15T22:52:10.703Z",
     "dueAt": "2026-12-16T21:15:00.000Z",
     "updated": "2026-12-14T16:49:31.417Z",
     "dur": 15,
     "repeat": null,
     "seriesId": "db2b3c09-18d7-4a55-9cd7-d4092c4f29fa",
-    "occ": "2026-12-16"
+    "occ": "2026-12-16",
+    "completedAt": "2026-12-15T23:01:19.936Z"
   },
   {
     "id": "97c457aa-4906-456f-bb3b-b3592874125a",
