@@ -1544,9 +1544,10 @@
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": "2026-12-15T21:00:00.000Z",
-    "done": false,
+    "done": true,
     "created": "2026-12-14T22:22:03.343Z",
-    "updated": "2026-12-15T20:18:54.370Z"
+    "updated": "2026-12-15T20:18:54.370Z",
+    "completedAt": "2026-12-15T22:14:36.015Z"
   },
   {
     "id": "0868f34e-8460-452c-8260-8642f3601ff3",
