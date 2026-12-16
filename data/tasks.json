@@ -401,7 +401,7 @@
   {
     "id": "faea4f3c-ff5e-4918-9318-a5e723a2b3a4",
     "title": "Brush Teeth + Remove Contacts",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "time": "19:00",
     "tag": "🏋️‍♂️",
     "description": "",
@@ -412,7 +412,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-16T01:00:00.000Z",
+    "dueAt": "2026-12-17T01:00:00.000Z",
     "updated": "2026-12-14T17:03:14.079Z"
   },
   {
@@ -2012,5 +2012,20 @@
     "dur": 30,
     "seriesId": "fa7caf6e-089e-477d-96f6-a1f506e54735",
     "completedAt": "2026-12-15T22:53:17.018Z"
+  },
+  {
+    "id": "316eb05b-6017-4885-9519-9adc5b51af0d",
+    "title": "Brush Teeth + Remove Contacts",
+    "date": "2026-12-15",
+    "time": "19:00",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-16T01:00:00.000Z",
+    "updated": "2026-12-14T17:03:14.079Z",
+    "seriesId": "faea4f3c-ff5e-4918-9318-a5e723a2b3a4",
+    "completedAt": "2026-12-16T04:03:35.836Z"
   }
 ]
