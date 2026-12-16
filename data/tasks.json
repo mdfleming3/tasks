@@ -71,7 +71,7 @@
   {
     "id": "6f931958-b05f-446b-94a2-ea9532bbec96",
     "title": "Biomarkers + Mobility + Cold",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "time": "06:15",
     "tag": "🏋️‍♂️",
     "description": "https://mdfleming3.github.io/workout/",
@@ -80,7 +80,7 @@
       "anchor": "2026-12-14"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-16T12:15:00.000Z",
+    "dueAt": "2026-12-17T12:15:00.000Z",
     "done": false,
     "created": "2026-12-13T22:03:21.474Z",
     "updated": "2026-12-15T13:07:12.059Z",
@@ -2042,5 +2042,22 @@
     "updated": "2026-12-14T20:39:53.926Z",
     "seriesId": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
     "completedAt": "2026-12-16T04:03:44.243Z"
+  },
+  {
+    "id": "b524a3e4-09bd-4da7-9d2a-7853afb5c80d",
+    "title": "Biomarkers + Mobility + Cold",
+    "date": "2026-12-16",
+    "time": "06:15",
+    "tag": "🏋️‍♂️",
+    "description": "https://mdfleming3.github.io/workout/",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T12:15:00.000Z",
+    "done": true,
+    "created": "2026-12-13T22:03:21.474Z",
+    "updated": "2026-12-15T13:07:12.059Z",
+    "dur": 30,
+    "high": false,
+    "seriesId": "6f931958-b05f-446b-94a2-ea9532bbec96",
+    "completedAt": "2026-12-16T15:36:20.127Z"
   }
 ]
