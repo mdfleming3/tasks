@@ -525,7 +525,7 @@
   {
     "id": "446d7d03-474d-42b7-9c98-a9decf46ff09",
     "title": "TSA Pre-check Sign-up",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "time": "12:00",
     "tag": "💰",
     "description": "",
@@ -533,8 +533,8 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.057Z",
-    "dueAt": "2026-12-16T18:00:00.000Z",
-    "updated": "2026-12-14T22:24:18.189Z",
+    "dueAt": "2026-12-17T18:00:00.000Z",
+    "updated": "2026-12-16T16:01:31.426Z",
     "high": true,
     "dur": 60
   },
