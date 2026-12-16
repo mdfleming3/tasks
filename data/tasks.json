@@ -2060,5 +2060,20 @@
     "high": false,
     "seriesId": "6f931958-b05f-446b-94a2-ea9532bbec96",
     "completedAt": "2026-12-16T15:36:20.127Z"
+  },
+  {
+    "id": "ccc6fe86-ebea-4104-b735-293c3d7823b9",
+    "title": "Leave Work",
+    "date": "2026-12-16",
+    "time": "16:00",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T22:00:00.000Z",
+    "done": false,
+    "created": "2026-12-16T16:34:21.994Z"
   }
 ]
