@@ -1957,9 +1957,10 @@
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": "2026-12-16T14:45:00.000Z",
-    "done": false,
+    "done": true,
     "created": "2026-12-15T22:51:59.501Z",
-    "updated": "2026-12-15T22:52:03.884Z"
+    "updated": "2026-12-15T22:52:03.884Z",
+    "completedAt": "2026-12-16T16:33:51.234Z"
   },
   {
     "id": "80cd1bd9-9ada-4b9f-a193-0fb6e8de9d22",
