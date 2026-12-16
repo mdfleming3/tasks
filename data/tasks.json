@@ -2093,5 +2093,20 @@
     "occ": "2026-12-25",
     "dur": 60,
     "completedAt": "2026-12-16T16:34:28.968Z"
+  },
+  {
+    "id": "08adce60-e83f-45b6-9128-856831e429a7",
+    "title": "Pickup Ernie",
+    "date": "2026-12-16",
+    "time": "16:15",
+    "tag": "❤️",
+    "description": "",
+    "high": true,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-16T22:15:00.000Z",
+    "done": false,
+    "created": "2026-12-16T16:34:57.521Z"
   }
 ]
