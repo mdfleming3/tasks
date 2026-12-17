@@ -687,7 +687,7 @@
     "date": "2026-12-18",
     "time": "15:00",
     "tag": "🥦",
-    "description": "obsidian://open?vault=Obsidian%20Vault%202&file=00_Kayla%20%26%20Mark%2FGrocery%20List",
+    "description": "https://mdfleming3.github.io/pantry/",
     "repeat": {
       "kind": "weekly",
       "anchor": "2026-12-18"
@@ -696,7 +696,9 @@
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
     "dueAt": "2026-12-18T21:00:00.000Z",
-    "updated": "2026-12-14T16:49:37.773Z"
+    "updated": "2026-12-17T21:43:07.877Z",
+    "high": false,
+    "dur": 15
   },
   {
     "id": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
