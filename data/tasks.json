@@ -794,7 +794,7 @@
   {
     "id": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
     "title": "Script Subtraction",
-    "date": "2026-12-17",
+    "date": "2026-12-22",
     "time": "14:30",
     "tag": "🧠",
     "description": "",
@@ -809,7 +809,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-17T20:30:00.000Z",
+    "dueAt": "2026-12-22T20:30:00.000Z",
     "updated": "2026-12-14T17:03:38.660Z"
   },
   {
@@ -2223,5 +2223,20 @@
     "updated": "2026-12-14T20:39:53.926Z",
     "seriesId": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
     "completedAt": "2026-12-17T05:09:44.970Z"
+  },
+  {
+    "id": "6d6cb1b1-c021-4d9a-8a09-face35525125",
+    "title": "Script Subtraction",
+    "date": "2026-12-17",
+    "time": "14:30",
+    "tag": "🧠",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-17T20:30:00.000Z",
+    "updated": "2026-12-14T17:03:38.660Z",
+    "seriesId": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
+    "completedAt": "2026-12-17T05:09:54.298Z"
   }
 ]
