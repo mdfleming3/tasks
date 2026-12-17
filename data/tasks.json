@@ -227,7 +227,7 @@
     "date": "2026-12-19",
     "time": "07:30",
     "tag": "🏋️‍♂️",
-    "description": "obsidian://open?vault=Obsidian%20Vault%202&file=01_Vectors%2F%F0%9F%8F%8B%EF%B8%8F%E2%80%8D%E2%99%82%EF%B8%8F%20Health",
+    "description": "",
     "repeat": {
       "kind": "multi",
       "anchor": "2026-12-14",
@@ -240,8 +240,9 @@
     "done": false,
     "created": "2026-12-14T16:19:17.035Z",
     "dueAt": "2026-12-19T13:30:00.000Z",
-    "updated": "2026-12-14T22:16:12.723Z",
-    "dur": 30
+    "updated": "2026-12-17T21:43:23.380Z",
+    "dur": 30,
+    "high": false
   },
   {
     "id": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
