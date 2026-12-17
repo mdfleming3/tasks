@@ -2382,5 +2382,20 @@
     "dur": 30,
     "seriesId": "fa7caf6e-089e-477d-96f6-a1f506e54735",
     "completedAt": "2026-12-17T21:12:49.871Z"
+  },
+  {
+    "id": "d78a265e-5852-4b97-874d-b2e03f9982c8",
+    "title": "Add Joe's contacts to DSI 50th Sheet",
+    "date": "2026-12-22",
+    "time": "13:00",
+    "tag": "💼",
+    "description": "",
+    "high": false,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-22T19:00:00.000Z",
+    "done": false,
+    "created": "2026-12-17T21:37:25.194Z"
   }
 ]
