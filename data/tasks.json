@@ -382,7 +382,7 @@
   {
     "id": "087261fc-b526-4744-aab6-011859033bee",
     "title": "Dinner",
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "time": "18:00",
     "tag": "🥦",
     "description": "",
@@ -393,7 +393,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.054Z",
-    "dueAt": "2026-12-17T00:00:00.000Z",
+    "dueAt": "2026-12-18T00:00:00.000Z",
     "updated": "2026-12-15T00:02:20.111Z",
     "dur": 60,
     "high": false
@@ -2159,5 +2159,22 @@
     "high": false,
     "seriesId": "2a5f94f9-559f-4b89-aab4-441e9b398848",
     "completedAt": "2026-12-16T22:33:01.673Z"
+  },
+  {
+    "id": "febade6e-3f63-44c7-a0b5-57562077931d",
+    "title": "Dinner",
+    "date": "2026-12-16",
+    "time": "18:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-17T00:00:00.000Z",
+    "updated": "2026-12-15T00:02:20.111Z",
+    "dur": 60,
+    "high": false,
+    "seriesId": "087261fc-b526-4744-aab6-011859033bee",
+    "completedAt": "2026-12-17T01:35:53.573Z"
   }
 ]
