@@ -2532,13 +2532,14 @@
     "time": "08:30",
     "tag": "💼",
     "description": "",
-    "high": false,
+    "high": true,
     "dur": 15,
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": "2026-12-18T14:30:00.000Z",
     "done": false,
-    "created": "2026-12-18T10:48:28.564Z"
+    "created": "2026-12-18T10:48:28.564Z",
+    "updated": "2026-12-18T10:49:17.280Z"
   },
   {
     "id": "4267903d-4d7f-42c1-9388-377f2790bb29",
