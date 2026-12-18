@@ -765,6 +765,9 @@
       "days": [
         3,
         5
+      ],
+      "skip": [
+        "2026-12-25"
       ]
     },
     "tz": "America/Chicago",
@@ -2885,5 +2888,21 @@
     "seriesId": "d52cbf47-d728-4db7-a433-c09f439488f3",
     "occ": "2026-12-25",
     "completedAt": "2026-12-18T19:38:52.563Z"
+  },
+  {
+    "id": "f5e311c9-c429-46de-879a-01644d6b15a2",
+    "title": "Creative",
+    "date": "2026-12-25",
+    "time": "14:30",
+    "tag": "🎨",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-25T20:30:00.000Z",
+    "updated": "2026-12-14T16:49:27.959Z",
+    "seriesId": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
+    "occ": "2026-12-25",
+    "completedAt": "2026-12-18T19:38:55.274Z"
   }
 ]
