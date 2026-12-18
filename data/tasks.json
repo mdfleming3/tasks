@@ -2630,13 +2630,12 @@
     "tag": "🏋️‍♂️",
     "description": "https://mdfleming3.github.io/workout/",
     "tz": "America/Chicago",
-    "done": true,
+    "done": false,
     "created": "2026-12-14T16:19:17.053Z",
     "dueAt": "2026-12-18T19:00:00.000Z",
     "updated": "2026-12-14T19:52:12.974Z",
     "high": false,
-    "seriesId": "2a5f94f9-559f-4b89-aab4-441e9b398848",
-    "completedAt": "2026-12-18T16:12:45.566Z"
+    "seriesId": "2a5f94f9-559f-4b89-aab4-441e9b398848"
   },
   {
     "id": "e2e2be30-65f4-4a08-8440-5441c215c0c7",
