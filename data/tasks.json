@@ -243,7 +243,10 @@
     "description": "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2F02_Areas%2FSpeech",
     "repeat": {
       "kind": "weekdays",
-      "anchor": "2026-12-14"
+      "anchor": "2026-12-14",
+      "skip": [
+        "2026-12-25"
+      ]
     },
     "tz": "America/Chicago",
     "done": false,
@@ -2787,5 +2790,21 @@
     "seriesId": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
     "occ": "2026-12-25",
     "completedAt": "2026-12-18T19:37:51.554Z"
+  },
+  {
+    "id": "0b26d859-3a2f-4e83-b244-41a1cfdd0558",
+    "title": "Speech",
+    "date": "2026-12-25",
+    "time": "08:00",
+    "tag": "🧠",
+    "description": "obsidian://open?vault=Obsidian%20Vault&file=03_Systems%2F02_Areas%2FSpeech",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-25T14:00:00.000Z",
+    "updated": "2026-12-14T16:25:36.300Z",
+    "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
+    "occ": "2026-12-25",
+    "completedAt": "2026-12-18T19:37:54.071Z"
   }
 ]
