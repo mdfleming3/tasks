@@ -323,7 +323,8 @@
       "kind": "daily",
       "anchor": "2026-12-14",
       "skip": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-24"
       ]
     },
     "tz": "America/Chicago",
@@ -2995,5 +2996,21 @@
     "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
     "occ": "2026-12-24",
     "completedAt": "2026-12-18T19:39:19.040Z"
+  },
+  {
+    "id": "688c084a-dd52-4d1a-96a0-0e3647cfb0b3",
+    "title": "Breakfast",
+    "date": "2026-12-24",
+    "time": "11:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.053Z",
+    "dueAt": "2026-12-24T17:00:00.000Z",
+    "updated": "2026-12-14T17:01:38.461Z",
+    "seriesId": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
+    "occ": "2026-12-24",
+    "completedAt": "2026-12-18T19:39:23.627Z"
   }
 ]
