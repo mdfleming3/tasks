@@ -2518,12 +2518,13 @@
     "tag": "💼",
     "description": "",
     "high": true,
-    "dur": 15,
+    "dur": 60,
     "repeat": null,
     "tz": "America/Chicago",
     "dueAt": "2026-12-18T15:00:00.000Z",
     "done": false,
-    "created": "2026-12-18T10:47:35.753Z"
+    "created": "2026-12-18T10:47:35.753Z",
+    "updated": "2026-12-18T16:12:38.516Z"
   },
   {
     "id": "b8e2aa05-ab41-4afe-8b52-eb293a8b3fe7",
