@@ -2609,15 +2609,16 @@
     "id": "18717a88-098a-4f61-bdce-256cd682f327",
     "title": "Send inquiries for remaining restaurants",
     "date": "2026-12-18",
-    "time": "12:30",
+    "time": "12:15",
     "tag": "",
     "description": "",
     "high": false,
     "dur": 45,
     "repeat": null,
     "tz": "America/Chicago",
-    "dueAt": "2026-12-18T18:30:00.000Z",
+    "dueAt": "2026-12-18T18:15:00.000Z",
     "done": false,
-    "created": "2026-12-18T16:12:12.771Z"
+    "created": "2026-12-18T16:12:12.771Z",
+    "updated": "2026-12-18T16:12:16.008Z"
   }
 ]
