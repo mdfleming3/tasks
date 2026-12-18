@@ -759,7 +759,7 @@
   {
     "id": "a857d368-edab-4422-9996-48120e7f1561",
     "title": "Send Marketing Update",
-    "date": "2026-12-17",
+    "date": "2026-12-24",
     "time": "15:00",
     "tag": "💼",
     "description": "",
@@ -770,7 +770,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-17T21:00:00.000Z",
+    "dueAt": "2026-12-24T21:00:00.000Z",
     "high": true,
     "updated": "2026-12-14T17:03:59.281Z"
   },
@@ -2555,5 +2555,21 @@
     "dueAt": "2026-12-18T14:30:00.000Z",
     "done": false,
     "created": "2026-12-18T10:49:10.388Z"
+  },
+  {
+    "id": "5d7963a4-5087-4e35-99ed-f525538d1951",
+    "title": "Send Marketing Update",
+    "date": "2026-12-17",
+    "time": "15:00",
+    "tag": "💼",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-17T21:00:00.000Z",
+    "high": true,
+    "updated": "2026-12-14T17:03:59.281Z",
+    "seriesId": "a857d368-edab-4422-9996-48120e7f1561",
+    "completedAt": "2026-12-18T16:11:28.086Z"
   }
 ]
