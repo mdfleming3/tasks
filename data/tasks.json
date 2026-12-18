@@ -161,7 +161,7 @@
   {
     "id": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
     "title": "Strength",
-    "date": "2026-12-18",
+    "date": "2026-12-20",
     "time": "11:30",
     "tag": "🏋️‍♂️",
     "description": "https://mdfleming3.github.io/workout/",
@@ -177,7 +177,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.034Z",
-    "dueAt": "2026-12-18T17:30:00.000Z",
+    "dueAt": "2026-12-20T17:30:00.000Z",
     "updated": "2026-12-18T10:24:21.768Z",
     "high": false,
     "dur": 45
@@ -3047,5 +3047,22 @@
     "created": "2026-12-18T10:24:05.222Z",
     "seriesId": "5233a8cf-a46b-4360-a41b-207a77ecaaab",
     "completedAt": "2026-12-18T20:32:07.759Z"
+  },
+  {
+    "id": "ab34e082-60a8-4043-89c1-1e6070978955",
+    "title": "Strength",
+    "date": "2026-12-18",
+    "time": "11:30",
+    "tag": "🏋️‍♂️",
+    "description": "https://mdfleming3.github.io/workout/",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.034Z",
+    "dueAt": "2026-12-18T17:30:00.000Z",
+    "updated": "2026-12-18T10:24:21.768Z",
+    "high": false,
+    "dur": 45,
+    "seriesId": "9d7926b7-4823-4867-bb14-e8f795d5d3ad",
+    "completedAt": "2026-12-18T20:32:10.250Z"
   }
 ]
