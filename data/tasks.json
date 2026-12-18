@@ -830,6 +830,9 @@
       "days": [
         2,
         4
+      ],
+      "skip": [
+        "2026-12-24"
       ]
     },
     "tz": "America/Chicago",
@@ -2941,5 +2944,21 @@
     "updated": "2026-12-14T17:03:59.281Z",
     "seriesId": "a857d368-edab-4422-9996-48120e7f1561",
     "completedAt": "2026-12-18T19:39:06.379Z"
+  },
+  {
+    "id": "99d16cb5-4abd-46b7-a6c9-199dcd3ceb7a",
+    "title": "Script Subtraction",
+    "date": "2026-12-24",
+    "time": "14:30",
+    "tag": "🧠",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-24T20:30:00.000Z",
+    "updated": "2026-12-14T17:03:38.660Z",
+    "seriesId": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
+    "occ": "2026-12-24",
+    "completedAt": "2026-12-18T19:39:09.044Z"
   }
 ]
