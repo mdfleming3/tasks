@@ -284,6 +284,9 @@
         1,
         5,
         6
+      ],
+      "skip": [
+        "2026-12-25"
       ]
     },
     "tz": "America/Chicago",
@@ -2709,5 +2712,21 @@
     "updated": "2026-12-14T16:49:27.959Z",
     "seriesId": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
     "completedAt": "2026-12-18T16:15:06.143Z"
+  },
+  {
+    "id": "101d2517-a7b7-4ab7-bf27-4a5aae31f063",
+    "title": "Walk & Feed Ernie",
+    "date": "2026-12-25",
+    "time": "10:15",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-25T16:15:00.000Z",
+    "updated": "2026-12-14T16:23:38.726Z",
+    "seriesId": "97b954e6-739b-4569-9f04-370c05b2f097",
+    "occ": "2026-12-25",
+    "completedAt": "2026-12-18T19:37:43.046Z"
   }
 ]
