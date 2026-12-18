@@ -2527,7 +2527,7 @@
   {
     "id": "5233a8cf-a46b-4360-a41b-207a77ecaaab",
     "title": "DSI Marketing Meeting",
-    "date": "2026-12-18",
+    "date": "2027-01-01",
     "time": "11:00",
     "tag": "💼",
     "description": "",
@@ -2541,7 +2541,7 @@
       ]
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-18T17:00:00.000Z",
+    "dueAt": "2027-01-01T17:00:00.000Z",
     "done": false,
     "created": "2026-12-18T10:24:05.222Z"
   },
@@ -3031,5 +3031,21 @@
     "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
     "occ": "2026-12-24",
     "completedAt": "2026-12-18T19:39:26.270Z"
+  },
+  {
+    "id": "3d7d9e6a-f6a7-4952-9fa7-611c3531f900",
+    "title": "DSI Marketing Meeting",
+    "date": "2026-12-18",
+    "time": "11:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 30,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-18T17:00:00.000Z",
+    "done": true,
+    "created": "2026-12-18T10:24:05.222Z",
+    "seriesId": "5233a8cf-a46b-4360-a41b-207a77ecaaab",
+    "completedAt": "2026-12-18T20:32:07.759Z"
   }
 ]
