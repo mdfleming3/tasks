@@ -33,7 +33,10 @@
     "description": "",
     "repeat": {
       "kind": "daily",
-      "anchor": "2026-12-13"
+      "anchor": "2026-12-13",
+      "skip": [
+        "2026-12-25"
+      ]
     },
     "tz": "America/Chicago",
     "dueAt": "2026-12-19T20:00:00.000Z",
@@ -2845,5 +2848,21 @@
     "seriesId": "6f931958-b05f-446b-94a2-ea9532bbec96",
     "occ": "2026-12-25",
     "completedAt": "2026-12-18T19:38:00.547Z"
+  },
+  {
+    "id": "e08f2c97-d41d-4a27-8635-ccf3bc2899a9",
+    "title": "Lunch",
+    "date": "2026-12-25",
+    "time": "14:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-25T20:00:00.000Z",
+    "done": true,
+    "created": "2026-12-13T22:01:11.933Z",
+    "updated": "2026-12-14T17:01:43.620Z",
+    "seriesId": "bf619bb9-9a1c-4423-abd2-0cabc9793a24",
+    "occ": "2026-12-25",
+    "completedAt": "2026-12-18T19:38:49.806Z"
   }
 ]
