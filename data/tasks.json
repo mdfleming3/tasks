@@ -2436,16 +2436,17 @@
     "id": "e6ed2896-0f32-4e5d-9829-81559db7a40a",
     "title": "Purchase DSI Claude License",
     "date": "2026-12-22",
-    "time": "13:00",
+    "time": "10:15",
     "tag": "💼",
     "description": "",
     "high": false,
     "dur": 15,
     "repeat": null,
     "tz": "America/Chicago",
-    "dueAt": "2026-12-22T19:00:00.000Z",
+    "dueAt": "2026-12-22T16:15:00.000Z",
     "done": false,
-    "created": "2026-12-17T21:38:05.710Z"
+    "created": "2026-12-17T21:38:05.710Z",
+    "updated": "2026-12-18T19:39:59.112Z"
   },
   {
     "id": "d6a4e1ec-d063-4295-88a5-a79c89ec03db",
