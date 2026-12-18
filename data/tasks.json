@@ -731,7 +731,7 @@
   {
     "id": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
     "title": "Creative",
-    "date": "2026-12-18",
+    "date": "2026-12-23",
     "time": "14:30",
     "tag": "🎨",
     "description": "",
@@ -746,7 +746,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.060Z",
-    "dueAt": "2026-12-18T20:30:00.000Z",
+    "dueAt": "2026-12-23T20:30:00.000Z",
     "updated": "2026-12-14T16:49:27.959Z"
   },
   {
@@ -2694,5 +2694,20 @@
     "repeat": null,
     "seriesId": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
     "occ": "2026-12-19"
+  },
+  {
+    "id": "cc293050-cb53-4033-9a88-5c8479be02ff",
+    "title": "Creative",
+    "date": "2026-12-18",
+    "time": "14:30",
+    "tag": "🎨",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.060Z",
+    "dueAt": "2026-12-18T20:30:00.000Z",
+    "updated": "2026-12-14T16:49:27.959Z",
+    "seriesId": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
+    "completedAt": "2026-12-18T16:15:06.143Z"
   }
 ]
