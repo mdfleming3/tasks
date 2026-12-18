@@ -436,7 +436,7 @@
   {
     "id": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
     "title": "Last Call Ernie",
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "time": "21:00",
     "tag": "❤️",
     "description": "",
@@ -447,7 +447,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.055Z",
-    "dueAt": "2026-12-18T03:00:00.000Z",
+    "dueAt": "2026-12-19T03:00:00.000Z",
     "updated": "2026-12-14T20:39:53.926Z"
   },
   {
@@ -2446,5 +2446,20 @@
     "updated": "2026-12-14T16:25:36.300Z",
     "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
     "completedAt": "2026-12-17T21:42:46.111Z"
+  },
+  {
+    "id": "aaeff9ca-4bf0-4a93-9309-d580c45fc45d",
+    "title": "Last Call Ernie",
+    "date": "2026-12-17",
+    "time": "21:00",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.055Z",
+    "dueAt": "2026-12-18T03:00:00.000Z",
+    "updated": "2026-12-14T20:39:53.926Z",
+    "seriesId": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
+    "completedAt": "2026-12-18T03:07:25.270Z"
   }
 ]
