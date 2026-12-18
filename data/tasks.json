@@ -83,7 +83,10 @@
     "description": "",
     "repeat": {
       "kind": "daily",
-      "anchor": "2026-12-14"
+      "anchor": "2026-12-14",
+      "skip": [
+        "2026-12-25"
+      ]
     },
     "tz": "America/Chicago",
     "dueAt": "2026-12-19T13:00:00.000Z",
@@ -2806,5 +2809,20 @@
     "seriesId": "d7ea64f5-3c19-4b51-8b47-eef7cfd7a7f4",
     "occ": "2026-12-25",
     "completedAt": "2026-12-18T19:37:54.071Z"
+  },
+  {
+    "id": "4cd3331f-d66b-4d1f-b58d-3df486cc883c",
+    "title": "Walk Ernie",
+    "date": "2026-12-25",
+    "time": "07:00",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-25T13:00:00.000Z",
+    "done": true,
+    "created": "2026-12-13T22:04:05.168Z",
+    "seriesId": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
+    "occ": "2026-12-25",
+    "completedAt": "2026-12-18T19:37:57.608Z"
   }
 ]
