@@ -2491,5 +2491,23 @@
     "updated": "2026-12-14T17:01:38.461Z",
     "seriesId": "99adabd5-1c70-45b1-a66f-0f749a0714ee",
     "completedAt": "2026-12-18T10:23:02.966Z"
+  },
+  {
+    "id": "5233a8cf-a46b-4360-a41b-207a77ecaaab",
+    "title": "DSI Marketing Meeting",
+    "date": "2026-12-18",
+    "time": "11:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 30,
+    "repeat": {
+      "kind": "weekly",
+      "anchor": "2026-12-18"
+    },
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-18T17:00:00.000Z",
+    "done": false,
+    "created": "2026-12-18T10:24:05.222Z"
   }
 ]
