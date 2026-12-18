@@ -274,7 +274,8 @@
       "kind": "weekdays",
       "anchor": "2026-12-14",
       "skip": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-24"
       ]
     },
     "tz": "America/Chicago",
@@ -2960,5 +2961,22 @@
     "seriesId": "702072a1-7fc1-4d3a-be9a-9eed78df24a8",
     "occ": "2026-12-24",
     "completedAt": "2026-12-18T19:39:09.044Z"
+  },
+  {
+    "id": "1a8f8175-8cdb-4874-9722-6f5f5f16c8f2",
+    "title": "Add To-do items for day",
+    "date": "2026-12-24",
+    "time": "08:15",
+    "tag": "🧠",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.052Z",
+    "dueAt": "2026-12-24T14:15:00.000Z",
+    "updated": "2026-12-14T22:16:45.937Z",
+    "dur": 15,
+    "seriesId": "86577edd-ffa1-48ff-bd29-9fd0cd305fdb",
+    "occ": "2026-12-24",
+    "completedAt": "2026-12-18T19:39:16.559Z"
   }
 ]
