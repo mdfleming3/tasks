@@ -2509,5 +2509,20 @@
     "dueAt": "2026-12-18T17:00:00.000Z",
     "done": false,
     "created": "2026-12-18T10:24:05.222Z"
+  },
+  {
+    "id": "b4c34af0-9d81-4294-8b53-e279a60fdc7a",
+    "title": "Marketing goals",
+    "date": "2026-12-18",
+    "time": "09:00",
+    "tag": "💼",
+    "description": "",
+    "high": true,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-18T15:00:00.000Z",
+    "done": false,
+    "created": "2026-12-18T10:47:35.753Z"
   }
 ]
