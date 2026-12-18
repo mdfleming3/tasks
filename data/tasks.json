@@ -224,7 +224,7 @@
   {
     "id": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
     "title": "Cardio",
-    "date": "2026-12-19",
+    "date": "2026-12-21",
     "time": "07:30",
     "tag": "🏋️‍♂️",
     "description": "",
@@ -234,12 +234,15 @@
       "days": [
         1,
         6
+      ],
+      "skip": [
+        "2026-12-19"
       ]
     },
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.035Z",
-    "dueAt": "2026-12-19T13:30:00.000Z",
+    "dueAt": "2026-12-21T13:30:00.000Z",
     "updated": "2026-12-17T21:43:23.380Z",
     "dur": 30,
     "high": false
@@ -2666,5 +2669,23 @@
     "updated": "2026-12-14T16:23:38.726Z",
     "seriesId": "97b954e6-739b-4569-9f04-370c05b2f097",
     "completedAt": "2026-12-18T16:13:13.315Z"
+  },
+  {
+    "id": "685a1006-6402-4afd-b4e2-2ffe5560ad4b",
+    "title": "Cardio",
+    "date": "2026-12-19",
+    "time": "07:30",
+    "tag": "🏋️‍♂️",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-18T16:13:20.941Z",
+    "dueAt": "2026-12-19T13:30:00.000Z",
+    "updated": "2026-12-17T21:43:23.380Z",
+    "dur": 60,
+    "high": false,
+    "repeat": null,
+    "seriesId": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
+    "occ": "2026-12-19"
   }
 ]
