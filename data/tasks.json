@@ -400,7 +400,10 @@
     "description": "",
     "repeat": {
       "kind": "daily",
-      "anchor": "2026-12-14"
+      "anchor": "2026-12-14",
+      "skip": [
+        "2026-12-24"
+      ]
     },
     "tz": "America/Chicago",
     "done": false,
@@ -2904,5 +2907,23 @@
     "seriesId": "3dd1e40b-b801-4d34-8b05-740503f0a5dd",
     "occ": "2026-12-25",
     "completedAt": "2026-12-18T19:38:55.274Z"
+  },
+  {
+    "id": "33633377-1983-4373-9cb1-f68b4f740911",
+    "title": "Dinner",
+    "date": "2026-12-24",
+    "time": "18:00",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.054Z",
+    "dueAt": "2026-12-25T00:00:00.000Z",
+    "updated": "2026-12-15T00:02:20.111Z",
+    "dur": 60,
+    "high": false,
+    "seriesId": "087261fc-b526-4744-aab6-011859033bee",
+    "occ": "2026-12-24",
+    "completedAt": "2026-12-18T19:38:58.418Z"
   }
 ]
