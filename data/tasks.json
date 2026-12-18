@@ -2524,5 +2524,20 @@
     "dueAt": "2026-12-18T15:00:00.000Z",
     "done": false,
     "created": "2026-12-18T10:47:35.753Z"
+  },
+  {
+    "id": "b8e2aa05-ab41-4afe-8b52-eb293a8b3fe7",
+    "title": "Pitchbook for Joe",
+    "date": "2026-12-18",
+    "time": "08:30",
+    "tag": "💼",
+    "description": "",
+    "high": false,
+    "dur": 15,
+    "repeat": null,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-18T14:30:00.000Z",
+    "done": false,
+    "created": "2026-12-18T10:48:28.564Z"
   }
 ]
