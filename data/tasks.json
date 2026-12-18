@@ -707,18 +707,21 @@
   {
     "id": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
     "title": "Grocery Shopping",
-    "date": "2026-12-19",
+    "date": "2026-12-26",
     "time": "10:00",
     "tag": "🥦",
     "description": "",
     "repeat": {
       "kind": "weekly",
-      "anchor": "2026-12-19"
+      "anchor": "2026-12-19",
+      "skip": [
+        "2026-12-19"
+      ]
     },
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
-    "dueAt": "2026-12-19T16:00:00.000Z",
+    "dueAt": "2026-12-26T16:00:00.000Z",
     "updated": "2026-12-14T16:49:46.686Z"
   },
   {
@@ -2686,6 +2689,23 @@
     "high": false,
     "repeat": null,
     "seriesId": "15ebd548-8ba1-4f37-8e32-f8f4e35b09a3",
+    "occ": "2026-12-19"
+  },
+  {
+    "id": "f0d39b24-7e01-491a-a1fa-8d84dab844f2",
+    "title": "Grocery Shopping",
+    "date": "2026-12-19",
+    "time": "08:30",
+    "tag": "🥦",
+    "description": "",
+    "tz": "America/Chicago",
+    "done": false,
+    "created": "2026-12-18T16:13:29.874Z",
+    "dueAt": "2026-12-19T14:30:00.000Z",
+    "updated": "2026-12-14T16:49:46.686Z",
+    "dur": 15,
+    "repeat": null,
+    "seriesId": "e0f086eb-f3e0-4b9c-9a17-80aa500ec225",
     "occ": "2026-12-19"
   }
 ]
