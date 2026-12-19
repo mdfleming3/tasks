@@ -703,7 +703,7 @@
   {
     "id": "d52cbf47-d728-4db7-a433-c09f439488f3",
     "title": "Create Grocery List",
-    "date": "2026-12-18",
+    "date": "2027-01-01",
     "time": "15:00",
     "tag": "🥦",
     "description": "https://mdfleming3.github.io/pantry/",
@@ -717,7 +717,7 @@
     "tz": "America/Chicago",
     "done": false,
     "created": "2026-12-14T16:19:17.059Z",
-    "dueAt": "2026-12-18T21:00:00.000Z",
+    "dueAt": "2027-01-01T21:00:00.000Z",
     "updated": "2026-12-17T21:43:07.877Z",
     "high": false,
     "dur": 15
@@ -3160,5 +3160,22 @@
     "created": "2026-12-13T22:04:05.168Z",
     "seriesId": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
     "completedAt": "2026-12-19T14:12:27.493Z"
+  },
+  {
+    "id": "68237b17-a639-4241-a8e6-d147c193ac6a",
+    "title": "Create Grocery List",
+    "date": "2026-12-18",
+    "time": "15:00",
+    "tag": "🥦",
+    "description": "https://mdfleming3.github.io/pantry/",
+    "tz": "America/Chicago",
+    "done": true,
+    "created": "2026-12-14T16:19:17.059Z",
+    "dueAt": "2026-12-18T21:00:00.000Z",
+    "updated": "2026-12-17T21:43:07.877Z",
+    "high": false,
+    "dur": 15,
+    "seriesId": "d52cbf47-d728-4db7-a433-c09f439488f3",
+    "completedAt": "2026-12-19T14:51:21.450Z"
   }
 ]
