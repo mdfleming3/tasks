@@ -84,7 +84,7 @@
   {
     "id": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
     "title": "Walk Ernie",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "time": "07:00",
     "tag": "❤️",
     "description": "",
@@ -96,7 +96,7 @@
       ]
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-19T13:00:00.000Z",
+    "dueAt": "2026-12-20T13:00:00.000Z",
     "done": false,
     "created": "2026-12-13T22:04:05.168Z"
   },
@@ -3146,5 +3146,19 @@
     "updated": "2026-12-14T20:39:53.926Z",
     "seriesId": "e854fc99-efc1-47f7-b8ba-0da7097563d7",
     "completedAt": "2026-12-19T14:12:24.875Z"
+  },
+  {
+    "id": "e8a01a2d-bac9-4926-8055-1d3fa934a9bb",
+    "title": "Walk Ernie",
+    "date": "2026-12-19",
+    "time": "07:00",
+    "tag": "❤️",
+    "description": "",
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-19T13:00:00.000Z",
+    "done": true,
+    "created": "2026-12-13T22:04:05.168Z",
+    "seriesId": "95baeb79-6896-480b-a6e0-d7d291ce84b5",
+    "completedAt": "2026-12-19T14:12:27.493Z"
   }
 ]
