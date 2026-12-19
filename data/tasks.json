@@ -1490,7 +1490,7 @@
   {
     "id": "fa7caf6e-089e-477d-96f6-a1f506e54735",
     "title": "Home Reset",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "time": "19:30",
     "tag": "❤️",
     "description": "",
@@ -1500,7 +1500,7 @@
       "anchor": "2026-12-14"
     },
     "tz": "America/Chicago",
-    "dueAt": "2026-12-19T01:30:00.000Z",
+    "dueAt": "2026-12-20T01:30:00.000Z",
     "done": false,
     "created": "2026-12-14T22:09:42.620Z",
     "updated": "2026-12-14T22:15:03.277Z",
@@ -3114,5 +3114,22 @@
     "updated": "2026-12-14T17:03:14.079Z",
     "seriesId": "faea4f3c-ff5e-4918-9318-a5e723a2b3a4",
     "completedAt": "2026-12-19T14:12:21.644Z"
+  },
+  {
+    "id": "8de17c30-d101-40e5-8b7f-a5d46a7f6bde",
+    "title": "Home Reset",
+    "date": "2026-12-18",
+    "time": "19:30",
+    "tag": "❤️",
+    "description": "",
+    "high": false,
+    "tz": "America/Chicago",
+    "dueAt": "2026-12-19T01:30:00.000Z",
+    "done": true,
+    "created": "2026-12-14T22:09:42.620Z",
+    "updated": "2026-12-14T22:15:03.277Z",
+    "dur": 30,
+    "seriesId": "fa7caf6e-089e-477d-96f6-a1f506e54735",
+    "completedAt": "2026-12-19T14:12:23.016Z"
   }
 ]
